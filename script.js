@@ -488,7 +488,7 @@ function showToast(msg) {
 }
 
 /* ==========================================================================
-   WEBGL LIGHTNING BACKGROUND (SuperDesign GLSL Shader · Smart Visibility Loop)
+   WEBGL LIGHTNING BACKGROUND (SuperDesign GLSL Shader · Mobile-Safe + 2D Fallback)
    Renders behind #about ("Haqqımda") and auto-pauses when scrolled offscreen.
    ========================================================================== */
 function initAboutLightning() {
@@ -496,21 +496,126 @@ function initAboutLightning() {
   const canvas = document.getElementById('aboutLightningCanvas');
   if (!section || !canvas) return;
 
-  const gl = canvas.getContext('webgl', { antialias: true, alpha: true });
-  if (!gl) return;
+  const isSmallScreen = () => window.innerWidth <= 768;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const config = {
     hue: 212,
     xOffset: 0.0,
-    speed: 0.8,
-    intensity: 1.15,
+    speed: 0.85,
+    intensity: 1.25,
     size: 0.9
   };
 
+  // Smooth Canvas 2D electric lightning fallback for phones where WebGL is disabled
+  const run2DFallback = () => {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let rafId = null;
+    let isVisible = false;
+    const startTime = performance.now();
+
+    const resize2D = () => {
+      const w = Math.max(1, Math.floor(section.clientWidth));
+      const h = Math.max(1, Math.floor(section.clientHeight));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+    };
+
+    const drawBolt = t => {
+      resize2D();
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.fillStyle = '#050505';
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w * 0.5;
+      const pulse = 0.65 + 0.35 * Math.sin(t * 9.3) * Math.cos(t * 3.7);
+
+      // Ambient atmospheric blue glow
+      const grad = ctx.createRadialGradient(cx, h * 0.48, 10, cx, h * 0.48, Math.max(w, h) * 0.58);
+      grad.addColorStop(0, `rgba(48, 140, 255, ${(0.22 * pulse).toFixed(3)})`);
+      grad.addColorStop(0.5, `rgba(26, 95, 220, ${(0.09 * pulse).toFixed(3)})`);
+      grad.addColorStop(1, 'rgba(5, 5, 5, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Multi-layered procedural lightning path
+      const steps = 28;
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const y = (i / steps) * h;
+        const n =
+          Math.sin(i * 0.55 + t * 2.8) * w * 0.12 +
+          Math.sin(i * 1.4 - t * 4.5) * w * 0.055 +
+          Math.cos(i * 2.9 + t * 6.2) * w * 0.025;
+        pts.push({ x: cx + n, y });
+      }
+
+      const strokeBolt = (lineW, color, blur) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.lineWidth = lineW;
+        ctx.strokeStyle = color;
+        ctx.shadowColor = '#3090FF';
+        ctx.shadowBlur = blur;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      strokeBolt(12, `rgba(48, 140, 255, ${(0.22 * pulse).toFixed(3)})`, 26);
+      strokeBolt(4.5, `rgba(110, 190, 255, ${(0.55 * pulse).toFixed(3)})`, 14);
+      strokeBolt(1.6, `rgba(225, 242, 255, ${(0.88 * pulse).toFixed(3)})`, 6);
+    };
+
+    const loop = () => {
+      if (!isVisible) {
+        rafId = null;
+        return;
+      }
+      drawBolt((performance.now() - startTime) / 1000.0);
+      rafId = requestAnimationFrame(loop);
+    };
+
+    const start2D = () => {
+      if (prefersReduced) { drawBolt(1.2); return; }
+      if (!rafId) rafId = requestAnimationFrame(loop);
+    };
+    const stop2D = () => {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    };
+
+    window.addEventListener('resize', resize2D, { passive: true });
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        isVisible = entries[0].isIntersecting;
+        if (isVisible) start2D(); else stop2D();
+      }, { rootMargin: '150px 0px', threshold: 0.01 });
+      obs.observe(section);
+    } else {
+      isVisible = true;
+      start2D();
+    }
+  };
+
+  const glOpts = { antialias: false, alpha: false, powerPreference: 'default' };
+  const gl = canvas.getContext('webgl', glOpts) || canvas.getContext('experimental-webgl', glOpts);
+  if (!gl) {
+    run2DFallback();
+    return;
+  }
+
   const resizeCanvas = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1 : 1.5);
-    const displayWidth = Math.max(1, Math.floor(canvas.clientWidth * dpr));
-    const displayHeight = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+    const dpr = Math.min(window.devicePixelRatio || 1, isSmallScreen() ? 1 : 1.5);
+    const displayWidth = Math.max(1, Math.floor(section.clientWidth * dpr));
+    const displayHeight = Math.max(1, Math.floor(section.clientHeight * dpr));
     if (canvas.width !== displayWidth || canvas.height !== displayHeight) {
       canvas.width = displayWidth;
       canvas.height = displayHeight;
@@ -525,8 +630,16 @@ function initAboutLightning() {
     }
   `;
 
+  // Use highp when supported (prevents 16-bit mediump overflow on mobile GPUs)
+  // and clamp portrait aspect so the lightning stays centered on phones.
+  const octaveCount = isSmallScreen() ? 6 : 8;
   const fragmentShaderSource = `
-    precision mediump float;
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+    #else
+      precision mediump float;
+    #endif
+
     uniform vec2 iResolution;
     uniform float iTime;
     uniform float uHue;
@@ -535,7 +648,7 @@ function initAboutLightning() {
     uniform float uIntensity;
     uniform float uSize;
 
-    #define OCTAVE_COUNT 10
+    #define OCTAVE_COUNT ${octaveCount}
 
     vec3 hsv2rgb(vec3 c) {
       vec3 rgb = clamp(abs(mod(c.x * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0);
@@ -543,14 +656,14 @@ function initAboutLightning() {
     }
 
     float hash11(float p) {
-      p = fract(p * .1031);
+      p = fract(p * 0.1031);
       p *= p + 33.33;
       p *= p + p;
       return fract(p);
     }
 
     float hash12(vec2 p) {
-      vec3 p3 = fract(vec3(p.xyx) * .1031);
+      vec3 p3 = fract(vec3(p.xyx) * 0.1031);
       p3 += dot(p3, p3.yzx + 33.33);
       return fract((p3.x + p3.y) * p3.z);
     }
@@ -587,17 +700,19 @@ function initAboutLightning() {
     void main() {
       vec2 uv = gl_FragCoord.xy / iResolution.xy;
       uv = 2.0 * uv - 1.0;
-      uv.x *= iResolution.x / iResolution.y;
+      float aspect = iResolution.x / max(iResolution.y, 1.0);
+      uv.x *= max(aspect, 0.95);
       uv.x += uXOffset;
 
-      float time = iTime * uSpeed;
-      uv += 2.0 * fbm(uv * uSize + 0.8 * time) - 1.0;
+      float time = mod(iTime * uSpeed, 1000.0);
+      float warpScale = aspect < 0.85 ? 1.45 : 2.0;
+      uv += warpScale * fbm(uv * uSize + 0.8 * time) - (warpScale * 0.5);
 
       float dist = abs(uv.x);
-      vec3 baseColor = hsv2rgb(vec3(uHue / 360.0, 0.7, 0.8));
-      float flicker = mix(0.0, 0.07, hash11(time));
-      vec3 col = baseColor * (flicker / max(dist, 0.001)) * uIntensity;
-      col = pow(col, vec3(1.1));
+      vec3 baseColor = hsv2rgb(vec3(uHue / 360.0, 0.72, 0.88));
+      float flicker = mix(0.025, 0.075, hash11(floor(time * 24.0) * 0.17 + time * 0.05));
+      vec3 col = baseColor * (flicker / max(dist, 0.002)) * uIntensity;
+      col = pow(clamp(col, 0.0, 2.5), vec3(1.08));
 
       gl_FragColor = vec4(col, 1.0);
     }
@@ -617,14 +732,23 @@ function initAboutLightning() {
 
   const vertexShader = compileShader(vertexShaderSource, gl.VERTEX_SHADER);
   const fragmentShader = compileShader(fragmentShaderSource, gl.FRAGMENT_SHADER);
-  if (!vertexShader || !fragmentShader) return;
+  if (!vertexShader || !fragmentShader) {
+    run2DFallback();
+    return;
+  }
 
   const program = gl.createProgram();
-  if (!program) return;
+  if (!program) {
+    run2DFallback();
+    return;
+  }
   gl.attachShader(program, vertexShader);
   gl.attachShader(program, fragmentShader);
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    run2DFallback();
+    return;
+  }
 
   gl.useProgram(program);
 
@@ -648,7 +772,6 @@ function initAboutLightning() {
   };
 
   const startTime = performance.now();
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let rafId = null;
   let isVisible = false;
 
@@ -690,10 +813,12 @@ function initAboutLightning() {
     }
   };
 
-  resizeCanvas();
+  // Initial draw so it is never blank on first paint
+  drawFrame(0.5);
+
   window.addEventListener('resize', () => {
     resizeCanvas();
-    if (prefersReduced) drawFrame(1.4);
+    if (prefersReduced || !isVisible) drawFrame(1.4);
   }, { passive: true });
 
   if ('IntersectionObserver' in window) {
@@ -703,7 +828,7 @@ function initAboutLightning() {
         if (isVisible) start();
         else stop();
       });
-    }, { threshold: 0.02 });
+    }, { rootMargin: '150px 0px', threshold: 0.01 });
     observer.observe(section);
   } else {
     isVisible = true;
