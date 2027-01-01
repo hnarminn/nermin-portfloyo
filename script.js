@@ -81,24 +81,21 @@ function initSmartHeroVideo() {
   const video = document.getElementById('heroBgVideo');
   if (!hero || !video) return;
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    video.pause();
-    return;
-  }
+  const tryPlay = () => video.play().catch(() => {});
+  tryPlay();
+  window.addEventListener('touchstart', tryPlay, { once: true, passive: true });
 
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          video.play().catch(() => {});
+          tryPlay();
         } else {
           video.pause();
         }
       });
     }, { threshold: 0.05 });
     observer.observe(hero);
-  } else {
-    video.play().catch(() => {});
   }
 }
 
@@ -131,13 +128,10 @@ function initCardsCascade() {
   const isMobile = () => window.innerWidth <= 960;
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Dynamic scroll height on desktop (~285px per card step + 100vh)
+  // Dynamic scroll height on BOTH desktop and mobile so 3D cascade flips smoothly on scroll!
   const setTrackHeight = () => {
-    if (isMobile()) {
-      track.style.height = 'auto';
-    } else {
-      track.style.height = `${window.innerHeight + maxIndex * 285}px`;
-    }
+    const stepPx = isMobile() ? 225 : 285;
+    track.style.height = `${window.innerHeight + maxIndex * stepPx}px`;
   };
   setTrackHeight();
 
@@ -264,13 +258,8 @@ function initCardsCascade() {
     const dt = Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now;
 
-    if (prefersReduced) {
-      smoothProgress = targetProgress;
-    } else {
-      // Frame-rate-independent exponential smoothing (GetLayers Follow ≈ 0.14)
-      const factor = 1 - Math.pow(1 - 0.14, dt * 60);
-      smoothProgress += (targetProgress - smoothProgress) * factor;
-    }
+    const factor = 1 - Math.pow(1 - 0.16, dt * 60);
+    smoothProgress += (targetProgress - smoothProgress) * factor;
 
     renderDeck(smoothProgress);
 
@@ -291,7 +280,6 @@ function initCardsCascade() {
   };
 
   const syncFromScroll = () => {
-    if (isMobile()) return;
     const rect = track.getBoundingClientRect();
     const scrollable = track.offsetHeight - window.innerHeight;
     if (scrollable <= 0) return;
@@ -302,11 +290,6 @@ function initCardsCascade() {
 
   const jumpToCard = idx => {
     const clamped = Math.max(0, Math.min(maxIndex, idx));
-    if (isMobile()) {
-      targetProgress = clamped;
-      kickLoop();
-      return;
-    }
     const trackTop = track.getBoundingClientRect().top + window.scrollY;
     const scrollable = track.offsetHeight - window.innerHeight;
     const destY = trackTop + (maxIndex > 0 ? (clamped / maxIndex) * scrollable : 0);
@@ -503,7 +486,7 @@ function initAboutLightning() {
     hue: 212,
     xOffset: 0.0,
     speed: 0.85,
-    intensity: 1.25,
+    intensity: isSmallScreen() ? 1.55 : 1.25,
     size: 0.9
   };
 
@@ -585,7 +568,6 @@ function initAboutLightning() {
     };
 
     const start2D = () => {
-      if (prefersReduced) { drawBolt(1.2); return; }
       if (!rafId) rafId = requestAnimationFrame(loop);
     };
     const stop2D = () => {
@@ -797,10 +779,6 @@ function initAboutLightning() {
   };
 
   const start = () => {
-    if (prefersReduced) {
-      drawFrame(1.4);
-      return;
-    }
     if (!rafId) {
       rafId = requestAnimationFrame(renderLoop);
     }
@@ -813,12 +791,24 @@ function initAboutLightning() {
     }
   };
 
-  // Initial draw so it is never blank on first paint
-  drawFrame(0.5);
+  // Start immediately if visible or near viewport, plus IntersectionObserver & scroll check
+  const checkInView = () => {
+    const r = section.getBoundingClientRect();
+    const inView = r.bottom > -200 && r.top < window.innerHeight + 200;
+    if (inView !== isVisible) {
+      isVisible = inView;
+      if (isVisible) start();
+      else stop();
+    }
+  };
 
+  drawFrame(0.5);
+  checkInView();
+
+  window.addEventListener('scroll', checkInView, { passive: true });
   window.addEventListener('resize', () => {
     resizeCanvas();
-    if (prefersReduced || !isVisible) drawFrame(1.4);
+    checkInView();
   }, { passive: true });
 
   if ('IntersectionObserver' in window) {
@@ -828,10 +818,7 @@ function initAboutLightning() {
         if (isVisible) start();
         else stop();
       });
-    }, { rootMargin: '150px 0px', threshold: 0.01 });
+    }, { rootMargin: '200px 0px', threshold: 0.01 });
     observer.observe(section);
-  } else {
-    isVisible = true;
-    start();
   }
 }
