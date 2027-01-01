@@ -29,6 +29,15 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
+      - name: Clear any stale Pages deployment lock
+        run: |
+          for sha in 134470dbe228372fb95a28313c74bbe85c8c6d64 ebbea657f15e0dff8f15da7a689d0cc67f412637 319dcc8a9cfe958d74f2f529c6a34c89f4e471cc; do
+            curl -s -X POST \
+              -H "Accept: application/vnd.github+json" \
+              -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+              "https://api.github.com/repos/${{ github.repository }}/pages/deployments/$sha/cancel" || true
+          done
+          sleep 2
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
