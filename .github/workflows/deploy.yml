@@ -29,6 +29,13 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
+      - name: Cancel stale Pages deployment if stuck
+        run: |
+          curl -s -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/deployments/a6d62c78e80e91dd2df30dad338d450768f4ff73/cancel" || true
+          sleep 2
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
