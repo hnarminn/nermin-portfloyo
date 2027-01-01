@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=hd9">
+  <link rel="stylesheet" href="styles.css?v=lightning10">
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -83,11 +83,14 @@
   </header>
 
   <!-- ========================================================================
-       1. HAQQIMDA — RESFLOW CENTERED EDITORIAL MANIFESTO
+       1. HAQQIMDA — RESFLOW EDITORIAL MANIFESTO + WEBGL LIGHTNING BACKGROUND
        ======================================================================== -->
-  <section class="stage-section" id="about">
-    <div class="stage-ambient-orb" style="top: -80px; right: 10%; background: var(--color-flow-green);" aria-hidden="true"></div>
-    <div class="container">
+  <section class="stage-section stage-section--about" id="about">
+    <div class="about-lightning-wrap" aria-hidden="true">
+      <canvas class="about-lightning-canvas" id="aboutLightningCanvas"></canvas>
+      <div class="about-lightning-fade"></div>
+    </div>
+    <div class="container about-content-layer">
       <div class="manifesto-wrap">
         <h2 class="manifesto-title">Haqqımda</h2>
         <p class="manifesto-lead">
@@ -446,8 +449,14 @@
             </article>
 
             <!-- 04: Omnitrix: AudioBot & RedStone -->
-            <article class="cascade-card media-lightbox-trigger" data-idx="3" data-short="OMNİTRİX" data-tag="KOMANDA RƏHBƏRİ · ADNSU & İRİA" data-title="Omnitrix: AudioBot & RedStone" data-sub="Rəhbəri olduğum Omnitrix komandası ilə qurduğumuz oyun və startap layihələri — səsli AI həlli AudioBot və RedStone." data-pills="Omnitrix|AudioBot|RedStone|Team Lead" data-action-label="Böyüt ↗" data-type="image" data-src="images/omnitrix_emblem.jpg" data-caption="Omnitrix Komandası — AudioBot & RedStone">
-              <img src="images/omnitrix_emblem.jpg" alt="Omnitrix" loading="lazy">
+            <article class="cascade-card" data-idx="3" data-short="OMNİTRİX" data-tag="KOMANDA RƏHBƏRİ · ADNSU & İRİA" data-title="Omnitrix: AudioBot & RedStone" data-sub="Rəhbəri olduğum Omnitrix komandası ilə qurduğumuz oyun və startap layihələri — səsli AI həlli AudioBot və RedStone." data-pills="Omnitrix|AudioBot|RedStone|Team Lead" data-link="https://www.linkedin.com/in/n%C9%99rmin-h%C9%99midzad%C9%99" data-link-label="LinkedIn ↗" data-action-label="LinkedIn-də bax ↗">
+              <div class="cascade-card-graphic" style="--card-glow: rgba(29, 185, 84, 0.34);">
+                <div class="cascade-graphic-badge">OMNİTRİX · ADNSU &amp; İRİA</div>
+                <div class="cascade-graphic-big">AUDIOBOT &amp;<br>REDSTONE</div>
+                <div class="cascade-graphic-stats">
+                  <span>AudioBot AI</span><span>RedStone</span><span>Team Lead</span>
+                </div>
+              </div>
               <div class="cascade-card-scrim-top"></div>
               <div class="cascade-card-scrim-btm"></div>
               <div class="cascade-card-top">
@@ -792,6 +801,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=cascade8"></script>
+  <script src="script.js?v=lightning10"></script>
 </body>
 </html>
