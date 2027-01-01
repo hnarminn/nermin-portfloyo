@@ -3,961 +3,1053 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nərmin Həmidzadə | Robototexnika Mühəndisi & Data Analitik</title>
-  
-  <!-- Meta tags for SEO & Social Sharing -->
-  <meta name="description" content="Nərmin Həmidzadə - Robototexnika və Mexatronika Mühəndisliyi tələbəsi (ADNSU), Data Analitik, AI & Computer Vision tədqiqatçısı, Omnitrix komanda rəhbəri və WRC 1/4 finalistı.">
-  <meta name="keywords" content="Nərmin Həmidzadə, Narmin Hamidzada, ADNSU, Robototexnika, Mexatronika, Data Analitika, Power BI, Python, OpenCV, WRC Bots Combat, ETİM">
-  <meta name="author" content="Nərmin Həmidzadə">
-  
-  <!-- Open Graph -->
-  <meta property="og:title" content="Nərmin Həmidzadə | Peşəkar Portfolio">
-  <meta property="og:description" content="Robototexnika, Süni İntellekt, Embedded Sistemlər və Data Analitika sahəsində innovativ layihələr.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="avatar.png">
+  <title>Nərmin Həmidzadə — AI Engineer · AzShield Defence · Robotics & Data</title>
+  <meta name="description" content="Nərmin Həmidzadə — AzShield Defence şirkətində AI Engineer, ADNSU Robototexnika və Mexatronika tələbəsi, Omnitrix komanda rəhbəri, WRC 1/4 finalisti və Data Analitik.">
+  <meta property="og:title" content="Nərmin Həmidzadə — AI Engineer & Robotics Portfolio">
+  <meta property="og:description" content="Süni intellekt, kompüter görməsi, avtonom dron sistemləri, robototexnika və data analitikası portfolyosu.">
+  <meta property="og:image" content="images/skylight_fish_swarm.webp">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23050505'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' fill='%23F0EBE3' font-family='sans-serif' font-weight='800' font-size='44'>NH</text></svg>">
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Oswald (tall condensed with full Azerbaijani Ə support), Inter, IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Main Stylesheet -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Studio Film Grain & Scroll Progress -->
+  <div class="stage-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Ambient Animated Lighting & Grid -->
-  <div class="bg-ambient">
-    <div class="ambient-blob blob-1"></div>
-    <div class="ambient-blob blob-2"></div>
-    <div class="ambient-blob blob-3"></div>
+  <!-- Philipp Antoni Architectural Construction Lines -->
+  <div class="construction-grid" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
   </div>
-  <div class="grid-overlay"></div>
 
-  <!-- Scroll Progress Indicator -->
-  <div class="scroll-progress-bar"></div>
-
-  <!-- ==========================================================================
-       NAVIGATION BAR
-       ========================================================================== -->
-  <nav class="site-nav">
-    <div class="container nav-container">
+  <!-- ========================================================================
+       MINIMAL NARROW TOP NAVIGATION BAR
+       ======================================================================== -->
+  <nav class="site-nav" id="siteNav">
+    <div class="nav-inner">
       <a href="#home" class="nav-brand">
-        <div class="brand-badge">NH</div>
-        <span class="brand-text">Nərmin Həmidzadə</span>
+        <div class="brand-mark">NH</div>
+        <div class="brand-meta">
+          <span class="brand-name">Nərmin Həmidzadə</span>
+          <span class="brand-role"><span class="signal-dot"></span> AzShield Defence · AI</span>
+        </div>
       </a>
 
-      <ul class="nav-menu">
+      <ul class="nav-links" id="navLinks">
         <li><a href="#about" class="nav-link">Haqqımda</a></li>
         <li><a href="#experience" class="nav-link">Təcrübə</a></li>
         <li><a href="#projects" class="nav-link">Layihələr</a></li>
-        <li><a href="#skills" class="nav-link">Bacarıqlar</a></li>
-        <li><a href="#education" class="nav-link">Təhsil & Sertifikatlar</a></li>
-        <li><a href="#gallery" class="nav-link">Qalereya</a></li>
+        <li><a href="#posts" class="nav-link">Postlar</a></li>
+        <li><a href="#archive" class="nav-link">Arxiv & Təhsil</a></li>
         <li><a href="#contact" class="nav-link">Əlaqə</a></li>
       </ul>
 
       <div class="nav-actions">
-        <button class="btn btn-secondary trigger-cv-modal" style="padding: 0.55rem 1.1rem; font-size: 0.85rem;">
-          📄 CV-yə Bax
-        </button>
-        <a href="#contact" class="btn btn-primary" style="padding: 0.55rem 1.1rem; font-size: 0.85rem;">
-          Əlaqə Saxla
-        </a>
-        <button class="mobile-toggle" aria-label="Menyu aç">☰</button>
+        <button class="btn-nav-cv trigger-cv-modal">CV ↗</button>
+        <a href="#contact" class="btn-nav-cta">Əlaqə</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyu">☰</button>
       </div>
     </div>
   </nav>
 
-  <!-- ==========================================================================
-       HERO SECTION
-       ========================================================================== -->
-  <section class="hero-section" id="home">
-    <div class="container hero-centered-wrap">
-      <div class="hero-content">
-        <div class="hero-status">
-          <span class="status-dot"></span>
-          <span>AzShield Defence • AI Engineer</span>
-        </div>
+  <!-- ========================================================================
+       RIGHT-EDGE NUMBERED SECTION RAIL (Resflow Signature)
+       ======================================================================== -->
+  <aside class="section-rail" aria-label="Bölmə naviqasiyası">
+    <a href="#home" class="rail-item active" data-rail="home">
+      <span class="rail-label">Giriş</span>
+      <span class="rail-num">01</span>
+      <span class="rail-bar"></span>
+    </a>
+    <a href="#about" class="rail-item" data-rail="about">
+      <span class="rail-label">Haqqımda</span>
+      <span class="rail-num">02</span>
+      <span class="rail-bar"></span>
+    </a>
+    <a href="#experience" class="rail-item" data-rail="experience">
+      <span class="rail-label">Təcrübə</span>
+      <span class="rail-num">03</span>
+      <span class="rail-bar"></span>
+    </a>
+    <a href="#projects" class="rail-item" data-rail="projects">
+      <span class="rail-label">Layihələr</span>
+      <span class="rail-num">04</span>
+      <span class="rail-bar"></span>
+    </a>
+    <a href="#posts" class="rail-item" data-rail="posts">
+      <span class="rail-label">Postlar</span>
+      <span class="rail-num">05</span>
+      <span class="rail-bar"></span>
+    </a>
+    <a href="#archive" class="rail-item" data-rail="archive">
+      <span class="rail-label">Arxiv</span>
+      <span class="rail-num">06</span>
+      <span class="rail-bar"></span>
+    </a>
+    <a href="#contact" class="rail-item" data-rail="contact">
+      <span class="rail-label">Əlaqə</span>
+      <span class="rail-num">07</span>
+      <span class="rail-bar"></span>
+    </a>
+  </aside>
 
-        <h1 class="hero-title">
-          Salam, mən <br>
-          <span class="gradient-text dyn-name">Nərmin Həmidzadə</span>
+  <!-- ========================================================================
+       01. HERO STAGE — SKYLIGHT FISH SWARM + MONUMENTAL RESFLOW TYPE
+       ======================================================================== -->
+  <header class="hero-stage" id="home">
+    <!-- Skylight Fish Swarm Volumetric Background -->
+    <div class="hero-backdrop" aria-hidden="true">
+      <video
+        class="hero-bg-video"
+        id="heroBgVideo"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="images/skylight_fish_swarm.webp"
+      >
+        <source src="images/skylight_fish_swarm.mp4" type="video/mp4">
+      </video>
+      <div class="hero-vignette"></div>
+      <div class="hero-blob hero-blob-1"></div>
+      <div class="hero-blob hero-blob-2"></div>
+    </div>
+
+    <!-- Centered Studio Theatre Stage -->
+    <div class="hero-center">
+      <div class="hero-kicker">
+        <span class="signal-dot"></span>
+        <span><strong>AI ENGINEER</strong> · AZSHIELD DEFENCE · ROBOTOTEXNİKA &amp; DATA</span>
+      </div>
+
+      <div class="hero-wordmark-wrap">
+        <div class="hero-kinetic-badge" aria-hidden="true"><span>AI/CV</span></div>
+        <div class="hero-kinetic-orb" aria-hidden="true"></div>
+        <h1 class="hero-wordmark">
+          NƏRMİN
+          <span class="line-second">HƏMİDZADƏ</span>
         </h1>
+      </div>
 
-        <div class="hero-subtitle">
-          <span class="dynamic-subtitle">AI & Robotics Engineer @ AzShield Defence</span>
+      <p class="hero-manifesto">
+        Mən <strong>Nərmin Həmidzadə</strong>. <strong>AzShield Defence</strong> şirkətində AI mühəndisi olaraq avtonom PUA sistemləri, kompüter görməsi, robototexnika və data analitikası üzrə real texnoloji həllər qururam.
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="#projects" class="btn-primary-kinetic">
+          Seçilmiş Layihələr <span>↗</span>
+        </a>
+        <button class="btn-ghost-kinetic trigger-cv-modal">
+          CV-ni Aç / PDF
+        </button>
+        <a href="https://www.linkedin.com/in/n%C9%99rmin-h%C9%99midzad%C9%99" target="_blank" rel="noopener noreferrer" class="btn-ghost-kinetic">
+          LinkedIn ↗
+        </a>
+        <a href="https://github.com/hnarminn" target="_blank" rel="noopener noreferrer" class="btn-ghost-kinetic">
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Architectural Telemetry Strip -->
+    <div class="hero-bottom-strip">
+      <div class="hero-bottom-inner">
+        <div class="hero-meta-group">
+          <span class="hero-meta-item">MƏKAN: <b>BAKI, AZƏRBAYCAN</b></span>
+          <span class="hero-meta-item">VƏZİFƏ: <b>AI ENGINEER @ AZSHIELD DEFENCE</b></span>
+          <span class="hero-meta-item">TƏHSİL: <b>ADNSU (2023–2027)</b></span>
         </div>
+        <a href="#about" class="scroll-cue">AŞAĞI KEÇ <span>↓</span></a>
+      </div>
+    </div>
+  </header>
 
-        <p class="hero-bio">
-          AzShield Defence şirkətində Süni İntellekt (AI) Mühəndisi. Müdafiə sənayesi üçün avtonom dron sistemləri, kompüter görməsi (Computer Vision) və kənar süni intellekt (Edge AI) həlləri üzərində çalışıram.
+  <!-- ========================================================================
+       PHILIPP ANTONI × RESFLOW DIAGONAL KINETIC RIBBON
+       ======================================================================== -->
+  <div class="kinetic-ribbon-section" aria-hidden="true">
+    <div class="ribbon-track-wrap">
+      <div class="ribbon-track">
+        <div class="ribbon-group">
+          <span class="ribbon-word">AI ENGINEER</span><span class="ribbon-sep">✦</span>
+          <span class="ribbon-word">AZSHIELD DEFENCE</span><span class="ribbon-sep">✦</span>
+          <span class="ribbon-word">COMPUTER VISION</span><span class="ribbon-sep">✦</span>
+          <span class="ribbon-word">EDGE AI &amp; TENSORRT</span><span class="ribbon-sep">✦</span>
+          <span class="ribbon-word">ROBOTOTEXNİKA</span><span class="ribbon-sep">✦</span>
+          <span class="ribbon-word">OMNİTRİX TEAM LEAD</span><span class="ribbon-sep">✦</span>
+          <span class="ribbon-word">WRC 1/4 FİNALİST</span><span class="ribbon-sep">✦</span>
+          <span class="ribbon-word">POWER BI &amp; DATA</span><span class="ribbon-sep">✦</span>
+        </div>
+        <div class="ribbon-group">
+          <span class="ribbon-word">AI ENGINEER</span><span class="ribbon-sep">✦</span>
+          <span class="ribbon-word">AZSHIELD DEFENCE</span><span class="ribbon-sep">✦</span>
+          <span class="ribbon-word">COMPUTER VISION</span><span class="ribbon-sep">✦</span>
+          <span class="ribbon-word">EDGE AI &amp; TENSORRT</span><span class="ribbon-sep">✦</span>
+          <span class="ribbon-word">ROBOTOTEXNİKA</span><span class="ribbon-sep">✦</span>
+          <span class="ribbon-word">OMNİTRİX TEAM LEAD</span><span class="ribbon-sep">✦</span>
+          <span class="ribbon-word">WRC 1/4 FİNALİST</span><span class="ribbon-sep">✦</span>
+          <span class="ribbon-word">POWER BI &amp; DATA</span><span class="ribbon-sep">✦</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       02. ABOUT & ARCHITECTURAL METRICS MATRIX
+       ======================================================================== -->
+  <section class="stage-section" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-index-kicker">02 // PROFİL VƏ BACARIQLAR</div>
+          <h2 class="section-display-title">MÜHƏNDİSLİK &amp; ANALİTİKA</h2>
+        </div>
+        <p class="section-head-note">
+          Süni intellekt, avtonom dron sistemləri, robototexnika və data analitikası kəsişməsində ölçülə bilən real nəticələr.
         </p>
-
-        <div class="hero-tech-pills">
-          <span class="h-pill">🛡️ AzShield Defence</span>
-          <span class="h-pill">🧠 Deep Learning & PyTorch</span>
-          <span class="h-pill">👁️ Computer Vision & OpenCV</span>
-          <span class="h-pill">⚡ Edge AI & TensorRT</span>
-          <span class="h-pill">🤖 Robototexnika (ADNSU)</span>
-          <span class="h-pill">🏆 WRC 1/4 Finalisti</span>
-        </div>
-
-        <div class="hero-buttons">
-          <a href="#projects" class="btn btn-primary">
-            🚀 Layihələrimə Bax
-          </a>
-          <button class="btn btn-secondary trigger-cv-modal">
-            📄 CV-ni Aç / Endir
-          </button>
-          <a href="#contact" class="btn btn-secondary">
-            💬 Əlaqə
-          </a>
-        </div>
-
-        <div class="hero-socials">
-          <span>Sosial profillər:</span>
-          <div class="hero-socials-list">
-            <a href="https://www.linkedin.com/in/n%C9%99rmin-h%C9%99midzad%C9%99" target="_blank" class="btn-icon" title="LinkedIn">
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-            </a>
-            <a href="https://github.com/hnarminn" target="_blank" class="btn-icon" title="GitHub">
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-            </a>
-            <a href="mailto:hemidzadenernin@gmail.com" class="btn-icon" title="Email">
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"/></svg>
-            </a>
-            <a href="https://wa.me/994504489339" target="_blank" class="btn-icon" title="WhatsApp">
-              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-            </a>
-          </div>
-        </div>
       </div>
 
-                </div>
-  </section>
-
-  <!-- ==========================================================================
-       METRICS & STATS STRIP
-       ========================================================================== -->
-  <section class="stats-strip">
-    <div class="container stats-grid">
-      <div class="stat-card">
-        <div class="stat-number gradient-text" data-target="810" data-suffix="/1000">0</div>
-        <div class="stat-label">Microsoft Excel Expert (MOS-211) Balı</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number gradient-text-purple" data-target="4" data-prefix="Top ">0</div>
-        <div class="stat-label">WRC 1/4 Finalisti (Bots Combat)</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number gradient-text-gold" data-target="2" data-suffix="+ Qalibiyyət">0</div>
-        <div class="stat-label">Zirvə Təqaüdü & UrbanLab 13 Qalibi</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number gradient-text" data-target="9" data-suffix="+ Layihə">0</div>
-        <div class="stat-label">AI, Robototexnika & Data Layihələri</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       ABOUT ME SECTION
-       ========================================================================== -->
-  <section class="about-section" id="about">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">01 • Haqqımda</div>
-        <h2 class="section-title">Mühəndislik, Analitika & <span class="gradient-text">Strateji Baxış</span></h2>
-        <p class="section-subtitle">Gələcəyin texnologiyalarını bu günün nizam-intizamı və cəsarəti ilə inşa edirəm.</p>
-      </div>
-
-      <div class="about-layout">
-        <div class="about-bio-text">
-          <p class="dyn-about-p1">
-            Mən Nərmin Həmidzadə, 12 iyun 2006-cı ildə Bakı şəhərində anadan olmuşam (19 yaş). 2023-cü ildən Azərbaycan Dövlət Neft və Sənaye Universitetində (ADNSU) İnformasiya Texnologiyaları və İdarəetmə fakültəsində <strong>Robototexnika və Mexatronika Mühəndisliyi</strong> ixtisası üzrə ali təhsil alıram.
+      <div class="about-editorial-grid reveal">
+        <div>
+          <p class="about-lead">
+            Bakıda anadan olmuşam. 2023-cü ildən Azərbaycan Dövlət Neft və Sənaye Universitetində (ADNSU) <strong>Robototexnika və Mexatronika Mühəndisliyi</strong> ixtisası üzrə təhsil alıram və hal-hazırda <strong>AzShield Defence</strong> şirkətində <strong>AI Engineer</strong> kimi fəaliyyət göstərirəm.
           </p>
-
-          <p>
-            Təhsilimlə yanaşı robototexniki sistemlərin kompüter modelləşdirilməsi, süni intellekt, verilənlər bazası sistemləri, PLC və rəqəmsal siqnalların işlənməsi kimi mühüm sahələri dərindən mənimsəmişəm. <strong>Embedded sistemlər</strong> və <strong>data analitika</strong> mənim ən böyük maraq və fəaliyyət orbitimdir.
+          <p class="about-body">
+            İş və tədqiqat fokusum <strong>Computer Vision (OpenCV)</strong>, <strong>Deep Learning (PyTorch, CNN/ANN)</strong>, <strong>Edge AI / TensorRT</strong> optimallaşdırması, <strong>LLM/RAG agentləri</strong> və <strong>Business Intelligence (Power BI, SQL, Python)</strong> istiqamətlərini əhatə edir.
           </p>
-
-          <div class="about-quote-box">
+          <p class="about-body">
+            <strong>Şahmat və Strateji Düşüncə:</strong> Uşaqlıqdan şahmatla peşəkar məşğul olmuşam və turnirlərdə nəticələr qazanmışam. Bu vərdiş mənə mürəkkəb mühəndislik arxitekturalarında soyuqqanlı təhlil, dəqiqlik və bir neçə addım sonranı görmə intizamı qazandırıb.
+          </p>
+          <blockquote class="about-quote">
             "Hər böyük nailiyyət bir addım və güclü iradə ilə başlayır."
-            <span>— Nərmin Həmidzadə</span>
-          </div>
-
-          <p>
-            <strong>♟️ Şahmat və Strateji Təfəkkür:</strong> Uşaqlıqdan şahmatla peşəkar səviyyədə məşğul olmuşam və müxtəlif turnirlərdə uğurlar qazanmışam. Bu idman növü mənə soyuqqanlı təhlil, səbir, dərin analitik baxış və mürəkkəb mühəndislik sistemlərində hər gedişi qabaqcadan planlaşdırmaq bacarığı qazandırıb.
-          </p>
+            <cite>— Nərmin Həmidzadə</cite>
+          </blockquote>
         </div>
 
-        <!-- Interactive Tabs -->
-        <div class="about-tabs-container">
-          <div class="tab-nav">
-            <button class="tab-btn active" data-tab="tab-interests">Əsas Maraqlarım</button>
-            <button class="tab-btn" data-tab="tab-philosophy">Mühəndis Fəlsəfəm</button>
-            <button class="tab-btn" data-tab="tab-chess">Şahmat & Analitika</button>
+        <!-- 0px Architectural Metrics Matrix -->
+        <div class="metrics-matrix">
+          <div class="metric-cell" data-accent="green">
+            <div class="metric-val" data-counter="810" data-suffix="/1000">810/1000</div>
+            <div class="metric-label">Microsoft MOS-211 Excel Expert Balı (Satya Nadella İmzalı)</div>
           </div>
-
-          <div class="tab-content active" id="tab-interests">
-            <div class="tab-item-list">
-              <div class="tab-feature">
-                <div class="tab-icon-box">🤖</div>
-                <div>
-                  <h4 class="tab-feature-title">Robototexnika & Hardware İnteqrasiyası</h4>
-                  <p class="tab-feature-desc">Sensorların oxunması, motor nəzarəti, PLC alqoritmləri, WRC Bots Combat kateqoriyasında döyüş robotlarının mexaniki və proqram təminatı qurulması.</p>
-                </div>
-              </div>
-
-              <div class="tab-feature">
-                <div class="tab-icon-box">📊</div>
-                <div>
-                  <h4 class="tab-feature-title">Data Analitika & Biznes İntellekti (BI)</h4>
-                  <p class="tab-feature-desc">Power BI, Python (Pandas, NumPy), Excel və SQL vasitəsilə böyük verilənlərin təmizlənməsi, vizual dashboardların yaradılması və data əsaslı qərarlar.</p>
-                </div>
-              </div>
-
-              <div class="tab-feature">
-                <div class="tab-icon-box">🧠</div>
-                <div>
-                  <h4 class="tab-feature-title">Computer Vision & Süni İntellekt</h4>
-                  <p class="tab-feature-desc">OpenCV ilə təsvirlərin emalı, Deep Learning (ANN, CNN, backpropagation), CVAT ilə data etiketlənməsi və LLM/NLP modellərinin tətbiqi.</p>
-                </div>
-              </div>
-            </div>
+          <div class="metric-cell" data-accent="yellow">
+            <div class="metric-val" data-counter="4" data-prefix="TOP ">TOP 4</div>
+            <div class="metric-label">World Robot Championship (WRC) · Bots Combat 1/4 Final</div>
           </div>
-
-          <div class="tab-content" id="tab-philosophy">
-            <div class="tab-item-list">
-              <div class="tab-feature">
-                <div class="tab-icon-box">🎯</div>
-                <div>
-                  <h4 class="tab-feature-title">Nəticəyönümlü Məsuliyyət</h4>
-                  <p class="tab-feature-desc">Hər bir layihədə dəqiqlik, detallara xüsusi diqqət və tapşırığı ən yüksək standartda tamamlamaq başlıca prinsipimdir.</p>
-                </div>
-              </div>
-
-              <div class="tab-feature">
-                <div class="tab-icon-box">👥</div>
-                <div>
-                  <h4 class="tab-feature-title">Komanda İşi & Liderlik</h4>
-                  <p class="tab-feature-desc">ADNSU və İRİA-nın Omnitrix komandasında rəhbər kimi komanda üzvləri arasında effektiv kommunikasiya və çevik MVP inkişafı təcrübəsi.</p>
-                </div>
-              </div>
-
-              <div class="tab-feature">
-                <div class="tab-icon-box">⚡</div>
-                <div>
-                  <h4 class="tab-feature-title">Sürətli Adaptasiya & Davamlı İnkişaf</h4>
-                  <p class="tab-feature-desc">Yeni texnologiyaları, kitabxanaları və proqramlaşdırma dillərini sürətlə öyrənərək real mühitdə dərhal tətbiq etmə bacarığı.</p>
-                </div>
-              </div>
-            </div>
+          <div class="metric-cell" data-accent="blue">
+            <div class="metric-val" data-counter="9" data-suffix="+">9+</div>
+            <div class="metric-label">AI, Computer Vision, Robotics &amp; Power BI Layihəsi</div>
           </div>
-
-          <div class="tab-content" id="tab-chess">
-            <div class="tab-item-list">
-              <div class="tab-feature">
-                <div class="tab-icon-box">♟️</div>
-                <div>
-                  <h4 class="tab-feature-title">Strateji Proqnozlaşdırma</h4>
-                  <p class="tab-feature-desc">Şahmat lövhəsində olduğu kimi, sistem arxitekturasında da potensial xətaları bir neçə addım qabaqcadan görmək bacarığı.</p>
-                </div>
-              </div>
-
-              <div class="tab-feature">
-                <div class="tab-icon-box">⏳</div>
-                <div>
-                  <h4 class="tab-feature-title">Səbir & Təzyiq Altında Qərarvermə</h4>
-                  <p class="tab-feature-desc">WRC çempionatında və hakatonlarda sıx vaxt və yüksək rəqabət şəraitində optimal qərarlar qəbul etmək vərdişi.</p>
-                </div>
-              </div>
-            </div>
+          <div class="metric-cell" data-accent="violet">
+            <div class="metric-val" data-counter="2" data-suffix="×">2×</div>
+            <div class="metric-label">"Zirvəyə Doğru" Təqaüdü &amp; World Urban Forum UrbanLab 13 Qalibi</div>
           </div>
+        </div>
+      </div>
+
+      <!-- Resflow Multi-Signal Capabilities Band -->
+      <div class="capabilities-band reveal">
+        <div class="cap-panel">
+          <div class="cap-head">
+            <span class="cap-dot" style="background: var(--color-flow-green); box-shadow: 0 0 12px var(--color-flow-green);"></span>
+            <span class="cap-index">STACK // 01</span>
+          </div>
+          <h3 class="cap-title">AI &amp; COMPUTER VISION</h3>
+          <div class="cap-tags">
+            <span class="cap-tag">PyTorch</span>
+            <span class="cap-tag">OpenCV</span>
+            <span class="cap-tag">TensorRT / ONNX</span>
+            <span class="cap-tag">YOLOv8 &amp; Tracking</span>
+            <span class="cap-tag">ANN / CNN</span>
+            <span class="cap-tag">LLM &amp; RAG</span>
+            <span class="cap-tag">Tool-Calling Agents</span>
+            <span class="cap-tag">CVAT Annotation</span>
+          </div>
+        </div>
+
+        <div class="cap-panel">
+          <div class="cap-head">
+            <span class="cap-dot" style="background: var(--color-electric-blue); box-shadow: 0 0 12px var(--color-electric-blue);"></span>
+            <span class="cap-index">STACK // 02</span>
+          </div>
+          <h3 class="cap-title">DATA ANALİTİKA &amp; BI</h3>
+          <div class="cap-tags">
+            <span class="cap-tag">Power BI &amp; DAX</span>
+            <span class="cap-tag">SQL (Joins/Subqueries)</span>
+            <span class="cap-tag">Python (Pandas, NumPy)</span>
+            <span class="cap-tag">Microsoft Excel Expert</span>
+            <span class="cap-tag">Data Modeling</span>
+            <span class="cap-tag">ETL &amp; Visualization</span>
+          </div>
+        </div>
+
+        <div class="cap-panel">
+          <div class="cap-head">
+            <span class="cap-dot" style="background: var(--color-warm-orange); box-shadow: 0 0 12px var(--color-warm-orange);"></span>
+            <span class="cap-index">STACK // 03</span>
+          </div>
+          <h3 class="cap-title">ROBOTOTEXNİKA &amp; SİSTEMLƏR</h3>
+          <div class="cap-tags">
+            <span class="cap-tag">Autonomous UAVs</span>
+            <span class="cap-tag">Linux (Ubuntu)</span>
+            <span class="cap-tag">PLC Kontrollerlər</span>
+            <span class="cap-tag">C/C++ (İlkin)</span>
+            <span class="cap-tag">Embedded Systems</span>
+            <span class="cap-tag">Robot Modeling</span>
+            <span class="cap-tag">Signal Processing</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Languages & Leadership Ribbon -->
+      <div class="meta-ribbon-bar reveal">
+        <div class="lang-group">
+          <span class="lang-pill">DİLLƏR:</span>
+          <span class="lang-pill"><strong>Azərbaycan</strong> (Ana dili)</span>
+          <span class="lang-pill"><strong>İngilis</strong> (A2–B1)</span>
+          <span class="lang-pill"><strong>Türk</strong> (B1)</span>
+        </div>
+        <div class="lang-group">
+          <span class="lang-pill">LİDERLİK: <strong>Omnitrix Team Lead · Strateji Planlama · Şahmat</strong></span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       EXPERIENCE & LEADERSHIP TIMELINE
-       ========================================================================== */
-  <section class="experience-section" id="experience">
+  <!-- ========================================================================
+       03. EXPERIENCE — EDITORIAL ARCHITECTURAL INDEX
+       ======================================================================== -->
+  <section class="stage-section stage-section--dark" id="experience">
     <div class="container">
-      <div class="section-header">
-        <div class="section-tag">02 • Təcrübə & Fəaliyyət</div>
-        <h2 class="section-title">Liderlik & <span class="gradient-text">Real Təcrübə</span></h2>
-        <p class="section-subtitle">İnkubasiya proqramları, dövlət layihələri və beynəlxalq mühəndislik yarışları.</p>
+      <div class="section-head reveal">
+        <div>
+          <div class="section-index-kicker">03 // İŞ VƏ KARYERA YOLU</div>
+          <h2 class="section-display-title">TƏCRÜBƏ İNDEKSİ</h2>
+        </div>
+        <p class="section-head-note">
+          Müdafiə sənayesi, startap inkubasiyası, elmi-tədqiqat mərkəzi və beynəlxalq mühəndislik yarışlarında praktiki rollar.
+        </p>
       </div>
 
-            <div class="timeline">
-        <!-- Item 1: AzShield Defence — AI Engineer -->
-        <div class="timeline-item">
-          <div class="timeline-dot" style="background: #38bdf8; box-shadow: 0 0 15px rgba(56, 189, 248, 0.8);"></div>
-          <div class="timeline-card" style="border-color: rgba(56, 189, 248, 0.35); background: rgba(10, 14, 22, 0.9);">
-            <div class="timeline-header">
-              <div>
-                <h3 class="timeline-role">AI Engineer (Süni İntellekt Mühəndisi)</h3>
-                <div class="timeline-company">AzShield Defence — Müdafiə Sənayesi & PUA Texnologiyaları</div>
-              </div>
-              <div class="timeline-badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3);">
-                2025 – Hal-hazırda • Aktiv
-              </div>
-            </div>
-            <ul class="timeline-bullets">
-              <li>AzShield Defence tərəfindən istehsal olunan hərbi təyinatlı PUA-lar (Batur kamikadze/FPV dronları və BARS interseptorları) üçün avtonom idarəetmə və süni intellekt alqoritmlərinin inkişafı.</li>
-              <li>OpenCV və PyTorch əsaslı real-zamanlı hədəf aşkarlanması (Object Detection), vizual izləmə (Target Tracking) və optik-elektron sensor axınlarının emalı.</li>
-              <li>Kənar hesablama (Edge AI / TensorRT / ONNX) modullarında neyron şəbəkə modellərinin optimallaşdırılması və ultra-aşağı gecikməli (low latency) icrası.</li>
-              <li>Avionika sistemləri, avtopilot və telemetriya məlumatlarının dərin öyrənmə alqoritmləri ilə inteqrasiyası.</li>
+      <div class="exp-list">
+        <!-- 01: AzShield Defence -->
+        <article class="exp-row exp-row--featured reveal">
+          <div class="exp-num-col">
+            <span class="exp-num">01</span>
+            <span class="exp-period">2025 — İNDİ</span>
+          </div>
+          <div>
+            <h3 class="exp-role-title">AI Engineer (Süni İntellekt Mühəndisi)</h3>
+            <div class="exp-org">AzShield Defence · Müdafiə Sənayesi &amp; PUA</div>
+            <span class="exp-status-chip"><span class="signal-dot"></span> Aktiv İş Yeri</span>
+          </div>
+          <div class="exp-details-col">
+            <ul class="exp-bullets">
+              <li>AzShield Defence-in hərbi təyinatlı PUA sistemləri (Batur FPV dronları və BARS interseptorları) üçün avtonom idarəetmə və süni intellekt modullarının hazırlanması.</li>
+              <li>OpenCV və PyTorch əsaslı real-zamanlı hədəf aşkarlanması (Object Detection), optik hədəf izləmə (Tracking) və video axın emalı.</li>
+              <li>Edge AI (TensorRT / ONNX) mühitində neyron şəbəkə modellərinin ultra-aşağı gecikməli optimallaşdırılması və avionika telemetriyası ilə inteqrasiyası.</li>
             </ul>
-            <div class="timeline-tags">
-              <span class="t-tag">AzShield Defence</span>
-              <span class="t-tag">AI Engineer</span>
-              <span class="t-tag">Computer Vision</span>
-              <span class="t-tag">Deep Learning</span>
-              <span class="t-tag">Edge AI</span>
-              <span class="t-tag">Autonomous UAVs</span>
-              <span class="t-tag">TensorRT</span>
-              <span class="t-tag">PyTorch / OpenCV</span>
+            <div class="exp-tags">
+              <span class="exp-tag">AzShield Defence</span>
+              <span class="exp-tag">Computer Vision</span>
+              <span class="exp-tag">PyTorch</span>
+              <span class="exp-tag">TensorRT</span>
+              <span class="exp-tag">Autonomous UAVs</span>
             </div>
           </div>
-        </div>
-        <!-- Item 1: Omnitrix Team Lead -->
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <div class="timeline-header">
-              <div>
-                <h3 class="timeline-role">Omnitrix Komanda Rəhbəri (Team Lead)</h3>
-                <div class="timeline-company">ADNSU Startup və TTO & İnnovasiya və Rəqəmsal İnkişaf Agentliyi (İRİA)</div>
-              </div>
-              <div class="timeline-badge">2026 • 6 ay</div>
-            </div>
-            <ul class="timeline-bullets">
-              <li>Süni İntellekt (AI) və Data Analitika istiqamətində innovativ layihəyə rəhbərlik etdim.</li>
-              <li>İstifadəçilərlə təbii səslə ünsiyyət quran AI əsaslı Voice Chatbot həllinin konseptual memarlığını və funksional tələblərini formalaşdırdım.</li>
-              <li>Startup ideyasının bazar araşdırması, biznes dəyərinin ölçülməsi və MVP (Minimum Viable Product) prototipinin komanda ilə hazırlanmasını idarə etdim.</li>
-            </ul>
-            <div class="timeline-tags">
-              <span class="t-tag">Team Leadership</span>
-              <span class="t-tag">Voice AI</span>
-              <span class="t-tag">Data Analytics</span>
-              <span class="t-tag">MVP Development</span>
-              <span class="t-tag">İRİA</span>
-            </div>
-          </div>
-        </div>
+        </article>
 
-        <!-- Item 2: UrbanLab 13 Winner -->
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <div class="timeline-header">
-              <div>
-                <h3 class="timeline-role">UrbanLab 13 Qalibi (Tədqiqatçı & Analitik)</h3>
-                <div class="timeline-company">World Urban Forum (WUF)</div>
-              </div>
-              <div class="timeline-badge">2026</div>
-            </div>
-            <ul class="timeline-bullets">
-              <li>Süni intellekt dəstəyi ilə Bakı şəhərinin real küçə məkanlarının inkluziv urbanistika standartlarına uyğun yenidən dizaynı layihəsini təqdim etdim.</li>
-              <li>Şəhər planlaşdırılması prosesində data əsaslı analiz və qərarvermə üzrə yüksək nəticə göstərərək qalib olduq.</li>
+        <!-- 02: Omnitrix Team Lead -->
+        <article class="exp-row reveal">
+          <div class="exp-num-col">
+            <span class="exp-num">02</span>
+            <span class="exp-period">2026 · 6 AY</span>
+          </div>
+          <div>
+            <h3 class="exp-role-title">Omnitrix Komanda Rəhbəri (Team Lead)</h3>
+            <div class="exp-org">ADNSU Startup &amp; TTO · İRİA İnkubasiya</div>
+          </div>
+          <div class="exp-details-col">
+            <ul class="exp-bullets">
+              <li>Süni İntellekt və Data Analitika istiqamətində startap layihəsinə və komandaya rəhbərlik.</li>
+              <li>İstifadəçilərlə səsli ünsiyyət quran AI Voice Chatbot həllinin konseptual memarlığı, funksional tələbləri və MVP prototipinin hazırlanması.</li>
+              <li>Bazar araşdırması, texnoloji həllin biznes dəyərinin ölçülməsi və investor təqdimatları.</li>
             </ul>
-            <div class="timeline-tags">
-              <span class="t-tag">Urban Analytics</span>
-              <span class="t-tag">AI Design</span>
-              <span class="t-tag">Inclusive Architecture</span>
-              <span class="t-tag">World Urban Forum</span>
+            <div class="exp-tags">
+              <span class="exp-tag">Team Lead</span>
+              <span class="exp-tag">Voice AI</span>
+              <span class="exp-tag">NLP</span>
+              <span class="exp-tag">MVP</span>
+              <span class="exp-tag">İRİA</span>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- Item 3: ETİM Defense Ministry -->
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <div class="timeline-header">
-              <div>
-                <h3 class="timeline-role">Milli Mühəndis Hazırlığı Mütəxəssisi</h3>
-                <div class="timeline-company">Müdafiə Sənayesi Nazirliyi — Elmi-Tədqiqat və İnnovasiya Mərkəzi (ETİM)</div>
-              </div>
-              <div class="timeline-badge">2026 • 5 ay</div>
-            </div>
-            <ul class="timeline-bullets">
-              <li>Milli Mühəndis Hazırlığı Proqramının qalibi olaraq robototexnika sistemlərinin proqramlaşdırılması üzrə intensiv praktiki təlim keçdim.</li>
-              <li>Linux (Ubuntu), OpenCV ilə görüntü emalı (Computer Vision), Deep Learning (ANN, CNN, backpropagation) və model optimizasiyası üzrə real təcrübə qazandım.</li>
-              <li>NLP və LLM modellərinin data preprocessing və tətbiqi sahəsində praktiki bilikləri inkişaf etdirdim.</li>
+        <!-- 03: ETİM -->
+        <article class="exp-row reveal">
+          <div class="exp-num-col">
+            <span class="exp-num">03</span>
+            <span class="exp-period">2026 · 5 AY</span>
+          </div>
+          <div>
+            <h3 class="exp-role-title">Milli Mühəndis Hazırlığı Mütəxəssisi</h3>
+            <div class="exp-org">Müdafiə Sənayesi Nazirliyi · ETİM</div>
+          </div>
+          <div class="exp-details-col">
+            <ul class="exp-bullets">
+              <li>Milli Mühəndis Hazırlığı Proqramı çərçivəsində robototexnika sistemlərinin proqramlaşdırılması üzrə intensiv praktiki hazırlıq.</li>
+              <li>Linux (Ubuntu), OpenCV ilə təsvir emalı, Deep Learning (ANN, CNN, backpropagation), CVAT data etiketləmə və model optimallaşdırılması.</li>
+              <li>LLM və NLP modellərinin data preprocessing və tətbiq mexanizmləri üzərində praktiki iş.</li>
             </ul>
-            <div class="timeline-tags">
-              <span class="t-tag">Linux Ubuntu</span>
-              <span class="t-tag">OpenCV</span>
-              <span class="t-tag">Deep Learning (CNN/ANN)</span>
-              <span class="t-tag">LLM & NLP</span>
-              <span class="t-tag">ETİM</span>
+            <div class="exp-tags">
+              <span class="exp-tag">ETİM</span>
+              <span class="exp-tag">Linux Ubuntu</span>
+              <span class="exp-tag">OpenCV</span>
+              <span class="exp-tag">CNN / ANN</span>
+              <span class="exp-tag">LLM &amp; NLP</span>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- Item 4: WRC World Robot Championship -->
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <div class="timeline-header">
-              <div>
-                <h3 class="timeline-role">World Robot Championship (WRC) — 1/4 Finalisti</h3>
-                <div class="timeline-company">Bots Combat Kateqoriyası</div>
-              </div>
-              <div class="timeline-badge">2024 - 2025</div>
-            </div>
-            <ul class="timeline-bullets">
-              <li>Komanda ilə birlikdə döyüş robotunun dizaynı, mexaniki yığılması və proqramlaşdırılmasında birbaşa iştirak etdim.</li>
-              <li>Robotun hərəkət alqoritmlərinin optimallaşdırılması, sensor kalibrasiyası və poliqon testlərini apardım.</li>
-              <li>Gərgin rəqabət şəraitində komandamız yarışda 1/4 final mərhələsinə yüksəldi.</li>
+        <!-- 04: UrbanLab 13 -->
+        <article class="exp-row reveal">
+          <div class="exp-num-col">
+            <span class="exp-num">04</span>
+            <span class="exp-period">2026</span>
+          </div>
+          <div>
+            <h3 class="exp-role-title">UrbanLab 13 Qalibi (Tədqiqatçı &amp; Analitik)</h3>
+            <div class="exp-org">World Urban Forum (WUF)</div>
+          </div>
+          <div class="exp-details-col">
+            <ul class="exp-bullets">
+              <li>Süni intellekt dəstəyi ilə Bakı şəhərinin real küçə məkanlarının inkluziv urbanistika standartlarına uyğun yenidən dizaynı.</li>
+              <li>Şəhər planlaşdırılması prosesində data əsaslı analiz və komanda qərarverməsi üzrə 1-ci yer qalibiyyəti.</li>
             </ul>
-            <div class="timeline-tags">
-              <span class="t-tag">WRC</span>
-              <span class="t-tag">Robotics Engineering</span>
-              <span class="t-tag">Bots Combat</span>
-              <span class="t-tag">Motion Algorithms</span>
+            <div class="exp-tags">
+              <span class="exp-tag">World Urban Forum</span>
+              <span class="exp-tag">AI Urban Design</span>
+              <span class="exp-tag">Data Analytics</span>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- Item 5: Election Observer -->
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <div class="timeline-header">
-              <div>
-                <h3 class="timeline-role">Müşahidəçi (Monitorinq və Hesabatlılıq)</h3>
-                <div class="timeline-company">Azərbaycan Respublikası Bələdiyyə Seçkiləri</div>
-              </div>
-              <div class="timeline-badge">2025</div>
-            </div>
-            <ul class="timeline-bullets">
-              <li>Seçki prosesinin şəffaflığının monitorinqini həyata keçirdim.</li>
-              <li>Obyektivlik, yüksək diqqətlilik və məsuliyyət prinsipləri ilə hesabatlandırma apardım.</li>
+        <!-- 05: WRC -->
+        <article class="exp-row reveal">
+          <div class="exp-num-col">
+            <span class="exp-num">05</span>
+            <span class="exp-period">2024 — 2025</span>
+          </div>
+          <div>
+            <h3 class="exp-role-title">World Robot Championship — 1/4 Finalist</h3>
+            <div class="exp-org">Bots Combat Kateqoriyası · Technoxian</div>
+          </div>
+          <div class="exp-details-col">
+            <ul class="exp-bullets">
+              <li>Döyüş robotunun mexaniki dizaynı, daxili motor/elektronika yığılması və proqramlaşdırılması.</li>
+              <li>Hərəkət alqoritmlərinin optimallaşdırılması, poliqon sınaqları və beynəlxalq yarışda 1/4 final mərhələsi.</li>
             </ul>
-            <div class="timeline-tags">
-              <span class="t-tag">Monitorinq</span>
-              <span class="t-tag">Hesabatlılıq</span>
-              <span class="t-tag">Detallara Diqqət</span>
+            <div class="exp-tags">
+              <span class="exp-tag">WRC</span>
+              <span class="exp-tag">Bots Combat</span>
+              <span class="exp-tag">Hardware</span>
+              <span class="exp-tag">Motion Control</span>
             </div>
           </div>
-        </div>
+        </article>
+
+        <!-- 06: Election Observer -->
+        <article class="exp-row reveal">
+          <div class="exp-num-col">
+            <span class="exp-num">06</span>
+            <span class="exp-period">2025</span>
+          </div>
+          <div>
+            <h3 class="exp-role-title">Müşahidəçi (Monitorinq &amp; Hesabatlılıq)</h3>
+            <div class="exp-org">AR Bələdiyyə Seçkiləri</div>
+          </div>
+          <div class="exp-details-col">
+            <ul class="exp-bullets">
+              <li>Seçki prosesinin müstəqil monitorinqi, faktların dəqiq sənədləşdirilməsi və obyektiv hesabatlılıq.</li>
+            </ul>
+            <div class="exp-tags">
+              <span class="exp-tag">Monitorinq</span>
+              <span class="exp-tag">Sənədləşdirmə</span>
+              <span class="exp-tag">Hesabatlılıq</span>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       FEATURED PROJECTS SECTION
-       ========================================================================== -->
-  <section class="projects-section" id="projects">
+  <!-- ========================================================================
+       04. SELECTED PROJECTS — RESFLOW DARK STUDIO CARDS
+       ======================================================================== -->
+  <section class="stage-section" id="projects">
     <div class="container">
-      <div class="section-header">
-        <div class="section-tag">03 • Layihələr & Mühəndislik</div>
-        <h2 class="section-title">İnnovasiya & <span class="gradient-text">Kod Arxitekturası</span></h2>
-        <p class="section-subtitle">Robototexnika, süni intellekt, data vizuallaşdırma və RAG sistemləri üzrə real işlərim.</p>
+      <div class="section-head reveal">
+        <div>
+          <div class="section-index-kicker">04 // SEÇİLMİŞ İŞLƏR &amp; GITHUB</div>
+          <h2 class="section-display-title">LAYİHƏLƏR</h2>
+        </div>
+        <p class="section-head-note">
+          Müdafiə texnologiyaları, LLM agentləri, RAG qiymətləndirmə sistemləri, robototexnika və interaktiv Power BI həlləri.
+        </p>
       </div>
 
-      <!-- Category Filter Tabs -->
-      <div class="project-filters">
-        <button class="filter-btn active" data-filter="all">Hamısı</button>
-        <button class="filter-btn" data-filter="robotics">Robototexnika</button>
-        <button class="filter-btn" data-filter="ai-llm">Süni İntellekt & LLM</button>
-        <button class="filter-btn" data-filter="data">Data Analitika</button>
-        <button class="filter-btn" data-filter="urban">Urbanistika</button>
+      <!-- Filter Pills -->
+      <div class="filter-bar reveal" role="tablist" aria-label="Layihə filtrləri">
+        <button class="filter-pill active" data-filter="all">Hamısı (09)</button>
+        <button class="filter-pill" data-filter="ai">AI &amp; LLM</button>
+        <button class="filter-pill" data-filter="robotics">Robotics &amp; Vision</button>
+        <button class="filter-pill" data-filter="data">Data &amp; Power BI</button>
       </div>
 
       <div class="projects-grid">
-        <!-- Project 1: WRC Combat Bot -->
-        <div class="project-card-wrap" data-category="robotics">
-          <div class="glass-card project-card">
-            <div class="project-top">
-              <div class="project-icon">🤖</div>
-              <div class="project-links">
-                <a href="#gallery" class="proj-link-btn" title="Qalereyada bax">👁</a>
-              </div>
+        <!-- Project 01 (Wide Feature) -->
+        <article class="project-card project-card--wide reveal" data-category="ai robotics" style="--card-accent: var(--color-flow-green);">
+          <div>
+            <div class="proj-top">
+              <span class="proj-index-cat">01 // AZSHIELD DEFENCE · EDGE AI</span>
+              <span class="proj-action-link">AKTİV R&amp;D</span>
             </div>
-            <div class="project-category">Robototexnika & Hardware</div>
-            <h3 class="project-title">WRC Combat Bot (Döyüş Robotu)</h3>
-            <p class="project-desc">
-              World Robot Championship Bots Combat kateqoriyası üçün hazırlanmış yüksək manevr qabiliyyətinə və zərbə gücünə malik döyüş robotu. Hərəkət alqoritmlərinin optimizasiyası və tele-idarəetmə protokolları ilə 1/4 finala yüksəlmişdir.
+            <h3 class="proj-title">AVTONOM PUA ÜÇÜN EDGE COMPUTER VISION SİSTEMİ</h3>
+            <p class="proj-desc">
+              Batur və BARS dron platformaları üçün real-zamanlı hədəf aşkarlanması, Kalman/DeepSORT izləmə və TensorRT ilə aşağı gecikməli kənar süni intellekt (Edge AI) inference boru kəməri.
             </p>
-            <div class="project-techs">
-              <span class="tech-tag">C/C++</span>
-              <span class="tech-tag">Motor Drivers</span>
-              <span class="tech-tag">Sensors</span>
-              <span class="tech-tag">Hardware Design</span>
-            </div>
           </div>
-        </div>
+          <div class="proj-tags">
+            <span class="proj-tag">PyTorch</span>
+            <span class="proj-tag">OpenCV</span>
+            <span class="proj-tag">TensorRT</span>
+            <span class="proj-tag">Target Tracking</span>
+            <span class="proj-tag">Autonomous UAV</span>
+          </div>
+        </article>
 
-        <!-- Project 2: Omnitrix Voice Chatbot -->
-        <div class="project-card-wrap" data-category="ai-llm">
-          <div class="glass-card project-card">
-            <div class="project-top">
-              <div class="project-icon">🎙️</div>
-              <div class="project-links">
-                <span class="proj-link-btn" title="İnkubasiya Layihəsi">★</span>
-              </div>
+        <!-- Project 02 -->
+        <article class="project-card reveal" data-category="data" style="--card-accent: var(--color-ticker-yellow);">
+          <div>
+            <div class="proj-top">
+              <span class="proj-index-cat">02 // POWER BI &amp; DAX</span>
+              <button class="proj-action-link open-video-trigger" data-video="images/powerbi_dashboard.mp4" data-caption="Power BI: İnteraktiv Satış və Gəlir Analitikası Dashboardı">VİDEO ↗</button>
             </div>
-            <div class="project-category">AI Voice & NLP</div>
-            <h3 class="project-title">Omnitrix AI Voice Chatbot</h3>
-            <p class="project-desc">
-              ADNSU Startup & TTO və İRİA inkubasiya proqramı çərçivəsində rəhbərlik etdiyim AI əsaslı səsli ünsiyyət həlli. İstifadəçi nitqini təhlil edən, səsli sual-cavab aparan və biznes proseslərinə inteqrasiya olunan MVP platforması.
+            <h3 class="proj-title">SATIŞ VƏ GƏLİR ANALİTİKASI DASHBOARDI</h3>
+            <p class="proj-desc">
+              Kanallar üzrə gəlir, aylıq dinamika və ölkələr üzrə satış göstəricilərini vahid data modelində birləşdirən interaktiv Power BI hesabatı.
             </p>
-            <div class="project-techs">
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">Voice AI</span>
-              <span class="tech-tag">NLP</span>
-              <span class="tech-tag">FastAPI</span>
-              <span class="tech-tag">Product Management</span>
-            </div>
           </div>
-        </div>
+          <div class="proj-tags">
+            <span class="proj-tag">Power BI</span>
+            <span class="proj-tag">DAX</span>
+            <span class="proj-tag">SQL</span>
+            <span class="proj-tag">Data Modeling</span>
+          </div>
+        </article>
 
-        <!-- Project 3: UrbanLab 13 Inclusive Streets -->
-        <div class="project-card-wrap" data-category="urban data">
-          <div class="glass-card project-card">
-            <div class="project-top">
-              <div class="project-icon">🏙️</div>
-              <div class="project-links">
-                <span class="proj-link-btn" title="World Urban Forum Qalibi">🏆</span>
-              </div>
+        <!-- Project 03 -->
+        <article class="project-card reveal" data-category="ai" style="--card-accent: var(--color-electric-blue);">
+          <div>
+            <div class="proj-top">
+              <span class="proj-index-cat">03 // LLM AGENT ARCHITECTURE</span>
+              <a href="https://github.com/hnarminn/tool-calling-agent" target="_blank" rel="noopener noreferrer" class="proj-action-link">GITHUB ↗</a>
             </div>
-            <div class="project-category">Urbanistika & AI</div>
-            <h3 class="project-title">UrbanLab 13 — AI İnkluziv Şəhər Layihəsi</h3>
-            <p class="project-desc">
-              Bakı küçələrinin data əsaslı analizi və inkluziv urbanistika standartlarına uyğunlaşdırılması üçün AI konsepti. Piyada axınları və əlçatanlıq datalarının təhlili ilə Dünya Urban Forumunda qalib gəlmiş layihə.
+            <h3 class="proj-title">TOOL-CALLING AI AGENT</h3>
+            <p class="proj-desc">
+              İstifadəçi niyyətini müstəqil təhlil edərək xarici alətləri (kalkulyator, axtarış, API funksiyaları) avtonom seçib icra edən Python əsaslı agent arxitekturası.
             </p>
-            <div class="project-techs">
-              <span class="tech-tag">Data Analytics</span>
-              <span class="tech-tag">AI Simulation</span>
-              <span class="tech-tag">GIS</span>
-              <span class="tech-tag">Urban Planning</span>
-            </div>
           </div>
-        </div>
+          <div class="proj-tags">
+            <span class="proj-tag">Python</span>
+            <span class="proj-tag">Function Calling</span>
+            <span class="proj-tag">Claude / LLM SDK</span>
+          </div>
+        </article>
 
-        <!-- Project 4: Tool-Calling AI Agent -->
-        <div class="project-card-wrap" data-category="ai-llm">
-          <div class="glass-card project-card">
-            <div class="project-top">
-              <div class="project-icon">⚡</div>
-              <div class="project-links">
-                <a href="https://github.com/hnarminn/tool-calling-agent" target="_blank" class="proj-link-btn" title="GitHub Koduna Bax">↗</a>
-              </div>
+        <!-- Project 04 -->
+        <article class="project-card reveal" data-category="ai" style="--card-accent: var(--color-orbit-violet);">
+          <div>
+            <div class="proj-top">
+              <span class="proj-index-cat">04 // RETRIEVAL-AUGMENTED GEN</span>
+              <a href="https://github.com/hnarminn/rag" target="_blank" rel="noopener noreferrer" class="proj-action-link">GITHUB ↗</a>
             </div>
-            <div class="project-category">LLM Agent Architecture</div>
-            <h3 class="project-title">Tool-Calling AI Agent (Claude SDK)</h3>
-            <p class="project-desc">
-              Anthropic Claude-un Tool Use (Function Calling) xüsusiyyəti əsasında istifadəçi niyyətini avtonom dərk edən, kalkulyator, hava proqnozu və veb axtarış kimi alətləri müstəqil seçib çağıran intellektual agent sistemi.
+            <h3 class="proj-title">RAG — SƏNƏDLƏRİNİZLƏ DANIŞIN</h3>
+            <p class="proj-desc">
+              Korporativ və tədqiqat sənədlərini vektor bazasına indeksləyərək mənbə istinadları ilə dəqiq, hallusinasiyasız cavablar verən sənəd köməkçisi.
             </p>
-            <div class="project-techs">
-              <span class="tech-tag">Python</span>
-              <span class="tech-tag">Anthropic API</span>
-              <span class="tech-tag">Function Calling</span>
-              <span class="tech-tag">Agents</span>
-            </div>
           </div>
-        </div>
+          <div class="proj-tags">
+            <span class="proj-tag">RAG</span>
+            <span class="proj-tag">Vector DB</span>
+            <span class="proj-tag">Embeddings</span>
+            <span class="proj-tag">Python</span>
+          </div>
+        </article>
 
-        <!-- Project 5: RAG Document Assistant -->
-        <div class="project-card-wrap" data-category="ai-llm">
-          <div class="glass-card project-card">
-            <div class="project-top">
-              <div class="project-icon">📚</div>
-              <div class="project-links">
-                <a href="https://github.com/hnarminn/rag" target="_blank" class="proj-link-btn" title="GitHub Koduna Bax">↗</a>
-              </div>
+        <!-- Project 05 -->
+        <article class="project-card reveal" data-category="ai" style="--card-accent: var(--color-mint-signal);">
+          <div>
+            <div class="proj-top">
+              <span class="proj-index-cat">05 // AI EVALUATION &amp; MLOPS</span>
+              <a href="https://github.com/hnarminn/rag-eval-framework-" target="_blank" rel="noopener noreferrer" class="proj-action-link">GITHUB ↗</a>
             </div>
-            <div class="project-category">RAG & Vektor Axtarışı</div>
-            <h3 class="project-title">RAG — "Sənədlərinizlə Danışın"</h3>
-            <p class="project-desc">
-              Retrieval-Augmented Generation sistemi. İstifadəçilərin korporativ və tədqiqat sənədlərindən mənbə istinadları ilə dəqiq, hallusinasiyasız və etibarlı cavablar çıxaran sənəd köməkçisi.
+            <h3 class="proj-title">RAG QİYMƏTLƏNDİRMƏ ÇƏRÇİVƏSİ</h3>
+            <p class="proj-desc">
+              RAG sistemlərinin cavab dəqiqliyini, kontekst uyğunluğunu və xəta nümunələrini ölçən avtomatlaşdırılmış sınaq və qiymətləndirmə hesabat sistemi.
             </p>
-            <div class="project-techs">
-              <span class="tech-tag">RAG</span>
-              <span class="tech-tag">Vector DB</span>
-              <span class="tech-tag">Embeddings</span>
-              <span class="tech-tag">LangChain</span>
-            </div>
           </div>
-        </div>
+          <div class="proj-tags">
+            <span class="proj-tag">Eval Metrics</span>
+            <span class="proj-tag">Error Analysis</span>
+            <span class="proj-tag">Python</span>
+          </div>
+        </article>
 
-        <!-- Project 6: RAG Evaluation Framework -->
-        <div class="project-card-wrap" data-category="ai-llm">
-          <div class="glass-card project-card">
-            <div class="project-top">
-              <div class="project-icon">🔬</div>
-              <div class="project-links">
-                <a href="https://github.com/hnarminn/rag-eval-framework-" target="_blank" class="proj-link-btn" title="GitHub Koduna Bax">↗</a>
-              </div>
+        <!-- Project 06 -->
+        <article class="project-card reveal" data-category="ai" style="--card-accent: var(--color-pulse-pink);">
+          <div>
+            <div class="proj-top">
+              <span class="proj-index-cat">06 // DEVELOPER TOOLING</span>
+              <a href="https://github.com/hnarminn/llm-code-reviewer" target="_blank" rel="noopener noreferrer" class="proj-action-link">GITHUB ↗</a>
             </div>
-            <div class="project-category">AI Testing & MLOps</div>
-            <h3 class="project-title">RAG Qiymətləndirmə Çərçivəsi (Eval)</h3>
-            <p class="project-desc">
-              AI çıxışının qiymətləndirilməsi, sual-cavab test dəstləri, uğursuzluqların təhlili və kiçik açıq qaynaqlı modellərin performansının optimallaşdırılması üçün qurulmuş tam sınaq mühiti.
+            <h3 class="proj-title">SMART LLM CODE REVIEWER</h3>
+            <p class="proj-desc">
+              Kod bazasında keyfiyyət, performans və təhlükəsizlik boşluqlarını avtomatik skan edib strukturlaşdırılmış hesabat qaytaran LLM audit aləti.
             </p>
-            <div class="project-techs">
-              <span class="tech-tag">Evaluation Metrics</span>
-              <span class="tech-tag">Model Fine-Tuning</span>
-              <span class="tech-tag">Error Analysis</span>
-              <span class="tech-tag">Python</span>
-            </div>
           </div>
-        </div>
+          <div class="proj-tags">
+            <span class="proj-tag">LLM API</span>
+            <span class="proj-tag">Static Analysis</span>
+            <span class="proj-tag">JSON Schema</span>
+          </div>
+        </article>
 
-        <!-- Project 7: Smart Code Reviewer -->
-        <div class="project-card-wrap" data-category="ai-llm">
-          <div class="glass-card project-card">
-            <div class="project-top">
-              <div class="project-icon">🛡️</div>
-              <div class="project-links">
-                <a href="https://github.com/hnarminn/llm-code-reviewer" target="_blank" class="proj-link-btn" title="GitHub Koduna Bax">↗</a>
-              </div>
+        <!-- Project 07 -->
+        <article class="project-card reveal" data-category="ai" style="--card-accent: var(--color-flow-green);">
+          <div>
+            <div class="proj-top">
+              <span class="proj-index-cat">07 // ADNSU &amp; İRİA STARTUP</span>
+              <span class="proj-action-link">TEAM LEAD</span>
             </div>
-            <div class="project-category">Developer Tooling</div>
-            <h3 class="project-title">Smart LLM Code Reviewer</h3>
-            <p class="project-desc">
-              Kod keyfiyyətini, təhlükəsizlik boşluqlarını və performans problemlərini skan edən və strukturlaşdırılmış JSON formatında peşəkar tövsiyələr qaytaran LLM əsaslı avtomatlaşdırılmış audit aləti.
+            <h3 class="proj-title">OMNİTRİX VOICE AI CHATBOT</h3>
+            <p class="proj-desc">
+              Müştəri xidmətləri üçün təbii səslə ünsiyyət quran, nitqi analiz edən və biznes proseslərinə inteqrasiya olunan səsli süni intellekt platforması.
             </p>
-            <div class="project-techs">
-              <span class="tech-tag">OpenAI API</span>
-              <span class="tech-tag">Static Analysis</span>
-              <span class="tech-tag">JSON Schema</span>
-              <span class="tech-tag">Security</span>
-            </div>
           </div>
-        </div>
+          <div class="proj-tags">
+            <span class="proj-tag">Voice AI</span>
+            <span class="proj-tag">NLP</span>
+            <span class="proj-tag">FastAPI</span>
+            <span class="proj-tag">MVP</span>
+          </div>
+        </article>
 
-        <!-- Project 8: ETİM Computer Vision -->
-        <div class="project-card-wrap" data-category="robotics ai-llm">
-          <div class="glass-card project-card">
-            <div class="project-top">
-              <div class="project-icon">👁️</div>
-              <div class="project-links">
-                <span class="proj-link-btn" title="Müdafiə Sənayesi Nazirliyi ETİM">★</span>
-              </div>
+        <!-- Project 08 -->
+        <article class="project-card reveal" data-category="robotics" style="--card-accent: var(--color-warm-orange);">
+          <div>
+            <div class="proj-top">
+              <span class="proj-index-cat">08 // WRC BOTS COMBAT</span>
+              <span class="proj-action-link">1/4 FİNAL</span>
             </div>
-            <div class="project-category">Computer Vision & Deep Learning</div>
-            <h3 class="project-title">ETİM Təsvir Emalı & Dərin Öyrənmə</h3>
-            <p class="project-desc">
-              OpenCV ilə real zamanlı görüntü emalı, ANN və CNN arxitekturaları, backpropagation və təsvir ilkin emalı (preprocessing). CVAT aləti ilə data etiketləmə və robot manipulyatorları üçün obyekt tanıma.
+            <h3 class="proj-title">WRC DÖYÜŞ ROBOTU</h3>
+            <p class="proj-desc">
+              World Robot Championship Bots Combat kateqoriyası üçün hazırlanmış, yüksək manevr qabiliyyətli, optimallaşdırılmış hərəkət alqoritmli döyüş robotu.
             </p>
-            <div class="project-techs">
-              <span class="tech-tag">OpenCV</span>
-              <span class="tech-tag">CNN / ANN</span>
-              <span class="tech-tag">CVAT</span>
-              <span class="tech-tag">Linux Ubuntu</span>
-            </div>
           </div>
-        </div>
+          <div class="proj-tags">
+            <span class="proj-tag">Hardware</span>
+            <span class="proj-tag">Motor Drivers</span>
+            <span class="proj-tag">C/C++</span>
+            <span class="proj-tag">Sensors</span>
+          </div>
+        </article>
 
-        <!-- Project 9: Data Analytics & Power BI -->
-        <div class="project-card-wrap" data-category="data">
-          <div class="glass-card project-card">
-            <div class="project-top">
-              <div class="project-icon">📈</div>
-              <div class="project-links">
-                <span class="proj-link-btn" title="Apex Business School">★</span>
-              </div>
+        <!-- Project 09 -->
+        <article class="project-card reveal" data-category="robotics data" style="--card-accent: var(--color-electric-blue);">
+          <div>
+            <div class="proj-top">
+              <span class="proj-index-cat">09 // ETİM &amp; URBANLAB 13</span>
+              <span class="proj-action-link">QALİB</span>
             </div>
-            <div class="project-category">Data Analitika & BI</div>
-            <h3 class="project-title">Power BI & Python Biznes Dashboardları</h3>
-            <p class="project-desc">
-              "Zirvəyə doğru" təqaüdü çərçivəsində şirkət məlumatlarının ETL prosesi, SQL sorğuları, DAX düsturları və interaktiv Power BI hesabatları. Satış, logistika və əməliyyat göstəricilərinin vizuallaşdırılması.
+            <h3 class="proj-title">ETİM OPENCV &amp; URBANLAB 13 AI</h3>
+            <p class="proj-desc">
+              Laplacian/Qaus adaptiv filtrləri ilə təsvir emalı (ETİM) və Bakı küçələrinin inkluziv urbanistika üçün data əsaslı AI yenidən dizaynı (WUF 1-ci yer).
             </p>
-            <div class="project-techs">
-              <span class="tech-tag">Power BI</span>
-              <span class="tech-tag">DAX</span>
-              <span class="tech-tag">SQL</span>
-              <span class="tech-tag">Excel Pivot</span>
-              <span class="tech-tag">Pandas</span>
-            </div>
           </div>
-        </div>
+          <div class="proj-tags">
+            <span class="proj-tag">OpenCV</span>
+            <span class="proj-tag">Deep Learning</span>
+            <span class="proj-tag">Urban AI</span>
+            <span class="proj-tag">GIS</span>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       TECHNICAL SKILLS SECTION
-       ========================================================================== -->
-  <section class="skills-section" id="skills">
+  <!-- ========================================================================
+       05. LINKEDIN POSTS & ACTIVITY JOURNAL
+       ======================================================================== -->
+  <section class="stage-section stage-section--dark" id="posts">
     <div class="container">
-      <div class="section-header">
-        <div class="section-tag">04 • Bacarıqlar & Texnoloji Stack</div>
-        <h2 class="section-title">Texniki & Mühəndislik <span class="gradient-text">Bacarıqları</span></h2>
-        <p class="section-subtitle">Real layihələrdə və laboratoriya mühitində tətbiq olunan alətlər və sistemlər.</p>
+      <div class="section-head reveal">
+        <div>
+          <div class="section-index-kicker">05 // LINKEDIN POSTLARI &amp; YENİLİKLƏR</div>
+          <h2 class="section-display-title">SON PAYLAŞIMLAR</h2>
+        </div>
+        <p class="section-head-note">
+          LinkedIn profilimdə paylaşdığım layihə demoları, tədqiqat nəticələri, yarış nailiyyətləri və texniki təcrübələr.
+        </p>
       </div>
 
-      <div class="skills-matrix">
-        <!-- Card 1: Data Analytics & BI -->
-        <div class="glass-card skill-category-card">
-          <div class="skill-cat-header">
-            <div class="skill-cat-icon icon-cyan">📊</div>
-            <h3 class="skill-cat-title">Data Analitika & BI</h3>
+      <div class="posts-grid">
+        <!-- Post 1: Power BI Dashboard Video Post -->
+        <article class="post-card reveal">
+          <div class="post-media media-lightbox-trigger" data-type="video" data-src="images/powerbi_dashboard.mp4" data-caption="Power BI Desktop · Satış və Gəlir Analitikası Dashboardı">
+            <video src="images/powerbi_dashboard.mp4" autoplay muted loop playsinline></video>
+            <span class="post-badge">VİDEO DEMO · BI</span>
           </div>
-          <div class="skill-items-list">
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <span class="skill-name">Power BI (DAX, Modeling, Reports)</span>
-                <span class="skill-lvl">92%</span>
-              </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 92%;"></div></div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span>LINKEDIN POST</span>
+              <span>POWER BI · DAX</span>
             </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <span class="skill-name">Microsoft Excel Expert (MOS-211)</span>
-                <span class="skill-lvl">95%</span>
-              </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 95%;"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <span class="skill-name">SQL (Queries, Joins, Subqueries)</span>
-                <span class="skill-lvl">88%</span>
-              </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 88%;"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <span class="skill-name">Python (Pandas, NumPy, EDA)</span>
-                <span class="skill-lvl">90%</span>
-              </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 90%;"></div></div>
-            </div>
+            <h3 class="post-title">İnteraktiv Satış və Gəlir Analitikası Dashboardı</h3>
+            <p class="post-excerpt">
+              Satış kanalları, aylıq dinamika və ölkələr üzrə biznes göstəricilərini real vaxtda analiz edən Power BI Desktop layihəm.
+            </p>
+            <a href="https://www.linkedin.com/in/n%C9%99rmin-h%C9%99midzad%C9%99/recent-activity/all/" target="_blank" rel="noopener noreferrer" class="post-footer-link">
+              LinkedIn-də Bax <span>↗</span>
+            </a>
           </div>
-        </div>
+        </article>
 
-        <!-- Card 2: AI & Computer Vision -->
-        <div class="glass-card skill-category-card">
-          <div class="skill-cat-header">
-            <div class="skill-cat-icon icon-purple">🧠</div>
-            <h3 class="skill-cat-title">Süni İntellekt & CV</h3>
+        <!-- Post 2: ETİM OpenCV Image Processing -->
+        <article class="post-card reveal">
+          <div class="post-media media-lightbox-trigger" data-type="image" data-src="images/opencv_skeleton.jpg" data-caption="ETİM · OpenCV Laplacian və Qaus Filtrləri ilə Görüntü Emalı">
+            <img src="images/opencv_skeleton.jpg" alt="ETİM OpenCV Təsvir Emalı" loading="lazy">
+            <span class="post-badge">COMPUTER VISION</span>
           </div>
-          <div class="skill-items-list">
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <span class="skill-name">Computer Vision (OpenCV)</span>
-                <span class="skill-lvl">86%</span>
-              </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill fill-purple" style="width: 86%;"></div></div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span>LINKEDIN POST</span>
+              <span>ETİM · OPENCV</span>
             </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <span class="skill-name">Deep Learning (ANN, CNN, Backprop)</span>
-                <span class="skill-lvl">82%</span>
-              </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill fill-purple" style="width: 82%;"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <span class="skill-name">CVAT (Data Annotation & Labeling)</span>
-                <span class="skill-lvl">90%</span>
-              </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill fill-purple" style="width: 90%;"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <span class="skill-name">LLM, NLP & RAG Sistemləri</span>
-                <span class="skill-lvl">85%</span>
-              </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill fill-purple" style="width: 85%;"></div></div>
-            </div>
+            <h3 class="post-title">OpenCV ilə Görüntü Emalı: Laplacian, Sobel və Adaptiv Filtrlər</h3>
+            <p class="post-excerpt">
+              Müdafiə Sənayesi Nazirliyi ETİM proqramı çərçivəsində kənar aşkarlanması, səs-küyün təmizlənməsi və dərin öyrənmə hazırlıqları.
+            </p>
+            <a href="https://www.linkedin.com/in/n%C9%99rmin-h%C9%99midzad%C9%99/recent-activity/all/" target="_blank" rel="noopener noreferrer" class="post-footer-link">
+              LinkedIn-də Bax <span>↗</span>
+            </a>
           </div>
-        </div>
+        </article>
 
-        <!-- Card 3: Robotics & Mechatronics -->
-        <div class="glass-card skill-category-card">
-          <div class="skill-cat-header">
-            <div class="skill-cat-icon icon-gold">🤖</div>
-            <h3 class="skill-cat-title">Robototexnika & Mühəndislik</h3>
+        <!-- Post 3: Apex Data Analytics Presentation -->
+        <article class="post-card reveal">
+          <div class="post-media media-lightbox-trigger" data-type="video" data-src="images/data_presentation.mp4" data-caption="Apex Business School · Python ilə Data Analitika Təqdimatı">
+            <video src="images/data_presentation.mp4" autoplay muted loop playsinline></video>
+            <span class="post-badge">TƏQDİMAT · PYTHON</span>
           </div>
-          <div class="skill-items-list">
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <span class="skill-name">Robot Modelləşdirməsi & İdarəetmə</span>
-                <span class="skill-lvl">88%</span>
-              </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill fill-gold" style="width: 88%;"></div></div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span>LINKEDIN POST</span>
+              <span>APEX BUSINESS SCHOOL</span>
             </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <span class="skill-name">PLC & Məntiqi Kontrollerlər</span>
-                <span class="skill-lvl">82%</span>
-              </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill fill-gold" style="width: 82%;"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <span class="skill-name">Linux Ubuntu & Terminal</span>
-                <span class="skill-lvl">90%</span>
-              </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill fill-gold" style="width: 90%;"></div></div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <span class="skill-name">Embedded Sistemlər & C/C++ (İlkin)</span>
-                <span class="skill-lvl">75%</span>
-              </div>
-              <div class="skill-bar-bg"><div class="skill-bar-fill fill-gold" style="width: 75%;"></div></div>
-            </div>
+            <h3 class="post-title">"Zirvəyə Doğru" Təqaüdü: Python Data Analitika Müdafiəsi</h3>
+            <p class="post-excerpt">
+              Pandas, NumPy və paylanma qrafikləri əsasında hazırladığım biznes analitikası layihəsinin canlı müdafiə təqdimatı.
+            </p>
+            <a href="https://www.linkedin.com/in/n%C9%99rmin-h%C9%99midzad%C9%99/recent-activity/all/" target="_blank" rel="noopener noreferrer" class="post-footer-link">
+              LinkedIn-də Bax <span>↗</span>
+            </a>
           </div>
-        </div>
+        </article>
+
+        <!-- Post 4: Microsoft Excel Expert Satya Nadella -->
+        <article class="post-card reveal">
+          <div class="post-media media-lightbox-trigger" data-type="image" data-src="images/cert_excel_expert.jpg" data-caption="Microsoft MOS-211 Excel Expert Sertifikatı — 810/1000 bal">
+            <img src="images/cert_excel_expert.jpg" alt="Microsoft Excel Expert Sertifikatı" loading="lazy">
+            <span class="post-badge">SERTİFİKAT · 810/1000</span>
+          </div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span>LINKEDIN POST</span>
+              <span>MICROSOFT MOS-211</span>
+            </div>
+            <h3 class="post-title">Microsoft Excel Expert (MOS-211) — 810/1000 Nəticə</h3>
+            <p class="post-excerpt">
+              Microsoft CEO-su Satya Nadella-nın imzası ilə beynəlxalq Excel Expert kvalifikasiyasını uğurla qazandım.
+            </p>
+            <a href="https://www.linkedin.com/in/n%C9%99rmin-h%C9%99midzad%C9%99/recent-activity/all/" target="_blank" rel="noopener noreferrer" class="post-footer-link">
+              LinkedIn-də Bax <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Post 5: WRC Bots Combat -->
+        <article class="post-card reveal">
+          <div class="post-media media-lightbox-trigger" data-type="image" data-src="images/wrc_robot_hardware.jpg" data-caption="WRC Bots Combat · Döyüş robotunun daxili hardware quruluşu">
+            <img src="images/wrc_robot_hardware.jpg" alt="WRC Döyüş Robotu Hardware" loading="lazy">
+            <span class="post-badge">ROBOTICS · WRC</span>
+          </div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span>LINKEDIN POST</span>
+              <span>WRC 1/4 FİNAL</span>
+            </div>
+            <h3 class="post-title">Technoxian WRC &amp; Technest — Bots Combat 1/4 Final</h3>
+            <p class="post-excerpt">
+              Sıfırdan dizayn və yığımını apardığımız döyüş robotu ilə Dünya Robot Çempionatında 1/4 final mərhələsinə yüksəldik.
+            </p>
+            <a href="https://www.linkedin.com/in/n%C9%99rmin-h%C9%99midzad%C9%99/recent-activity/all/" target="_blank" rel="noopener noreferrer" class="post-footer-link">
+              LinkedIn-də Bax <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Post 6: Omnitrix & UrbanLab 13 -->
+        <article class="post-card reveal">
+          <div class="post-media media-lightbox-trigger" data-type="image" data-src="images/omnitrix_logo.jpg" data-caption="Omnitrix Voice AI · ADNSU & İRİA İnkubasiya Proqramı">
+            <img src="images/omnitrix_logo.jpg" alt="Omnitrix Voice AI" loading="lazy">
+            <span class="post-badge">STARTUP · AI</span>
+          </div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span>LINKEDIN POST</span>
+              <span>OMNİTRİX · URBANLAB 13</span>
+            </div>
+            <h3 class="post-title">Omnitrix Voice AI Rəhbərliyi &amp; UrbanLab 13 Qalibiyyəti</h3>
+            <p class="post-excerpt">
+              ADNSU &amp; İRİA inkubasiyasında AI Voice Chatbot MVP-nin qurulması və World Urban Forum UrbanLab 13 qalibiyyəti.
+            </p>
+            <a href="https://www.linkedin.com/in/n%C9%99rmin-h%C9%99midzad%C9%99/recent-activity/all/" target="_blank" rel="noopener noreferrer" class="post-footer-link">
+              LinkedIn-də Bax <span>↗</span>
+            </a>
+          </div>
+        </article>
       </div>
 
-      <!-- Addon Grid: Soft Skills & Languages -->
-      <div class="skills-addon-grid">
-        <div class="glass-card addon-card">
-          <h4 class="addon-title">♟️ Fərdi & Liderlik Bacarıqları</h4>
-          <div class="soft-skills-tags">
-            <span class="soft-tag">♟️ Şahmat Əsaslı Strateji Düşüncə</span>
-            <span class="soft-tag">👑 Komanda Rəhbərliyi (Team Lead)</span>
-            <span class="soft-tag">🔍 Analitik Problem Həlli</span>
-            <span class="soft-tag">⏱️ Vaxtın İdarə Olunması</span>
-            <span class="soft-tag">🚀 Sürətli Adaptasiya</span>
-            <span class="soft-tag">🎯 Detallara Dəqiq Fokus</span>
-            <span class="soft-tag">🗣️ Effektiv Ünsiyyət və Təqdimat</span>
-          </div>
+      <!-- Direct LinkedIn Live Activity Banner -->
+      <div class="linkedin-banner reveal">
+        <div class="linkedin-banner-text">
+          <h3>BÜTÜN YENİ LINKEDIN POSTLARIMI İZLƏ</h3>
+          <p>Ən son mühəndislik paylaşımlarım, AzShield Defence və AI qeydlərim birbaşa LinkedIn fəaliyyət lentimdə.</p>
         </div>
-
-        <div class="glass-card addon-card">
-          <h4 class="addon-title">🌐 Dil Bilikləri</h4>
-          <div class="languages-list">
-            <div class="lang-row">
-              <span class="lang-name">Azərbaycan dili</span>
-              <span class="lang-level">Ana Dili (Native)</span>
-            </div>
-            <div class="lang-row">
-              <span class="lang-name">İngilis dili</span>
-              <span class="lang-level">A2 - B1 (Texniki / İşgüzar)</span>
-            </div>
-            <div class="lang-row">
-              <span class="lang-name">Türk dili</span>
-              <span class="lang-level">B1 (Sərbəst)</span>
-            </div>
-          </div>
-        </div>
+        <a href="https://www.linkedin.com/in/n%C9%99rmin-h%C9%99midzad%C9%99/recent-activity/all/" target="_blank" rel="noopener noreferrer" class="btn-primary-kinetic">
+          LinkedIn Aktivliyini Aç <span>↗</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       EDUCATION & CERTIFICATIONS SECTION
-       ========================================================================== -->
-  <section class="education-section" id="education">
+  <!-- ========================================================================
+       06. EXHIBITION ARCHIVE (PHILIPP ANTONI SLICES) + EDUCATION & CERTS
+       ======================================================================== -->
+  <section class="stage-section" id="archive">
     <div class="container">
-      <div class="section-header">
-        <div class="section-tag">05 • Təhsil & Kvalifikasiya</div>
-        <h2 class="section-title">Akademik Yolum & <span class="gradient-text">Sertifikatlar</span></h2>
-        <p class="section-subtitle">Dövlət universitetində fundamental mühəndislik və beynəlxalq peşəkar sertifikasiyalar.</p>
+      <div class="section-head reveal">
+        <div>
+          <div class="section-index-kicker">06 // İNTERAKTİV SƏRGİ &amp; KVALİFİKASİYA</div>
+          <h2 class="section-display-title">ARXİV &amp; TƏHSİL</h2>
+        </div>
+        <p class="section-head-note">
+          Kursoru zolaqların üzərinə gətirərək tam rəngli görünüşü açın və ya böyütmək üçün üzərinə klikləyin.
+        </p>
       </div>
 
-      <div class="edu-cert-grid">
-        <!-- Left: Education Column -->
-        <div class="edu-stack">
-          <!-- ADNSU -->
-          <div class="glass-card edu-card">
-            <div class="edu-period">2023 — 2027 (Davam edir)</div>
-            <h3 class="edu-degree">Robototexnika və Mexatronika Mühəndisliyi</h3>
-            <div class="edu-school">Azərbaycan Dövlət Neft və Sənaye Universiteti (ADNSU) • İT və İdarəetmə Fakültəsi</div>
-            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
-              Mühəndislik nəzəriyyəsi, tətbiqi riyaziyyat, rəqəmsal idarəetmə sistemləri və intellektual robotların proqramlaşdırılması üzrə bakalavr təhsili.
-            </p>
-            <div class="edu-courses-list">
-              <span class="course-tag">Robotların idarə olunması</span>
-              <span class="course-tag">Süni intellekt</span>
-              <span class="course-tag">Verilənlər strukturu və alqoritmlər</span>
-              <span class="course-tag">PLC Kontrollerlər</span>
-              <span class="course-tag">Maşın və mexanizmlər nəzəriyyəsi</span>
-              <span class="course-tag">Robotların kompüter modelləşdirilməsi</span>
-              <span class="course-tag">Rəqəmsal siqnallar və təsvirlərin işlənməsi</span>
-              <span class="course-tag">Rəqəmsal kommunikasiya</span>
-              <span class="course-tag">Verilənlər bazası sistemləri</span>
-              <span class="course-tag">İntellektual robotlar</span>
+      <!-- Philipp Antoni Monochrome-to-Color Exhibition Slice Wall -->
+      <div class="exhibition-strip reveal" aria-label="İnteraktiv sərgi zolağı">
+        <div class="exhibition-slice media-lightbox-trigger" data-type="video" data-src="images/powerbi_dashboard.mp4" data-caption="Power BI Desktop · Satış və Gəlir Analitikası Dashboardı">
+          <video src="images/powerbi_dashboard.mp4" autoplay muted loop playsinline></video>
+          <div class="slice-caption">
+            <div class="slice-tag">01 · POWER BI</div>
+            <div class="slice-title">Satış &amp; Gəlir Dashboardı</div>
+          </div>
+        </div>
+        <div class="exhibition-slice media-lightbox-trigger" data-type="image" data-src="images/wrc_robot_hardware.jpg" data-caption="WRC Bots Combat · Döyüş robotunun daxili mexanizmi">
+          <img src="images/wrc_robot_hardware.jpg" alt="WRC Robot Hardware" loading="lazy">
+          <div class="slice-caption">
+            <div class="slice-tag">02 · HARDWARE</div>
+            <div class="slice-title">WRC Döyüş Robotu</div>
+          </div>
+        </div>
+        <div class="exhibition-slice media-lightbox-trigger" data-type="image" data-src="images/opencv_skeleton.jpg" data-caption="ETİM · OpenCV Laplacian və Qaus filtrləri">
+          <img src="images/opencv_skeleton.jpg" alt="OpenCV Skeleton" loading="lazy" style="object-position: center top;">
+          <div class="slice-caption">
+            <div class="slice-tag">03 · OPENCV</div>
+            <div class="slice-title">Görüntü Emalı</div>
+          </div>
+        </div>
+        <div class="exhibition-slice media-lightbox-trigger" data-type="image" data-src="images/opencv_code.jpg" data-caption="Python Computer Vision · Adaptiv filtrlər kodu">
+          <img src="images/opencv_code.jpg" alt="OpenCV Code" loading="lazy">
+          <div class="slice-caption">
+            <div class="slice-tag">04 · PYTHON CV</div>
+            <div class="slice-title">Adaptiv Filtrlər Kodu</div>
+          </div>
+        </div>
+        <div class="exhibition-slice media-lightbox-trigger" data-type="image" data-src="images/wrc_nermin.jpg" data-caption="WRC Arena Bakı · Yarış öncəsi kalibrasiya">
+          <img src="images/wrc_nermin.jpg" alt="WRC Arena" loading="lazy">
+          <div class="slice-caption">
+            <div class="slice-tag">05 · WRC ARENA</div>
+            <div class="slice-title">Poliqon &amp; Kalibrasiya</div>
+          </div>
+        </div>
+        <div class="exhibition-slice media-lightbox-trigger" data-type="image" data-src="images/cert_excel_expert.jpg" data-caption="Microsoft MOS-211 Excel Expert (810/1000)">
+          <img src="images/cert_excel_expert.jpg" alt="Microsoft MOS-211" loading="lazy">
+          <div class="slice-caption">
+            <div class="slice-tag">06 · MICROSOFT</div>
+            <div class="slice-title">MOS-211 Excel Expert</div>
+          </div>
+        </div>
+        <div class="exhibition-slice media-lightbox-trigger" data-type="image" data-src="images/cert_wrc.jpg" data-caption="Technoxian WRC & Technest Qalibiyyət Sertifikatı">
+          <img src="images/cert_wrc.jpg" alt="WRC Certificate" loading="lazy">
+          <div class="slice-caption">
+            <div class="slice-tag">07 · TECHNOXIAN</div>
+            <div class="slice-title">WRC &amp; Technest</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Media Archive Grid (Accessible on Touch & Desktop) -->
+      <div class="archive-grid reveal">
+        <div class="media-slot media-lightbox-trigger" data-type="video" data-src="images/powerbi_dashboard.mp4" data-caption="Power BI Desktop · DAX: İnteraktiv Satış və Gəlir Analitikası Dashboardı">
+          <video src="images/powerbi_dashboard.mp4" autoplay muted loop playsinline></video>
+          <div class="media-slot-overlay">
+            <div class="media-slot-tag">POWER BI DESKTOP · DAX</div>
+            <div class="media-slot-title">İnteraktiv Satış və Gəlir Dashboardı</div>
+          </div>
+        </div>
+
+        <div class="media-slot media-lightbox-trigger" data-type="video" data-src="images/data_presentation.mp4" data-caption="Apex Business School · Python ilə Data Analitika Təqdimatı">
+          <video src="images/data_presentation.mp4" autoplay muted loop playsinline></video>
+          <div class="media-slot-overlay">
+            <div class="media-slot-tag">APEX BUSINESS SCHOOL</div>
+            <div class="media-slot-title">Python Data Analitika Təqdimatı</div>
+          </div>
+        </div>
+
+        <div class="media-slot media-lightbox-trigger" data-type="image" data-src="images/cert_excel_expert.jpg" data-caption="Microsoft Corporation · MOS-211 Excel Expert (810/1000 bal)">
+          <img src="images/cert_excel_expert.jpg" alt="Microsoft Excel Expert" loading="lazy">
+          <div class="media-slot-overlay">
+            <div class="media-slot-tag">MICROSOFT MOS-211</div>
+            <div class="media-slot-title">Excel Expert (Satya Nadella İmzalı)</div>
+          </div>
+        </div>
+
+        <div class="media-slot media-lightbox-trigger" data-type="image" data-src="images/cert_wrc.jpg" data-caption="Technoxian WRC & İRİA Technest Qalibiyyət Sertifikatı">
+          <img src="images/cert_wrc.jpg" alt="WRC & Technest Sertifikatı" loading="lazy">
+          <div class="media-slot-overlay">
+            <div class="media-slot-tag">TECHNOXIAN WRC &amp; İRİA</div>
+            <div class="media-slot-title">Dünya Robot Çempionatı Sertifikatı</div>
+          </div>
+        </div>
+
+        <div class="media-slot media-lightbox-trigger" data-type="image" data-src="images/opencv_code.jpg" data-caption="Python · OpenCV Adaptiv Filtrlər və Görüntü Alqoritmləri">
+          <img src="images/opencv_code.jpg" alt="OpenCV Code" loading="lazy">
+          <div class="media-slot-overlay">
+            <div class="media-slot-tag">PYTHON · COMPUTER VISION</div>
+            <div class="media-slot-title">Adaptiv Filtrlər və Alqoritmlər</div>
+          </div>
+        </div>
+
+        <div class="media-slot media-lightbox-trigger" data-type="image" data-src="images/wrc_nermin.jpg" data-caption="WRC Arena Bakı · Döyüş robotunun qurulması və kalibrasiyası">
+          <img src="images/wrc_nermin.jpg" alt="WRC Arena Bakı" loading="lazy">
+          <div class="media-slot-overlay">
+            <div class="media-slot-tag">WRC ARENA · BAKI</div>
+            <div class="media-slot-title">Döyüş Robotunun Kalibrasiyası</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education & Certifications Architectural Split -->
+      <div class="edu-cert-split reveal">
+        <div>
+          <div class="sub-kicker">AKADEMİK TƏHSİL</div>
+          <div class="edu-card">
+            <div class="edu-period">2023 — 2027 (DAVAM EDİR)</div>
+            <h3 class="edu-title">Robototexnika və Mexatronika Mühəndisliyi</h3>
+            <div class="edu-school">Azərbaycan Dövlət Neft və Sənaye Universiteti (ADNSU) · İT və İdarəetmə Fakültəsi</div>
+            <div class="edu-courses">
+              <span>Robotların idarə olunması</span>
+              <span>Süni intellekt</span>
+              <span>Verilənlər strukturu</span>
+              <span>PLC Kontrollerlər</span>
+              <span>Siqnal və təsvir emalı</span>
+              <span>Verilənlər bazası</span>
+              <span>İntellektual robotlar</span>
             </div>
           </div>
 
-          <!-- Apex Business School -->
-          <div class="glass-card edu-card" style="border-left-color: var(--accent-gold);">
-            <div class="edu-period" style="color: var(--accent-gold);">2025 — 2026</div>
-            <h3 class="edu-degree">Data Analitika ("Zirvəyə doğru" Təqaüd Qalibi)</h3>
+          <div class="edu-card">
+            <div class="edu-period" style="color: var(--color-ticker-yellow);">2025 — 2026</div>
+            <h3 class="edu-title">Data Analitika ("Zirvəyə Doğru" Təqaüd Qalibi)</h3>
             <div class="edu-school">Apex Business School</div>
-            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
-              Təqaüd proqramının qalibi olaraq Power BI (DAX, Data Modeling, Dashboard Creation), Microsoft Excel (Advanced Pivot & Formulas), Python (Pandas, NumPy) və SQL (Subqueries, Joins) üzrə intensiv praktiki kurs.
-            </p>
+            <div class="edu-courses">
+              <span>Power BI &amp; DAX</span>
+              <span>SQL Sorğuları</span>
+              <span>Python (Pandas, NumPy)</span>
+              <span>Excel Pivot &amp; Cleaning</span>
+            </div>
           </div>
 
-          <!-- Secondary School -->
-          <div class="glass-card edu-card" style="border-left-color: var(--accent-purple);">
-            <div class="edu-period" style="color: var(--accent-purple);">2012 — 2023</div>
-            <h3 class="edu-degree">Tam Orta Təhsil</h3>
+          <div class="edu-card">
+            <div class="edu-period" style="color: var(--color-orbit-violet);">2012 — 2023</div>
+            <h3 class="edu-title">Tam Orta Təhsil</h3>
             <div class="edu-school">S. Məhərrəmov adına 106 saylı Tam Orta Məktəb</div>
           </div>
         </div>
 
-        <!-- Right: Certifications & Diplomas -->
-        <div class="certs-stack">
-          <!-- Cert 1: Microsoft MOS-211 -->
-          <div class="glass-card cert-card">
-            <div class="cert-icon">🏅</div>
-            <div>
-              <h4 class="cert-title">Microsoft MOS-211: Microsoft Excel Expert</h4>
-              <div class="cert-issuer">Microsoft Corporation</div>
-              <div class="cert-score">Nəticə: 810 / 1000 bal</div>
+        <div>
+          <div class="sub-kicker">RƏSMİ SERTİFİKATLAR &amp; DİPLOMLAR</div>
+          <div class="cert-list">
+            <div class="cert-row">
+              <div>
+                <div class="cert-name">Microsoft MOS-211: Excel Expert</div>
+                <div class="cert-issuer">Microsoft Corporation</div>
+              </div>
+              <span class="cert-score">810 / 1000</span>
             </div>
-          </div>
-
-          <!-- Cert 2: Linux Foundation -->
-          <div class="glass-card cert-card">
-            <div class="cert-icon" style="background: rgba(0, 242, 254, 0.1); color: var(--accent-cyan); border-color: rgba(0, 242, 254, 0.3);">🐧</div>
-            <div>
-              <h4 class="cert-title">LFS101: Introduction to Linux</h4>
-              <div class="cert-issuer">The Linux Foundation</div>
-              <div class="cert-score">Linux arxitekturası, bash skriptləri və idarəetmə</div>
+            <div class="cert-row">
+              <div>
+                <div class="cert-name">LFS101: Introduction to Linux</div>
+                <div class="cert-issuer">The Linux Foundation</div>
+              </div>
+              <span class="cert-score">LINUX</span>
             </div>
-          </div>
-
-          <!-- Cert 3: Defense Ministry ETIM -->
-          <div class="glass-card cert-card">
-            <div class="cert-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.3);">🎖️</div>
-            <div>
-              <h4 class="cert-title">Milli Mühəndis Hazırlığı Sertifikatı</h4>
-              <div class="cert-issuer">Müdafiə Sənayesi Nazirliyi ETİM Mərkəzi</div>
-              <div class="cert-score">Robototexnika, OpenCV və Dərin Öyrənmə</div>
+            <div class="cert-row">
+              <div>
+                <div class="cert-name">Milli Mühəndis Hazırlığı Sertifikatı</div>
+                <div class="cert-issuer">Müdafiə Sənayesi Nazirliyi · ETİM</div>
+              </div>
+              <span class="cert-score">AI &amp; CV</span>
             </div>
-          </div>
-
-          <!-- Cert 4: World Urban Forum -->
-          <div class="glass-card cert-card">
-            <div class="cert-icon">🏆</div>
-            <div>
-              <h4 class="cert-title">UrbanLab 13 Qalibiyyət Diplomu</h4>
-              <div class="cert-issuer">World Urban Forum (WUF)</div>
-              <div class="cert-score">AI əsaslı inkluziv urbanistika layihəsi üzrə 1-ci yer</div>
+            <div class="cert-row">
+              <div>
+                <div class="cert-name">UrbanLab 13 Qalibiyyət Diplomu</div>
+                <div class="cert-issuer">World Urban Forum (WUF)</div>
+              </div>
+              <span class="cert-score">1-Cİ YER</span>
             </div>
-          </div>
-
-          <!-- Cert 5: WRC Robot Championship -->
-          <div class="glass-card cert-card">
-            <div class="cert-icon" style="background: rgba(127, 0, 255, 0.1); color: var(--accent-purple); border-color: rgba(127, 0, 255, 0.3);">🤖</div>
-            <div>
-              <h4 class="cert-title">World Robot Championship (WRC)</h4>
-              <div class="cert-issuer">WRC Beynəlxalq Təşkilat Komitəsi</div>
-              <div class="cert-score">Bots Combat Kateqoriyası • 1/4 Final Mərhələsi</div>
+            <div class="cert-row">
+              <div>
+                <div class="cert-name">World Robot Championship (WRC)</div>
+                <div class="cert-issuer">Technoxian &amp; İRİA Technest</div>
+              </div>
+              <span class="cert-score">1/4 FİNAL</span>
             </div>
-          </div>
-
-          <!-- Cert 6: Apex Business School -->
-          <div class="glass-card cert-card">
-            <div class="cert-icon">🎓</div>
-            <div>
-              <h4 class="cert-title">Data Analitika Mütəxəssisi Sertifikatı</h4>
-              <div class="cert-issuer">Apex Business School ("Zirvəyə doğru" Təqaüdü)</div>
-              <div class="cert-score">Power BI, Python, SQL və Biznes Analitikası</div>
+            <div class="cert-row">
+              <div>
+                <div class="cert-name">Data Analitika Mütəxəssisi</div>
+                <div class="cert-issuer">Apex Business School ("Zirvəyə Doğru")</div>
+              </div>
+              <span class="cert-score">TƏQAÜD</span>
             </div>
           </div>
         </div>
@@ -965,227 +1057,89 @@
     </div>
   </section>
 
-  <!-- ==========================================================================
-       INTERACTIVE GALLERY & MEDIA SHOWCASE
-       ========================================================================== -->
-  <section class="gallery-section" id="gallery">
+  <!-- ========================================================================
+       07. CONTACT — PHILIPP ANTONI UPPERCASE STACK + AMBIENT SKYLIGHT
+       ======================================================================== -->
+  <section class="stage-section contact-stage" id="contact">
+    <div class="contact-ambient-bg" aria-hidden="true"></div>
     <div class="container">
-      <div class="section-header">
-        <div class="section-tag">06 // İNTERAKTİV ARXİV</div>
-        <h2 class="section-title">Layihələr, Texnologiya & <span class="gradient-text">Sertifikatlar</span></h2>
-        <p class="section-subtitle">Power BI biznes hesabatları, robototexnika quruluşu, kompüter görməsi və rəsmi kvalifikasiyalar.</p>
+      <div class="section-head reveal">
+        <div>
+          <div class="section-index-kicker">07 // ƏLAQƏ &amp; ƏMƏKDAŞLIQ</div>
+          <h2 class="section-display-title">BİRLİKDƏ QURAQ</h2>
+        </div>
+        <p class="section-head-note">
+          AI mühəndisliyi, kompüter görməsi, robototexnika və data analitikası layihələri üçün birbaşa əlaqə.
+        </p>
       </div>
 
-      <div class="gallery-categories">
-        <!-- Category 1: Data Analitika & BI (Featuring the real Power BI video!) -->
-        <div>
-          <h3 class="gal-category-title">📊 Data Analitika & Business Intelligence</h3>
-          <div class="gallery-grid">
-            <!-- Real Video 1: Power BI Desktop Dashboard -->
-            <div class="media-slot" data-slot-id="data-pbi">
-              <video src="images/powerbi_dashboard.mp4" autoplay muted loop playsinline></video>
-              <div class="media-card-label">
-                <div class="media-card-tag">Power BI Desktop • DAX</div>
-                <div class="media-card-title">İnteraktiv Satış və Gəlir Analitikası Dashboardı</div>
-              </div>
+      <div class="contact-grid reveal">
+        <!-- Philipp Antoni Stark Uppercase Contact Stack -->
+        <div class="antoni-contact-stack">
+          <a href="https://www.linkedin.com/in/n%C9%99rmin-h%C9%99midzad%C9%99" target="_blank" rel="noopener noreferrer" class="antoni-link-row">
+            <div class="antoni-link-left">
+              <span class="antoni-link-label">LINKEDIN</span>
+              <span class="antoni-link-val">linkedin.com/in/nərmin-həmidzadə</span>
             </div>
+            <span class="antoni-arrow">↗</span>
+          </a>
 
-            <!-- Real Video 2: Data presentation -->
-            <div class="media-slot" data-slot-id="data-pres">
-              <video src="images/data_presentation.mp4" autoplay muted loop playsinline></video>
-              <div class="media-card-label">
-                <div class="media-card-tag">Apex Business School • Tədqiqat</div>
-                <div class="media-card-title">Python ilə Data Analitika və Paylanma Qrafikləri</div>
-              </div>
+          <a href="https://github.com/hnarminn" target="_blank" rel="noopener noreferrer" class="antoni-link-row">
+            <div class="antoni-link-left">
+              <span class="antoni-link-label">GITHUB</span>
+              <span class="antoni-link-val">github.com/hnarminn</span>
             </div>
+            <span class="antoni-arrow">↗</span>
+          </a>
 
-            <!-- Real 3: Omnitrix Voice AI -->
-            <div class="media-slot" data-slot-id="data-omnitrix">
-              <img src="images/omnitrix_logo.jpg" alt="Omnitrix Voice AI" loading="lazy">
-              <div class="media-card-label">
-                <div class="media-card-tag">ADNSU & İRİA İnkubasiya</div>
-                <div class="media-card-title">Omnitrix: Voice AI Müştəri Xidmətləri Platforması</div>
-              </div>
+          <a href="mailto:hemidzadenernin@gmail.com" class="antoni-link-row">
+            <div class="antoni-link-left">
+              <span class="antoni-link-label">EMAIL</span>
+              <span class="antoni-link-val">hemidzadenernin@gmail.com</span>
             </div>
-          </div>
+            <span class="antoni-arrow">↗</span>
+          </a>
+
+          <a href="https://wa.me/994504489339" target="_blank" rel="noopener noreferrer" class="antoni-link-row">
+            <div class="antoni-link-left">
+              <span class="antoni-link-label">WHATSAPP</span>
+              <span class="antoni-link-val">+994 50 448 93 39</span>
+            </div>
+            <span class="antoni-arrow">↗</span>
+          </a>
+
+          <button class="antoni-link-row trigger-cv-modal" style="width: 100%; text-align: left;">
+            <div class="antoni-link-left">
+              <span class="antoni-link-label">CV / RESUME</span>
+              <span class="antoni-link-val">İnteraktiv baxış və PDF çapı</span>
+            </div>
+            <span class="antoni-arrow">↗</span>
+          </button>
         </div>
 
-        <!-- Category 2: Robototexnika & Hardware -->
-        <div>
-          <h3 class="gal-category-title">🤖 Robototexnika & Mexatronika (WRC Bots Combat)</h3>
-          <div class="gallery-grid">
-            <!-- Real photo 1: Internal hardware, motors, cutting disc -->
-            <div class="media-slot" data-slot-id="wrc-hw">
-              <img src="images/wrc_robot_hardware.jpg" alt="WRC Bots Combat Robot Quruluşu" loading="lazy">
-              <div class="media-card-label">
-                <div class="media-card-tag">Hardware & Mexanika</div>
-                <div class="media-card-title">Döyüş robotunun daxili mexanizmi və motorları</div>
-              </div>
+        <!-- Minimal Contact Form -->
+        <div class="contact-form-panel">
+          <h3>MESAJ GÖNDƏR</h3>
+          <p>Layihə, əməkdaşlıq və ya suallarınız üçün birbaşa yazın — mesajınız email müştərinizlə sürətli göndəriləcək.</p>
+          <form id="contactForm">
+            <div class="form-field">
+              <label for="senderName" class="form-label">Ad və Soyad *</label>
+              <input type="text" id="senderName" class="form-input" placeholder="Məsələn: Əli Məmmədov" required>
             </div>
-
-            <!-- Real photo 2: Arena preparation -->
-            <div class="media-slot" data-slot-id="wrc-arena">
-              <img src="images/wrc_nermin.jpg" alt="WRC Arena Hazırlığı" loading="lazy">
-              <div class="media-card-label">
-                <div class="media-card-tag">WRC Arena • Bakı</div>
-                <div class="media-card-title">Yarış öncəsi döyüş robotunun qurulması və kalibrasiyası</div>
-              </div>
+            <div class="form-field">
+              <label for="senderEmail" class="form-label">Email Ünvanı *</label>
+              <input type="email" id="senderEmail" class="form-input" placeholder="ad@example.com" required>
             </div>
-          </div>
-        </div>
-
-        <!-- Category 3: Computer Vision & Təsvir Emalı -->
-        <div>
-          <h3 class="gal-category-title">🔬 Kompüter Görməsi & Təsvir Emalı (OpenCV)</h3>
-          <div class="gallery-grid">
-            <!-- Real project 1: OpenCV Skeleton processing -->
-            <div class="media-slot" data-slot-id="cv-skeleton">
-              <img src="images/opencv_skeleton.jpg" alt="ETİM OpenCV İnsan Skeleti Görüntü Emalı" loading="lazy">
-              <div class="media-card-label">
-                <div class="media-card-tag">ETİM Müdafiə Sənayesi • OpenCV</div>
-                <div class="media-card-title">Tibb təsvirlərinin emalı: Laplacian və Qaus filtrləri</div>
-              </div>
-            </div>
-
-            <!-- Real project 2: OpenCV VS Code -->
-            <div class="media-slot" data-slot-id="cv-code">
-              <img src="images/opencv_code.jpg" alt="VS Code OpenCV Adaptiv Filtrlər Kodu" loading="lazy">
-              <div class="media-card-label">
-                <div class="media-card-tag">Python • Computer Vision</div>
-                <div class="media-card-title">VS Code: Adaptiv filtrlər və görüntü alqoritmləri</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Category 4: Rəsmi Sertifikatlar -->
-        <div>
-          <h3 class="gal-category-title">📜 Rəsmi Sertifikatlar və Kvalifikasiyalar</h3>
-          <div class="gallery-grid">
-            <!-- Real Cert 1: Microsoft MOS-211 Excel Expert -->
-            <div class="media-slot" data-slot-id="cert-excel">
-              <img src="images/cert_excel_expert.jpg" alt="Microsoft Excel Expert MOS-211 Sertifikatı" loading="lazy">
-              <div class="media-card-label">
-                <div class="media-card-tag">Microsoft Corporation • MOS-211</div>
-                <div class="media-card-title">Microsoft Excel Expert (CEO Satya Nadella İmzalı)</div>
-              </div>
-            </div>
-
-            <!-- Real Cert 2: WRC & Technest Certificate -->
-            <div class="media-slot" data-slot-id="cert-wrc">
-              <img src="images/cert_wrc.jpg" alt="Technoxian WRC və Technest Qalibiyyət Sertifikatı" loading="lazy">
-              <div class="media-card-label">
-                <div class="media-card-tag">Technoxian WRC & İRİA</div>
-                <div class="media-card-title">Dünya Robot Çempionatı və Technest Qalibiyyət Sertifikatı</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       CONTACT SECTION
-       ========================================================================== -->
-  <section class="contact-section" id="contact">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">07 • Əlaqə & Əməkdaşlıq</div>
-        <h2 class="section-title">Birlikdə Yeni Zirvələrə <span class="gradient-text">Çataq</span></h2>
-        <p class="section-subtitle">Robototexnika, süni intellekt və data analitika layihələri, təcrübə və əməkdaşlıq üçün hər zaman hazıram.</p>
-      </div>
-
-      <div class="contact-layout">
-        <!-- Left: Direct Channels -->
-        <div>
-          <h3 style="font-size: 1.5rem; margin-bottom: 0.8rem;">Birbaşa Əlaqə Vasitələri</h3>
-          <p style="color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6;">
-            Mənimlə telefon, WhatsApp, email və ya LinkedIn vasitəsilə dərhal əlaqə saxlaya bilərsiniz.
-          </p>
-
-          <div class="contact-channels">
-            <!-- WhatsApp -->
-            <a href="https://wa.me/994504489339" target="_blank" class="glass-card channel-card">
-              <div class="channel-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981; border-color: rgba(16, 185, 129, 0.3);">
-                💬
-              </div>
-              <div>
-                <div class="channel-label">WhatsApp (Sürətli Mesaj)</div>
-                <div class="channel-value dyn-phone">+994 50 448 93 39</div>
-              </div>
-            </a>
-
-            <!-- Phone Call -->
-            <a href="tel:+994504489339" class="glass-card channel-card">
-              <div class="channel-icon">📞</div>
-              <div>
-                <div class="channel-label">Telefon Əlaqəsi</div>
-                <div class="channel-value dyn-phone">050-448-93-39</div>
-              </div>
-            </a>
-
-            <!-- Email -->
-            <a href="mailto:hemidzadenernin@gmail.com" class="glass-card channel-card">
-              <div class="channel-icon">✉️</div>
-              <div>
-                <div class="channel-label">Email Ünvanı</div>
-                <div class="channel-value dyn-email">hemidzadenernin@gmail.com</div>
-              </div>
-            </a>
-
-            <!-- LinkedIn -->
-            <a href="https://www.linkedin.com/in/n%C9%99rmin-h%C9%99midzad%C9%99" target="_blank" class="glass-card channel-card">
-              <div class="channel-icon" style="background: rgba(79, 172, 254, 0.1); color: #4facfe; border-color: rgba(79, 172, 254, 0.3);">
-                💼
-              </div>
-              <div>
-                <div class="channel-label">LinkedIn Profili</div>
-                <div class="channel-value dyn-linkedin">linkedin.com/in/nərmin-həmidzadə</div>
-              </div>
-            </a>
-
-            <!-- Location -->
-            <div class="glass-card channel-card" style="cursor: default;">
-              <div class="channel-icon">📍</div>
-              <div>
-                <div class="channel-label">Yerləşmə</div>
-                <div class="channel-value">Bakı şəhəri, Azərbaycan</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Message Form -->
-        <div class="glass-card contact-form-card">
-          <h3 style="font-size: 1.4rem; margin-bottom: 0.5rem;">Mənə Mesaj Göndərin</h3>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
-            Təklifləriniz, layihələriniz və ya suallarınız üçün aşağıdakı formanı doldurun:
-          </p>
-
-          <form id="contactForm" class="contact-form">
-            <div class="form-group">
-              <label for="senderName" class="form-label">Adınız və Soyadınız *</label>
-              <input type="text" id="senderName" class="form-control" placeholder="Məsələn: Əli Məmmədov" required>
-            </div>
-
-            <div class="form-group">
-              <label for="senderEmail" class="form-label">Email Ünvanınız *</label>
-              <input type="email" id="senderEmail" class="form-control" placeholder="adiniz@example.com" required>
-            </div>
-
-            <div class="form-group">
+            <div class="form-field">
               <label for="senderSubject" class="form-label">Mövzu</label>
-              <input type="text" id="senderSubject" class="form-control" placeholder="Məs: Əməkdaşlıq, Layihə, İş təklifi">
+              <input type="text" id="senderSubject" class="form-input" placeholder="AI layihəsi, əməkdaşlıq...">
             </div>
-
-            <div class="form-group">
-              <label for="senderMessage" class="form-label">Mesajınız *</label>
-              <textarea id="senderMessage" class="form-control" rows="4" placeholder="Layihəniz və ya təklifiniz haqqında qısa məlumat..." required></textarea>
+            <div class="form-field">
+              <label for="senderMessage" class="form-label">Mesaj *</label>
+              <textarea id="senderMessage" class="form-input" rows="4" placeholder="Qısa məlumat yazın..." required></textarea>
             </div>
-
-            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.9rem; font-size: 1rem;">
-              Mesajı Göndər 🚀
+            <button type="submit" class="btn-primary-kinetic" style="width: 100%; justify-content: center;">
+              Mesajı Göndər <span>↗</span>
             </button>
           </form>
         </div>
@@ -1193,198 +1147,155 @@
     </div>
   </section>
 
-  <!-- ==========================================================================
+  <!-- ========================================================================
        FOOTER
-       ========================================================================== -->
+       ======================================================================== -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-copy">
-          © 2026 <strong>Nərmin Həmidzadə</strong>. Bütün hüquqlar qorunur.
-        </div>
-        <div class="footer-quote">
-          "Hər böyük nailiyyət bir addım və güclü iradə ilə başlayır."
-        </div>
-      </div>
+    <div class="container footer-inner">
+      <div class="footer-copy">© 2026 <strong>NƏRMİN HƏMİDZADƏ</strong> · AI ENGINEER @ AZSHIELD DEFENCE</div>
+      <div class="footer-quote">"Hər böyük nailiyyət bir addım və güclü iradə ilə başlayır."</div>
     </div>
   </footer>
 
-  <!-- Back To Top Button -->
-  <button class="back-to-top" aria-label="Yuxarı qayıt">↑</button>
+  <button class="back-to-top" id="backToTop" aria-label="Yuxarı qayıt">↑</button>
 
-  <!-- ==========================================================================
+  <!-- ========================================================================
        LIGHTBOX MODAL
-       ========================================================================== -->
-  <div class="modal-overlay" id="lightboxModal">
-    <button class="modal-close-btn" aria-label="Bağla">✕</button>
-    <div style="max-width: 900px; width: 100%; text-align: center;">
+       ======================================================================== -->
+  <div class="modal-overlay" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Media baxışı">
+    <button class="modal-close" aria-label="Bağla">✕</button>
+    <div class="lightbox-stage">
       <div id="lightboxMediaContainer"></div>
-      <div id="lightboxCaption" style="margin-top: 1rem; color: #fff; font-size: 1rem; font-weight: 600;"></div>
+      <div id="lightboxCaption"></div>
     </div>
   </div>
 
-  <!-- ==========================================================================
+  <!-- ========================================================================
        PRINTABLE & INTERACTIVE CV MODAL
-       ========================================================================== -->
-  <div class="modal-overlay" id="cvModal">
-    <div class="modal-dialog">
-      <button class="modal-close-btn" aria-label="Bağla">✕</button>
-
-      <div class="cv-actions-bar">
-        <button class="btn btn-gold" id="printCvBtn">
-          🖨️ PDF Kimi Çap Et / Saxla
+       ======================================================================== -->
+  <div class="modal-overlay" id="cvModal" role="dialog" aria-modal="true" aria-label="CV Sənədi">
+    <button class="modal-close" aria-label="Bağla">✕</button>
+    <div class="cv-modal-box">
+      <div class="cv-toolbar">
+        <span style="font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; color: var(--color-zinc-soft);">CV // NƏRMİN HƏMİDZADƏ</span>
+        <button class="btn-primary-kinetic" id="printCvBtn" style="padding: 0.6rem 1.25rem; font-size: 0.8rem;">
+          PDF Kimi Çap Et / Saxla ↗
         </button>
       </div>
 
-      <!-- CV Printable Sheet -->
-      <div class="cv-printable-sheet" id="cvPrintableArea">
-        <div class="cv-header-row">
+      <div class="cv-sheet" id="cvPrintableArea">
+        <div class="cv-header">
           <div>
             <h1 class="cv-name">NƏRMİN HƏMİDZADƏ</h1>
-            <div class="cv-title-sub">Robototexnika və Mexatronika Mühəndisliyi • Data Analitik</div>
+            <div class="cv-role">AI Engineer @ AzShield Defence · Robototexnika &amp; Data Analitika</div>
           </div>
-          <div class="cv-contact-details">
-            <div>📞 050-448-93-39</div>
-            <div>✉️ hemidzadenernin@gmail.com</div>
-            <div>📍 Bakı, Azərbaycan</div>
-            <div>💼 linkedin.com/in/nərmin-həmidzadə</div>
+          <div class="cv-contact">
+            <div>050-448-93-39</div>
+            <div>hemidzadenernin@gmail.com</div>
+            <div>Bakı, Azərbaycan</div>
+            <div>linkedin.com/in/nərmin-həmidzadə</div>
+            <div>github.com/hnarminn</div>
           </div>
         </div>
 
-        <!-- Haqqımda -->
-        <div class="cv-section">
+        <div class="cv-sec">
           <h2 class="cv-sec-title">Haqqımda</h2>
-          <p class="cv-item-desc">
-            Mən Nərmin – analitika, robototexnika və IT sahəsində inkişaf edən gəncəm. Məqsədim İT, Süni İntellekt, Data Analitika və Embedded sistemlər sahəsində peşəkar şəkildə inkişaf edərək real layihələrdə dəyər yaratmaqdır. Uşaqlıqdan şahmatla peşəkar məşğuliyyətim mənə analitik təfəkkür, strateji planlama və detallara fokuslanma qazandırmışdır.
+          <p class="cv-entry-desc">
+            AzShield Defence şirkətində AI mühəndisi və ADNSU Robototexnika və Mexatronika Mühəndisliyi tələbəsi. Süni intellekt, kompüter görməsi (OpenCV, PyTorch), kənar hesablama (Edge AI / TensorRT), LLM/RAG sistemləri və data analitikası (Power BI, SQL, Python) sahələrində real sənaye layihələri üzərində çalışıram.
           </p>
         </div>
 
-        <!-- Təhsil -->
-        <div class="cv-section">
-          <h2 class="cv-sec-title">Təhsil</h2>
-          <div class="cv-item">
-            <div class="cv-item-header">
-              <span>Azərbaycan Dövlət Neft və Sənaye Universiteti (ADNSU)</span>
-              <span>2023 — 2027</span>
-            </div>
-            <div class="cv-item-sub">Fakültə: İnformasiya Texnologiyaları və İdarəetmə • İxtisas: Robototexnika və Mexatronika Mühəndisliyi</div>
-            <p class="cv-item-desc">
-              <strong>Tədris olunan əsas fənlər:</strong> Robotların idarə olunması, Verilənlər strukturu və alqoritmlər, Maşın və mexanizmlər nəzəriyyəsi, Proqramlaşdırılan məntiqi kontrollerlər (PLC), Süni intellekt, Robototexniki sistemlərin modelləşdirilməsi, Rəqəmsal siqnalların və təsvirlərin işlənməsi, Verilənlər bazası sistemləri, İntellektual robotlar.
-            </p>
-          </div>
-
-          <div class="cv-item">
-            <div class="cv-item-header">
-              <span>Apex Business School</span>
-              <span>2025 — 2026</span>
-            </div>
-            <div class="cv-item-sub">Data Analitik ("Zirvəyə doğru" Təqaüd Proqramının Qalibi)</div>
-            <p class="cv-item-desc">
-              Power BI (Dashboard creation, data modeling, DAX basics, interactive reports), Microsoft Excel (Pivot Tables, advanced functions, data cleaning), Python (Pandas, NumPy, data cleaning, analysis), SQL (Functions, subqueries, database analysis).
-            </p>
-          </div>
-        </div>
-
-                <!-- Təcrübə -->
-        <div class="cv-section">
-          <h2 class="cv-sec-title">Təcrübə və Layihələr</h2>
-          <div class="cv-item">
-            <div class="cv-item-header">
-              <span>AI Engineer (Süni İntellekt Mühəndisi) — AzShield Defence</span>
+        <div class="cv-sec">
+          <h2 class="cv-sec-title">Təcrübə</h2>
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <span>AI Engineer — AzShield Defence</span>
               <span>2025 — Hal-hazırda</span>
             </div>
-            <p class="cv-item-desc">
-              Hərbi təyinatlı PUA-lar (Batur və BARS sistemləri) üçün süni intellekt, kompüter görməsi (Computer Vision / OpenCV) və kənar hesablama (Edge AI / TensorRT) modellərinin hazırlanması və tətbiqi.
-            </p>
+            <p class="cv-entry-desc">Batur və BARS PUA sistemləri üçün avtonom idarəetmə, OpenCV/PyTorch hədəf aşkarlanması və TensorRT Edge AI optimallaşdırılması.</p>
           </div>
-          <div class="cv-item">
-            <div class="cv-item-header">
-              <span>ADNSU Startup və TTO & İRİA İnkubasiya Proqramı — Omnitrix Komanda Rəhbəri</span>
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <span>Omnitrix Komanda Rəhbəri — ADNSU Startup &amp; TTO / İRİA</span>
               <span>2026 (6 ay)</span>
             </div>
-            <p class="cv-item-desc">
-              Süni İntellekt (AI) və Data Analitika üzrə istifadəçilərlə səsli ünsiyyət quran AI Voice Chatbot həllinin konsepsiyası, funksional tələblər, bazar araşdırması və MVP hazırlanması.
-            </p>
+            <p class="cv-entry-desc">Səsli ünsiyyət quran AI Voice Chatbot həllinin memarlığı, bazar araşdırması və MVP prototipinin komanda ilə hazırlanması.</p>
           </div>
-
-          <div class="cv-item">
-            <div class="cv-item-header">
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <span>Milli Mühəndis Hazırlığı — Müdafiə Sənayesi Nazirliyi (ETİM)</span>
+              <span>2026 (5 ay)</span>
+            </div>
+            <p class="cv-entry-desc">Robototexnika proqramlaşdırılması, Linux Ubuntu, OpenCV görüntü emalı, Deep Learning (ANN, CNN), LLM və NLP modelləri.</p>
+          </div>
+          <div class="cv-entry">
+            <div class="cv-entry-head">
               <span>UrbanLab 13 Qalibi — World Urban Forum (WUF)</span>
               <span>2026</span>
             </div>
-            <p class="cv-item-desc">
-              AI dəstəyi ilə Bakı şəhərinin real küçə məkanlarının inkluziv urbanistika standartlarına uyğun yenidən dizaynı və data əsaslı analiz layihəsi.
-            </p>
+            <p class="cv-entry-desc">Bakı küçələrinin inkluziv urbanistika üçün süni intellekt və data əsaslı yenidən dizaynı (1-ci yer).</p>
           </div>
-
-          <div class="cv-item">
-            <div class="cv-item-header">
-              <span>ETİM – Müdafiə Sənayesi Nazirliyi Elmi-Tədqiqat və İnnovasiya Mərkəzi</span>
-              <span>2026 (5 ay)</span>
-            </div>
-            <div class="cv-item-sub">Milli Mühəndis Hazırlığı</div>
-            <p class="cv-item-desc">
-              Robototexnika sistemləri, Linux Ubuntu, Image Processing, OpenCV, Deep Learning (ANN, CNN, backpropagation), LLM və NLP modelləri üzrə praktiki mühəndislik təlimi və layihələr.
-            </p>
-          </div>
-
-          <div class="cv-item">
-            <div class="cv-item-header">
-              <span>World Robot Championship (WRC) — Bots Combat Kateqoriyası</span>
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <span>World Robot Championship (WRC) — Bots Combat 1/4 Finalist</span>
               <span>2024 — 2025</span>
             </div>
-            <p class="cv-item-desc">
-              Komanda ilə döyüş robotunun dizaynı, mexaniki qurulması, hərəkət alqoritmlərinin optimallaşdırılması və dünya çempionatında 1/4 final mərhələsi.
-            </p>
+            <p class="cv-entry-desc">Döyüş robotunun dizaynı, mexaniki yığılması, hərəkət alqoritmlərinin optimallaşdırılması və 1/4 final mərhələsi.</p>
           </div>
-
-          <div class="cv-item">
-            <div class="cv-item-header">
-              <span>Azərbaycan Respublikası Bələdiyyə Seçkiləri — Müşahidəçi</span>
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <span>Müşahidəçi — AR Bələdiyyə Seçkiləri</span>
               <span>2025</span>
             </div>
-            <p class="cv-item-desc">
-              Seçki prosesinin monitorinqi, sənədləşdirmə və hesabatlılıq.
-            </p>
+            <p class="cv-entry-desc">Seçki prosesinin monitorinqi, faktların sənədləşdirilməsi və hesabatlılıq.</p>
           </div>
         </div>
 
-        <!-- Bacarıqlar & Sertifikatlar Grid -->
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
-          <div class="cv-section">
+        <div class="cv-sec">
+          <h2 class="cv-sec-title">Təhsil</h2>
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <span>Azərbaycan Dövlət Neft və Sənaye Universiteti (ADNSU)</span>
+              <span>2023 — 2027</span>
+            </div>
+            <div class="cv-entry-sub">Robototexnika və Mexatronika Mühəndisliyi (İT və İdarəetmə Fakültəsi)</div>
+          </div>
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <span>Apex Business School — Data Analitika ("Zirvəyə Doğru" Təqaüd Qalibi)</span>
+              <span>2025 — 2026</span>
+            </div>
+            <p class="cv-entry-desc">Power BI (DAX, Modeling), Excel Expert, Python (Pandas, NumPy), SQL.</p>
+          </div>
+        </div>
+
+        <div class="cv-two-col">
+          <div class="cv-sec">
             <h2 class="cv-sec-title">Texniki Bacarıqlar</h2>
-            <ul style="font-size: 0.85rem; color: #334155; line-height: 1.6; padding-left: 1.2rem;">
-              <li>Python (Pandas, NumPy, OpenCV)</li>
-              <li>SQL (Sorğular, Birləşmələr, Analiz)</li>
-              <li>Power BI (DAX, Modeling, Dashboards)</li>
-              <li>Microsoft Excel Expert (Advanced Formulas, Pivot)</li>
-              <li>Linux (Ubuntu)</li>
-              <li>Image Processing / Computer Vision (OpenCV, CVAT)</li>
-              <li>Deep Learning (ANN, CNN, Backpropagation)</li>
-              <li>Robototexnika və Mexatronika, PLC Sistemləri</li>
-              <li>C/C++ (İlkin anlayışlar)</li>
+            <ul class="cv-ul">
+              <li>Python (PyTorch, OpenCV, Pandas, NumPy)</li>
+              <li>Edge AI, TensorRT, ONNX, Deep Learning (ANN/CNN)</li>
+              <li>LLM, RAG, Tool-Calling Agents, CVAT</li>
+              <li>Power BI (DAX, Data Modeling), SQL, Excel Expert</li>
+              <li>Linux (Ubuntu), PLC, Robototexnika, C/C++ (İlkin)</li>
             </ul>
           </div>
-
-          <div class="cv-section">
-            <h2 class="cv-sec-title">Sertifikatlar & Dillər</h2>
-            <ul style="font-size: 0.85rem; color: #334155; line-height: 1.6; padding-left: 1.2rem; margin-bottom: 1rem;">
-              <li><strong>Microsoft MOS-211 Excel Expert:</strong> 810/1000 bal</li>
-              <li><strong>The Linux Foundation:</strong> LFS101 Introduction to Linux</li>
-              <li><strong>ETİM:</strong> Milli Mühəndis Hazırlığı Sertifikatı</li>
-              <li><strong>World Urban Forum:</strong> UrbanLab 13 Qalibi Diplomu</li>
-              <li><strong>Apex Business School:</strong> Data Analitika Diplomu</li>
+          <div class="cv-sec">
+            <h2 class="cv-sec-title">Sertifikatlar &amp; Dillər</h2>
+            <ul class="cv-ul" style="margin-bottom: 0.65rem;">
+              <li>Microsoft MOS-211 Excel Expert — 810/1000</li>
+              <li>The Linux Foundation: LFS101 Linux</li>
+              <li>ETİM Milli Mühəndis Hazırlığı</li>
+              <li>World Urban Forum: UrbanLab 13 (1-ci yer)</li>
+              <li>WRC &amp; Technest · Apex Business School</li>
             </ul>
-            <p style="font-size: 0.85rem; color: #334155;">
-              <strong>Dillər:</strong> Azərbaycan (Ana dili), İngilis (A2-B1), Türk (B1)
-            </p>
+            <p class="cv-entry-desc"><strong>Dillər:</strong> Azərbaycan (Ana dili), İngilis (A2–B1), Türk (B1)</p>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- JavaScript -->
   <script src="script.js"></script>
 </body>
 </html>
