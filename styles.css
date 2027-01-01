@@ -435,8 +435,8 @@ img, video { display: block; max-width: 100%; }
    ========================================================================== */
 .exp-featured-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
   margin-bottom: 2.5rem;
 }
 
@@ -445,8 +445,8 @@ img, video { display: block; max-width: 100%; }
   border: 1px solid var(--color-hairline-strong);
   border-radius: var(--radius-2xl);
   overflow: hidden;
-  display: grid;
-  grid-template-columns: 165px 1fr;
+  display: flex;
+  flex-direction: column;
   transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
@@ -457,28 +457,30 @@ img, video { display: block; max-width: 100%; }
 
 .exp-logo-box {
   background: var(--color-true-black);
+  height: 145px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
-  border-right: 1px solid var(--color-hairline);
+  padding: 1.1rem;
+  border-bottom: 1px solid var(--color-hairline);
   overflow: hidden;
 }
 
 .exp-logo-box img {
-  width: 100%;
-  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
 }
 
 .exp-logo-box--cover { padding: 0; }
-.exp-logo-box--cover img { object-fit: cover; }
+.exp-logo-box--cover img { width: 100%; height: 100%; object-fit: cover; }
 
 .exp-feature-body {
-  padding: 1.45rem 1.55rem;
+  padding: 1.35rem 1.45rem;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
+  flex: 1;
 }
 
 /* Resflow Small Signal Chips */
@@ -583,20 +585,119 @@ img, video { display: block; max-width: 100%; }
 }
 
 /* ==========================================================================
-   3. PROFİL VƏ SƏRGİ — 3D CARDS CASCADE (GetLayers Physics × Resflow Dark)
+   3. PROFİL VƏ SƏRGİ — EXHIBITION HOVER STRIP + CLEAN PHOTO GALLERY
+   ========================================================================== */
+.exhibition-strip {
+  display: flex;
+  gap: 8px;
+  height: 320px;
+  margin-bottom: 2rem;
+  padding: 8px;
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--color-zinc-border);
+  background: var(--color-true-black);
+}
+
+.exhibition-slice {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  background: var(--color-charcoal-plane);
+  transition: flex 0.45s var(--ease-expo);
+}
+
+.exhibition-slice img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.75) brightness(0.84);
+  transition: filter 0.35s ease, transform 0.45s var(--ease-expo);
+}
+
+.exhibition-slice:hover { flex: 3.1; }
+.exhibition-slice:hover img { filter: saturate(1.05) brightness(1); transform: scale(1.03); }
+
+.slice-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2rem 1rem 0.9rem;
+  background: linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0.94) 75%);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.exhibition-slice:hover .slice-caption { opacity: 1; transform: translateY(0); }
+.slice-tag { font-family: var(--font-mono); font-size: 0.64rem; color: var(--color-mint-signal); margin-bottom: 0.15rem; }
+.slice-title { font-size: 0.9rem; font-weight: 600; color: var(--color-ivory-display); }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.05rem;
+}
+
+.media-card {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  border: 1px solid var(--color-hairline-strong);
+  background: var(--color-true-black);
+  cursor: pointer;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.media-card:hover { border-color: var(--color-flow-green); transform: translateY(-3px); }
+.media-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s var(--ease-expo); }
+.media-card:hover img { transform: scale(1.04); }
+
+.video-play-badge {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  padding: 0.26rem 0.68rem;
+  border-radius: var(--radius-pill);
+  background: rgba(5, 5, 5, 0.88);
+  border: 1px solid var(--color-zinc-border);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--color-ivory-display);
+}
+
+.media-card-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2.1rem 0.95rem 0.85rem;
+  background: linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0.84) 52%, rgba(5, 5, 5, 0.98) 100%);
+}
+
+.media-card-sub {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-mint-signal);
+  margin-bottom: 0.18rem;
+}
+
+.media-card-title { font-size: 0.86rem; font-weight: 600; color: var(--color-ivory-display); }
+
+/* ==========================================================================
+   4. LAYİHƏLƏR — 3D CARDS CASCADE (GetLayers Physics × Resflow Dark)
    ========================================================================== */
 .cascade-section {
   position: relative;
   border-top: 1px solid var(--color-hairline);
-  background: var(--color-ink-stage);
-  /* Must stay visible so position: sticky works flawlessly */
+  background: var(--color-true-black);
   overflow: visible;
 }
 
 .cascade-track {
   position: relative;
-  /* Height set dynamically by JS based on card count (~280px per card + 100vh) */
-  height: 440vh;
+  height: 360vh;
 }
 
 .cascade-sticky {
@@ -609,8 +710,97 @@ img, video { display: block; max-width: 100%; }
   display: flex;
   align-items: center;
   background:
-    radial-gradient(ellipse 60% 55% at 62% 50%, rgba(29, 185, 84, 0.08) 0%, rgba(48, 128, 255, 0.04) 45%, transparent 75%),
-    var(--color-ink-stage);
+    radial-gradient(ellipse 58% 54% at 62% 50%, rgba(29, 185, 84, 0.09) 0%, rgba(141, 84, 255, 0.05) 45%, transparent 75%),
+    var(--color-true-black);
+}
+
+.cascade-card-graphic {
+  width: 100%;
+  height: 100%;
+  padding: 3.6rem 1.5rem 5.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 75% 25%, var(--card-glow, rgba(29, 185, 84, 0.28)) 0%, transparent 65%),
+    #0E0E12;
+}
+
+.cascade-graphic-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--color-mint-signal);
+  margin-bottom: 0.7rem;
+}
+
+.cascade-graphic-big {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 0.94;
+  color: var(--color-ivory-display);
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+}
+
+.cascade-graphic-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.cascade-graphic-stats span {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--color-cloud-white);
+}
+
+.cascade-active-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.65rem;
+}
+
+.cascade-active-pills span {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  padding: 0.22rem 0.58rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink-stage);
+  border: 1px solid var(--color-hairline-strong);
+  color: var(--color-zinc-soft);
+}
+
+.cascade-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.64rem 1.15rem;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  border: 1px solid var(--color-zinc-border);
+  color: var(--color-cloud-white);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.cascade-link-btn:hover {
+  border-color: var(--color-flow-green);
+  background: var(--color-flow-green);
+  color: var(--color-true-black);
+}
+
+.cascade-link-btn.is-hidden {
+  display: none;
 }
 
 .cascade-inner {
@@ -1534,12 +1724,8 @@ img, video { display: block; max-width: 100%; }
 /* Responsive */
 @media (max-width: 1024px) {
   .exp-featured-grid,
-  .epochly-feature,
-  .epochly-kids-card,
   .contact-grid { grid-template-columns: 1fr; }
-  .epochly-stats-panel { border-left: none; border-top: 1px solid var(--color-hairline); }
-  .gallery-grid,
-  .projects-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
   .exp-row { grid-template-columns: 135px 1fr; }
   .exp-bullets { grid-column: 1 / -1; }
 }

@@ -117,9 +117,11 @@ function initCardsCascade() {
   const activeTagEl = document.getElementById('cascadeActiveTag');
   const activeTitleEl = document.getElementById('cascadeActiveTitle');
   const activeCapEl = document.getElementById('cascadeActiveCaption');
+  const activePillsEl = document.getElementById('cascadeActivePills');
   const prevBtn = document.getElementById('cascadePrev');
   const nextBtn = document.getElementById('cascadeNext');
   const openBtn = document.getElementById('cascadeOpenActive');
+  const extLinkEl = document.getElementById('cascadeExtLink');
 
   if (!track || !stage || !cards.length) return;
 
@@ -169,6 +171,22 @@ function initCardsCascade() {
     if (activeTagEl) activeTagEl.textContent = card.dataset.tag || '';
     if (activeTitleEl) activeTitleEl.textContent = card.dataset.title || '';
     if (activeCapEl) activeCapEl.textContent = card.dataset.sub || '';
+    if (activePillsEl) {
+      const pills = (card.dataset.pills || '').split('|').filter(Boolean);
+      activePillsEl.innerHTML = pills.map(p => `<span>${p}</span>`).join('');
+    }
+    if (openBtn) {
+      openBtn.textContent = card.dataset.actionLabel || 'Bax ↗';
+    }
+    if (extLinkEl) {
+      if (card.dataset.link) {
+        extLinkEl.href = card.dataset.link;
+        extLinkEl.textContent = card.dataset.linkLabel || 'Keçid ↗';
+        extLinkEl.classList.remove('is-hidden');
+      } else {
+        extLinkEl.classList.add('is-hidden');
+      }
+    }
 
     ticks.forEach((t, i) => t.classList.toggle('active', i === idx));
   };
@@ -295,9 +313,24 @@ function initCardsCascade() {
   if (openBtn) {
     openBtn.addEventListener('click', () => {
       const idx = Math.max(0, Math.min(maxIndex, Math.round(smoothProgress)));
-      if (cards[idx]) cards[idx].click();
+      const activeCard = cards[idx];
+      if (!activeCard) return;
+      if (activeCard.classList.contains('media-lightbox-trigger')) {
+        activeCard.click();
+      } else if (activeCard.dataset.link) {
+        window.open(activeCard.dataset.link, '_blank', 'noopener,noreferrer');
+      }
     });
   }
+
+  // Allow clicking non-lightbox project cards directly to open their external URL
+  cards.forEach(card => {
+    if (!card.classList.contains('media-lightbox-trigger') && card.dataset.link) {
+      card.addEventListener('click', () => {
+        window.open(card.dataset.link, '_blank', 'noopener,noreferrer');
+      });
+    }
+  });
 
   // Touch swipe on mobile cascade
   let touchStartY = 0;
