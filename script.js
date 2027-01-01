@@ -1,14 +1,12 @@
 /**
- * NƏRMİN HƏMİDZADƏ — RESFLOW KINETIC STUDIO CORE
+ * NƏRMİN HƏMİDZADƏ — PORTFOLIO INTERACTIVE SCRIPT
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initScrollReveal();
-  initCounters();
   initHeroParallax();
-  initKineticProcessStage();
-  initWorkFilters();
+  initProjectFilters();
   initModalsAndLightbox();
   initContactForm();
 });
@@ -87,35 +85,6 @@ function initScrollReveal() {
   targets.forEach(el => observer.observe(el));
 }
 
-function initCounters() {
-  const counters = document.querySelectorAll('[data-counter]');
-  if (!counters.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const target = parseInt(el.dataset.counter, 10);
-      const prefix = el.dataset.prefix || '';
-      const suffix = el.dataset.suffix || '';
-      const start = performance.now();
-      const duration = 1100;
-
-      const step = now => {
-        const ratio = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - ratio, 3);
-        el.textContent = `${prefix}${Math.round(eased * target)}${suffix}`;
-        if (ratio < 1) requestAnimationFrame(step);
-        else el.textContent = `${prefix}${target}${suffix}`;
-      };
-      requestAnimationFrame(step);
-      observer.unobserve(el);
-    });
-  }, { threshold: 0.45 });
-
-  counters.forEach(c => observer.observe(c));
-}
-
 function initHeroParallax() {
   const hero = document.getElementById('home');
   const video = document.getElementById('heroBgVideo');
@@ -126,93 +95,18 @@ function initHeroParallax() {
 
   hero.addEventListener('mousemove', e => {
     const rect = hero.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * -14;
-    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
-    video.style.transform = `scale(1.06) translate3d(${x}px, ${y}px, 0)`;
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * -12;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -8;
+    video.style.transform = `scale(1.05) translate3d(${x}px, ${y}px, 0)`;
   });
   hero.addEventListener('mouseleave', () => {
-    video.style.transform = 'scale(1.04) translate3d(0, 0, 0)';
+    video.style.transform = 'scale(1.03) translate3d(0, 0, 0)';
   });
 }
 
-/* Interactive Resflow Process & Organic Blob Switcher */
-function initKineticProcessStage() {
-  const stagePanel = document.getElementById('kineticStage');
-  const items = document.querySelectorAll('.process-item');
-  const tagEl = document.getElementById('detailTag');
-  const titleEl = document.getElementById('detailTitle');
-  const descEl = document.getElementById('detailDesc');
-  const pillsEl = document.getElementById('detailPills');
-
-  if (!stagePanel || !items.length) return;
-
-  const DATA = {
-    cv: {
-      tag: 'AZSHIELD DEFENCE · CORE FOCUS',
-      color: '#00D294',
-      title: 'COMPUTER VISION & EDGE AI',
-      desc: 'AzShield Defence tərəfindən istehsal olunan Batur və BARS PUA sistemləri üçün real-zamanlı hədəf aşkarlanması, vizual izləmə (Tracking) və TensorRT ilə aşağı gecikməli kənar süni intellekt (Edge AI) modellərinin qurulması.',
-      pills: ['PyTorch', 'OpenCV', 'TensorRT / ONNX', 'YOLOv8 & DeepSORT', 'ANN / CNN', 'CVAT']
-    },
-    llm: {
-      tag: 'GITHUB OPEN SOURCE · AI AGENTS',
-      color: '#3080FF',
-      title: 'LLM, RAG & AI AGENTS',
-      desc: 'Tool-calling (function calling) agent sistemləri, vektor bazası əsaslı RAG sənəd köməkçiləri, avtomatlaşdırılmış RAG qiymətləndirmə çərçivəsi və LLM kod audit alətləri.',
-      pills: ['Python', 'Claude / LLM API', 'RAG', 'Vector DB', 'Eval Metrics', 'FastAPI']
-    },
-    bi: {
-      tag: 'APEX BUSINESS SCHOOL · MOS-211 (810/1000)',
-      color: '#FACC15',
-      title: 'DATA ANALİTİKA & POWER BI',
-      desc: 'Satış, gəlir və əməliyyat məlumatlarının SQL və Python ilə təmizlənməsi, DAX ölçümləri ilə data modelləşdirməsi və qərarvermə üçün interaktiv Power BI dashboardları.',
-      pills: ['Power BI', 'DAX', 'SQL (Joins/Subqueries)', 'Microsoft Excel Expert', 'Pandas & NumPy', 'ETL']
-    },
-    robotics: {
-      tag: 'ADNSU · ETİM · WRC 1/4 FİNAL',
-      color: '#F99C00',
-      title: 'ROBOTOTEXNİKA & AVTONOM PUA',
-      desc: 'Robototexniki sistemlərin kompüter modelləşdirilməsi, döyüş robotu hardware yığılması, PLC kontrollerlər, Linux Ubuntu mühiti və avtonom idarəetmə alqoritmləri.',
-      pills: ['Autonomous UAVs', 'Linux Ubuntu', 'PLC', 'C/C++', 'Motion Control', 'Signal Processing']
-    },
-    lead: {
-      tag: 'OMNİTRİX TEAM LEAD · URBANLAB 13 QALİBİ',
-      color: '#F472B6',
-      title: 'LİDERLİK, STARTAP & STRATEJİ',
-      desc: 'ADNSU & İRİA inkubasiya proqramında Omnitrix Voice AI komandasına rəhbərlik, World Urban Forum UrbanLab 13 qalibiyyəti və şahmat əsaslı strateji planlama.',
-      pills: ['Team Leadership', 'Voice AI MVP', 'Urban AI', 'Product Strategy', 'Şahmat', 'Təqdimat']
-    }
-  };
-
-  const activate = item => {
-    items.forEach(btn => btn.classList.remove('active'));
-    item.classList.add('active');
-    const key = item.dataset.stage;
-    const color = item.dataset.color || '#1DB954';
-    const d = DATA[key];
-    if (!d) return;
-
-    stagePanel.style.setProperty('--stage-color', color);
-    if (tagEl) {
-      tagEl.style.color = d.color;
-      tagEl.innerHTML = `<span class="signal-dot" style="background:${color};box-shadow:0 0 10px ${color};"></span> ${d.tag}`;
-    }
-    if (titleEl) titleEl.textContent = d.title;
-    if (descEl) descEl.textContent = d.desc;
-    if (pillsEl) {
-      pillsEl.innerHTML = d.pills.map(p => `<span class="detail-pill">${p}</span>`).join('');
-    }
-  };
-
-  items.forEach(item => {
-    item.addEventListener('click', () => activate(item));
-    item.addEventListener('mouseenter', () => activate(item));
-  });
-}
-
-function initWorkFilters() {
+function initProjectFilters() {
   const pills = document.querySelectorAll('.filter-pill');
-  const cards = document.querySelectorAll('.filterable-work');
+  const cards = document.querySelectorAll('.project-card');
   if (!pills.length || !cards.length) return;
 
   pills.forEach(pill => {
@@ -248,7 +142,7 @@ function initModalsAndLightbox() {
     } else {
       const i = document.createElement('img');
       i.src = src;
-      i.alt = caption || 'Portfolio media';
+      i.alt = caption || 'Media';
       lightboxContainer.appendChild(i);
     }
     if (lightboxCaption) lightboxCaption.textContent = caption || '';
@@ -326,7 +220,7 @@ function showToast(msg) {
     toast.className = 'toast-notice';
     document.body.appendChild(toast);
   }
-  toast.textContent = `✓ ${msg}`;
+  toast.textContent = msg;
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 3600);
 }
