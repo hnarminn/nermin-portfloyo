@@ -196,6 +196,10 @@ function initCardsCascade() {
   const renderDeck = progress => {
     const activeIdx = Math.max(0, Math.min(maxIndex, Math.round(progress)));
     updateMetaUI(activeIdx);
+    const mob = isMobile();
+    const riseStep = mob ? 22 : 44;
+    const depthStep = mob ? 90 : 125;
+    const dropStep = mob ? 210 : 285;
 
     // Update right rail fill & glowing orb
     const ratio = maxIndex > 0 ? progress / maxIndex : 0;
@@ -228,8 +232,8 @@ function initCardsCascade() {
         // Zone 1 & 2: Crest (d ≈ 0) -> Back Stack (d > 0)
         // Fan compression = 0.8 (sublinear rise & depth compression)
         const compressed = Math.pow(d, 0.82);
-        ty = -compressed * 44;              // Rises upward behind crest
-        tz = -compressed * 125;             // Steps back in 3D space
+        ty = -compressed * riseStep;        // Rises upward behind crest
+        tz = -compressed * depthStep;       // Steps back in 3D space
         sc = Math.max(0.74, 1 - compressed * 0.055);
         // Crest gentle poise (-5deg) curving backward to Back tilt (+44deg)
         rx = d < 0.15 ? -4 * (1 - d / 0.15) : Math.min(46, Math.pow(d, 0.88) * 14.5);
@@ -238,7 +242,7 @@ function initCardsCascade() {
       } else {
         // Zone 3: The Pit (d < 0) — Drops down and folds forward like a waterfall
         const neg = -d;                     // Positive magnitude 0 -> 2
-        ty = Math.pow(neg, 1.15) * 285;     // Drops toward bottom edge
+        ty = Math.pow(neg, 1.15) * dropStep; // Drops toward bottom edge
         tz = Math.min(90, neg * 55);        // Leans slightly toward viewer
         rx = -Math.min(105, neg * 68);      // Folds forward toward -105deg
         sc = Math.max(0.86, 1 - neg * 0.07);
@@ -353,6 +357,7 @@ function initCardsCascade() {
   window.addEventListener('resize', () => {
     setTrackHeight();
     syncFromScroll();
+    renderDeck(smoothProgress);
   });
 
   // Initial render
@@ -503,7 +508,7 @@ function initAboutLightning() {
   };
 
   const resizeCanvas = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1 : 1.5);
     const displayWidth = Math.max(1, Math.floor(canvas.clientWidth * dpr));
     const displayHeight = Math.max(1, Math.floor(canvas.clientHeight * dpr));
     if (canvas.width !== displayWidth || canvas.height !== displayHeight) {
