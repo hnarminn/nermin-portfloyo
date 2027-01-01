@@ -774,6 +774,82 @@ img, video { display: block; max-width: 100%; }
   gap: 0.9rem;
 }
 
+/* Epochly Kids Showcase Card */
+.epochly-kids-card {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  background: linear-gradient(135deg, #1B1630 0%, #151828 55%, #111421 100%);
+  border: 1px solid rgba(155, 124, 230, 0.36);
+  border-radius: var(--radius-3xl);
+  overflow: hidden;
+  margin-bottom: 1.75rem;
+}
+
+.epochly-kids-media {
+  position: relative;
+  background: #f4f1ff;
+  cursor: pointer;
+  overflow: hidden;
+  min-height: 290px;
+}
+
+.epochly-kids-media img.kids-ui {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.45s var(--ease-expo);
+}
+
+.epochly-kids-card:hover .epochly-kids-media img.kids-ui {
+  transform: scale(1.03);
+}
+
+.epochly-kids-body {
+  padding: clamp(1.6rem, 3.2vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.kids-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.kids-fox-avatar {
+  width: 74px;
+  height: 74px;
+  border-radius: 18px;
+  background: rgba(155, 124, 230, 0.16);
+  border: 1px solid rgba(155, 124, 230, 0.35);
+  padding: 4px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.restzona-logo-stage {
+  width: 100%;
+  height: 100%;
+  background: #FAF8F3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  position: relative;
+}
+
+.restzona-logo-stage img {
+  width: 86%;
+  height: auto;
+  max-height: 78%;
+  object-fit: contain;
+}
+
 .e-num-box {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-subtle);
@@ -1287,6 +1363,7 @@ img, video { display: block; max-width: 100%; }
   .about-grid,
   .exp-featured-grid,
   .epochly-feature,
+  .epochly-kids-card,
   .edu-cert-grid,
   .contact-grid { grid-template-columns: 1fr; }
   .epochly-stats-panel { border-left: none; border-top: 1px solid var(--border-subtle); }
