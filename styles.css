@@ -61,7 +61,7 @@ body {
   background-color: var(--color-ink-stage);
   color: var(--color-cloud-white);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -583,105 +583,453 @@ img, video { display: block; max-width: 100%; }
 }
 
 /* ==========================================================================
-   3. PROFİL VƏ SƏRGİ — EXHIBITION STRIP + CLEAN DARK FRAMES
+   3. PROFİL VƏ SƏRGİ — 3D CARDS CASCADE (GetLayers Physics × Resflow Dark)
    ========================================================================== */
-.exhibition-strip {
-  display: flex;
-  gap: 8px;
-  height: 330px;
-  margin-bottom: 2rem;
-  padding: 8px;
-  border-radius: var(--radius-2xl);
-  border: 1px solid var(--color-zinc-border);
-  background: var(--color-true-black);
-}
-
-.exhibition-slice {
-  flex: 1;
+.cascade-section {
   position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  background: var(--color-charcoal-plane);
-  transition: flex 0.45s var(--ease-expo);
+  border-top: 1px solid var(--color-hairline);
+  background: var(--color-ink-stage);
+  /* Must stay visible so position: sticky works flawlessly */
+  overflow: visible;
 }
 
-.exhibition-slice img {
+.cascade-track {
+  position: relative;
+  /* Height set dynamically by JS based on card count (~280px per card + 100vh) */
+  height: 440vh;
+}
+
+.cascade-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(0.75) brightness(0.84);
-  transition: filter 0.35s ease, transform 0.45s var(--ease-expo);
-}
-
-.exhibition-slice:hover { flex: 3.1; }
-.exhibition-slice:hover img { filter: saturate(1.05) brightness(1); transform: scale(1.03); }
-
-.slice-caption {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 2rem 1rem 0.9rem;
-  background: linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0.94) 75%);
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.exhibition-slice:hover .slice-caption { opacity: 1; transform: translateY(0); }
-.slice-tag { font-family: var(--font-mono); font-size: 0.64rem; color: var(--color-mint-signal); margin-bottom: 0.15rem; }
-.slice-title { font-size: 0.9rem; font-weight: 600; color: var(--color-ivory-display); }
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.15rem;
-}
-
-.media-card {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  border-radius: var(--radius-2xl);
   overflow: hidden;
-  border: 1px solid var(--color-hairline-strong);
-  background: var(--color-true-black);
-  cursor: pointer;
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse 60% 55% at 62% 50%, rgba(29, 185, 84, 0.08) 0%, rgba(48, 128, 255, 0.04) 45%, transparent 75%),
+    var(--color-ink-stage);
 }
 
-.media-card:hover { border-color: var(--color-flow-green); transform: translateY(-3px); }
-.media-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s var(--ease-expo); }
-.media-card:hover img { transform: scale(1.04); }
+.cascade-inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 60px clamp(1.25rem, 4vw, 2.75rem) 0;
+  display: grid;
+  grid-template-columns: 0.92fr 1.18fr 86px;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+  height: 100%;
+}
 
-.video-play-badge {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  padding: 0.28rem 0.72rem;
-  border-radius: var(--radius-pill);
-  background: rgba(5, 5, 5, 0.88);
-  border: 1px solid var(--color-zinc-border);
+/* Left Pinned Editorial Column */
+.cascade-editorial {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 5;
+}
+
+.cascade-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted-zinc);
+  margin-bottom: 1.25rem;
+}
+
+.cascade-eyebrow-line {
+  width: 24px;
+  height: 1px;
+  background: var(--color-zinc-border);
+}
+
+.cascade-heading {
+  font-family: var(--font-display);
+  font-size: clamp(3.1rem, 6.2vw, 5.4rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
   color: var(--color-ivory-display);
+  margin-bottom: 1.35rem;
 }
 
-.media-card-overlay {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 2.2rem 1.05rem 0.9rem;
-  background: linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0.84) 52%, rgba(5, 5, 5, 0.98) 100%);
+.cascade-heading-accent {
+  display: block;
+  background: linear-gradient(95deg, var(--color-flow-green) 0%, var(--color-mint-signal) 48%, var(--color-electric-blue) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.media-card-sub {
+.cascade-desc {
+  max-width: 380px;
+  font-size: 0.94rem;
+  color: var(--color-zinc-soft);
+  line-height: 1.65;
+  margin-bottom: 1.6rem;
+}
+
+.cascade-active-meta {
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-charcoal-plane);
+  border: 1px solid var(--color-hairline-strong);
+  margin-bottom: 1.45rem;
+  max-width: 380px;
+}
+
+.cascade-active-tag {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-mint-signal);
+  margin-bottom: 0.3rem;
+}
+
+.cascade-active-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--color-ivory-display);
   margin-bottom: 0.2rem;
 }
 
-.media-card-title { font-size: 0.9rem; font-weight: 600; color: var(--color-ivory-display); }
+.cascade-active-caption {
+  font-size: 0.82rem;
+  color: var(--color-zinc-soft);
+  line-height: 1.45;
+}
+
+.cascade-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.cascade-nav-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  background: var(--color-charcoal-plane);
+  border: 1px solid var(--color-zinc-border);
+  color: var(--color-ivory-display);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.cascade-nav-btn:hover {
+  background: var(--color-flow-green);
+  border-color: var(--color-flow-green);
+  color: var(--color-true-black);
+}
+
+.cascade-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.68rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-ivory-display);
+  color: var(--color-true-black);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cascade-open-btn:hover {
+  background: var(--color-flow-green);
+  transform: translateY(-1px);
+}
+
+/* Center-Right 3D Cascade Deck Viewport */
+.cascade-stage {
+  position: relative;
+  height: min(620px, 78vh);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.cascade-card {
+  position: absolute;
+  width: clamp(290px, 28vw, 390px);
+  aspect-ratio: 1 / 1.06;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--color-charcoal-plane);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 28px 65px -15px rgba(0, 0, 0, 0.82);
+  cursor: pointer;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  user-select: none;
+}
+
+.cascade-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.cascade-card--contain img {
+  object-fit: contain;
+  padding: 1.5rem;
+}
+
+.cascade-card-scrim-top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 92px;
+  background: linear-gradient(180deg, rgba(5, 5, 5, 0.72) 0%, rgba(5, 5, 5, 0) 100%);
+  pointer-events: none;
+}
+
+.cascade-card-scrim-btm {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 155px;
+  background: linear-gradient(0deg, rgba(5, 5, 5, 0.94) 0%, rgba(5, 5, 5, 0.62) 55%, rgba(5, 5, 5, 0) 100%);
+  pointer-events: none;
+}
+
+.cascade-card-top {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cascade-num-pill {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--color-cloud-white);
+  background: rgba(9, 9, 11, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
+.cascade-cat-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 244, 245, 0.86);
+}
+
+.cascade-card-bottom {
+  position: absolute;
+  left: 1.15rem;
+  right: 1.15rem;
+  bottom: 1.1rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cascade-card-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-mint-signal);
+  margin-bottom: 0.28rem;
+}
+
+.cascade-card-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.cascade-card-sub {
+  font-size: 0.78rem;
+  color: rgba(244, 244, 245, 0.8);
+  line-height: 1.4;
+}
+
+.cascade-video-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-flow-green);
+  color: var(--color-true-black);
+  font-weight: 600;
+}
+
+/* Far-Right Vertical Progress Rail */
+.cascade-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  height: 100%;
+  z-index: 5;
+}
+
+.cascade-counter {
+  display: flex;
+  align-items: baseline;
+  gap: 0.2rem;
+  font-family: var(--font-mono);
+}
+
+.cascade-counter-curr {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-ivory-display);
+}
+
+.cascade-counter-total {
+  font-size: 0.72rem;
+  color: var(--color-muted-zinc);
+}
+
+.cascade-rail-track {
+  position: relative;
+  width: 24px;
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cascade-rail-line {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  background: var(--color-zinc-border);
+  pointer-events: none;
+}
+
+.cascade-rail-fill {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 0%;
+  background: var(--color-flow-green);
+  pointer-events: none;
+}
+
+.cascade-rail-orb {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-flow-green);
+  box-shadow: 0 0 14px var(--color-flow-green), 0 0 26px rgba(29, 185, 84, 0.55);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.cascade-tick {
+  position: relative;
+  z-index: 2;
+  width: 18px;
+  height: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.cascade-tick::after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-zinc-border);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cascade-tick:hover::after,
+.cascade-tick.active::after {
+  background: var(--color-ivory-display);
+  transform: scale(1.4);
+}
+
+.cascade-vertical-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted-zinc);
+  max-height: 140px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Mobile Responsive Cascade */
+@media (max-width: 960px) {
+  .cascade-track {
+    height: auto !important;
+  }
+  .cascade-sticky {
+    position: relative;
+    height: auto;
+    padding: 4.5rem 0;
+  }
+  .cascade-inner {
+    grid-template-columns: 1fr;
+    padding-top: 0;
+    gap: 2rem;
+  }
+  .cascade-rail {
+    display: none;
+  }
+  .cascade-stage {
+    height: 420px;
+  }
+  .cascade-card {
+    width: min(330px, 84vw);
+  }
+}
 
 /* ==========================================================================
    4. LAYİHƏLƏR — RESFLOW FEATURE PANELS + 3-COLUMN SHOWCASE GRID

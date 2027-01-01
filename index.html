@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=resflow6">
+  <link rel="stylesheet" href="styles.css?v=cascade7">
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -218,159 +218,252 @@
   </section>
 
   <!-- ========================================================================
-       3. PROFİL VƏ SƏRGİ
+       3. PROFİL VƏ SƏRGİ — 3D CARDS CASCADE (Scroll-Driven Interactive Deck)
        ======================================================================== -->
-  <section class="stage-section" id="gallery">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="sec-title">Profil və Sərgi</h2>
-        <p class="sec-desc">Müdafiə sənayesi sərgisi, Restzona, Epochly Kids, Omnitrix, robototexnika, data analitika videoları və sertifikatlar. Böyütmək və ya izləmək üçün klikləyin.</p>
-      </div>
+  <section class="cascade-section" id="gallery">
+    <div class="cascade-track" id="cascadeTrack">
+      <div class="cascade-sticky">
+        <div class="cascade-inner">
+          <!-- Left Column: Pinned Editorial Intro + Live Active Card Details -->
+          <div class="cascade-editorial">
+            <div class="cascade-eyebrow">
+              <span class="cascade-eyebrow-line"></span>
+              <span>SƏRGİ · ARXİV</span>
+            </div>
+            <h2 class="cascade-heading">
+              PROFİL
+              <span class="cascade-heading-accent">VƏ SƏRGİ</span>
+            </h2>
+            <p class="cascade-desc">
+              Aşağı sürüşdürərək və ya oxlarla kartlar arasında axıcı 3D keçid edin. İstənilən kartın üzərinə klikləyərək böyüdün və ya videonu izləyin.
+            </p>
 
-      <div class="exhibition-strip">
-        <div class="exhibition-slice media-lightbox-trigger" data-type="image" data-src="images/azersilah_team.jpg" data-caption="Azərsilah Müdafiə Sənayesi Sərgisi — Komanda fotosu">
-          <img src="images/azersilah_team.jpg" alt="Azərsilah Sərgisi Komanda" loading="lazy">
-          <div class="slice-caption"><div class="slice-tag">Müdafiə Sənayesi</div><div class="slice-title">Azərsilah Sərgisi · Komanda</div></div>
-        </div>
-        <div class="exhibition-slice media-lightbox-trigger" data-type="image" data-src="images/azersilah_exhibition.jpg" data-caption="Azərsilah Müdafiə Sənayesi Sərgisi — Nərmin Həmidzadə">
-          <img src="images/azersilah_exhibition.jpg" alt="Azərsilah Sərgisi" loading="lazy" style="object-position: center 22%;">
-          <div class="slice-caption"><div class="slice-tag">Sərgi</div><div class="slice-title">Azərsilah Pavilyonu</div></div>
-        </div>
-        <div class="exhibition-slice media-lightbox-trigger" data-type="image" data-src="images/omnitrix_emblem.jpg" data-caption="Omnitrix Komandası — Oyun və Startap Layihələri">
-          <img src="images/omnitrix_emblem.jpg" alt="Omnitrix" loading="lazy">
-          <div class="slice-caption"><div class="slice-tag">Team Lead</div><div class="slice-title">Omnitrix Komandası</div></div>
-        </div>
-        <div class="exhibition-slice media-lightbox-trigger" data-type="video" data-src="images/restzona_demo.mp4" data-caption="Restzona — Layihə Demo Videosu">
-          <img src="images/restzona_icon.png" alt="Restzona" loading="lazy" style="object-fit: contain; background: #101212; padding: 1.5rem;">
-          <div class="slice-caption"><div class="slice-tag">Restzona · Demo Video</div><div class="slice-title">Restzona Layihəsi</div></div>
-        </div>
-        <div class="exhibition-slice media-lightbox-trigger" data-type="image" data-src="images/epochly_kids_ui.jpg" data-caption="Epochly Kids — 6–9-cu siniflər üçün süni intellekt platforması">
-          <img src="images/epochly_kids_ui.jpg" alt="Epochly Kids" loading="lazy" style="object-position: center top;">
-          <div class="slice-caption"><div class="slice-tag">Epochly Kids</div><div class="slice-title">Süni intellekti kartlarla öyrən</div></div>
-        </div>
-        <div class="exhibition-slice media-lightbox-trigger" data-type="video" data-src="images/powerbi_dashboard.mp4" data-caption="Power BI Desktop · İnteraktiv Satış və Gəlir Analitikası Dashboardı">
-          <img src="images/powerbi_thumb.jpg" alt="Power BI Dashboard" loading="lazy">
-          <div class="slice-caption"><div class="slice-tag">Power BI · Video</div><div class="slice-title">Satış və Gəlir Dashboardı</div></div>
-        </div>
-        <div class="exhibition-slice media-lightbox-trigger" data-type="image" data-src="images/wrc_robot_hardware.jpg" data-caption="WRC Bots Combat · Döyüş robotunun daxili mexanizmi">
-          <img src="images/wrc_robot_hardware.jpg" alt="WRC Robot Hardware" loading="lazy">
-          <div class="slice-caption"><div class="slice-tag">WRC 2024</div><div class="slice-title">Döyüş Robotu</div></div>
-        </div>
-      </div>
+            <div class="cascade-active-meta">
+              <div class="cascade-active-tag" id="cascadeActiveTag">MÜDAFİƏ SƏNAYESİ</div>
+              <div class="cascade-active-title" id="cascadeActiveTitle">Azərsilah Pavilyonu — Komanda</div>
+              <div class="cascade-active-caption" id="cascadeActiveCaption">Azərsilah Müdafiə Sənayesi Sərgisindən komanda fotosu</div>
+            </div>
 
-      <div class="gallery-grid">
-        <div class="media-card media-lightbox-trigger" data-type="image" data-src="images/azersilah_team.jpg" data-caption="Azərsilah Müdafiə Sənayesi Sərgisi — Komanda fotosu">
-          <img src="images/azersilah_team.jpg" alt="Azərsilah Sərgisi" loading="lazy">
-          <div class="media-card-overlay">
-            <div class="media-card-sub">Müdafiə Sənayesi Sərgisi</div>
-            <div class="media-card-title">Azərsilah Pavilyonu — Komanda</div>
+            <div class="cascade-controls">
+              <button class="cascade-nav-btn" id="cascadePrev" aria-label="Əvvəlki kart">↑</button>
+              <button class="cascade-nav-btn" id="cascadeNext" aria-label="Növbəti kart">↓</button>
+              <button class="cascade-open-btn" id="cascadeOpenActive">Böyüt / Bax ↗</button>
+            </div>
           </div>
-        </div>
 
-        <div class="media-card media-lightbox-trigger" data-type="image" data-src="images/azersilah_exhibition.jpg" data-caption="Azərsilah Müdafiə Sənayesi Sərgisi">
-          <img src="images/azersilah_exhibition.jpg" alt="Müdafiə Sənayesi Sərgisi" loading="lazy" style="object-position: center 22%;">
-          <div class="media-card-overlay">
-            <div class="media-card-sub">Müdafiə Sənayesi Sərgisi</div>
-            <div class="media-card-title">Azərsilah Sərgi Zalı</div>
+          <!-- Center-Right Column: 3D Cascading Card Deck -->
+          <div class="cascade-stage" id="cascadeStage">
+            <article class="cascade-card media-lightbox-trigger" data-idx="0" data-short="AZƏRSİLAH" data-tag="MÜDAFİƏ SƏNAYESİ" data-title="Azərsilah Pavilyonu" data-sub="Müdafiə Sənayesi Sərgisi — komanda fotosu" data-type="image" data-src="images/azersilah_team.jpg" data-caption="Azərsilah Müdafiə Sənayesi Sərgisi — Komanda fotosu">
+              <img src="images/azersilah_team.jpg" alt="Azərsilah Sərgisi Komanda" loading="lazy">
+              <div class="cascade-card-scrim-top"></div>
+              <div class="cascade-card-scrim-btm"></div>
+              <div class="cascade-card-top">
+                <span class="cascade-num-pill">01 / 13</span>
+                <span class="cascade-cat-label">SƏRGİ</span>
+              </div>
+              <div class="cascade-card-bottom">
+                <div class="cascade-card-kicker">01 · MÜDAFİƏ SƏNAYESİ</div>
+                <h3 class="cascade-card-title">Azərsilah Pavilyonu</h3>
+                <p class="cascade-card-sub">Müdafiə Sənayesi Sərgisindən komanda fotosu</p>
+              </div>
+            </article>
+
+            <article class="cascade-card media-lightbox-trigger" data-idx="1" data-short="SƏRGİ ZALI" data-tag="SƏRGİ" data-title="Azərsilah Sərgi Zalı" data-sub="Müdafiə sənayesi sərgisində fərdi foto" data-type="image" data-src="images/azersilah_exhibition.jpg" data-caption="Azərsilah Müdafiə Sənayesi Sərgisi — Nərmin Həmidzadə">
+              <img src="images/azersilah_exhibition.jpg" alt="Azərsilah Sərgisi" loading="lazy" style="object-position: center 20%;">
+              <div class="cascade-card-scrim-top"></div>
+              <div class="cascade-card-scrim-btm"></div>
+              <div class="cascade-card-top">
+                <span class="cascade-num-pill">02 / 13</span>
+                <span class="cascade-cat-label">SƏRGİ</span>
+              </div>
+              <div class="cascade-card-bottom">
+                <div class="cascade-card-kicker">02 · PAVİLYON</div>
+                <h3 class="cascade-card-title">Azərsilah Sərgi Zalı</h3>
+                <p class="cascade-card-sub">Müdafiə sənayesi sərgisindən kadr</p>
+              </div>
+            </article>
+
+            <article class="cascade-card cascade-card--contain media-lightbox-trigger" data-idx="2" data-short="AZSHIELD" data-tag="İŞ YERİ · AI ENGINEER" data-title="AzShield Defence" data-sub="Vətənə Qalxan, Düşmənə Divar! — AI Engineer (2026 – davam edir)" data-type="image" data-src="images/azshield_logo.jpg" data-caption="AzShield Defence — Vətənə Qalxan, Düşmənə Divar!" style="background: #000000;">
+              <img src="images/azshield_logo.jpg" alt="AzShield Defence" loading="lazy">
+              <div class="cascade-card-scrim-top"></div>
+              <div class="cascade-card-scrim-btm"></div>
+              <div class="cascade-card-top">
+                <span class="cascade-num-pill">03 / 13</span>
+                <span class="cascade-cat-label">İŞ YERİ</span>
+              </div>
+              <div class="cascade-card-bottom">
+                <div class="cascade-card-kicker">03 · 2026 – DAVAM EDİR</div>
+                <h3 class="cascade-card-title">AzShield Defence</h3>
+                <p class="cascade-card-sub">AI Engineer · Vətənə Qalxan, Düşmənə Divar!</p>
+              </div>
+            </article>
+
+            <article class="cascade-card media-lightbox-trigger" data-idx="3" data-short="OMNİTRİX" data-tag="KOMANDA RƏHBƏRİ" data-title="Omnitrix Komandası" data-sub="Oyun və startap layihələri: AudioBot, RedStone, Restzona" data-type="image" data-src="images/omnitrix_emblem.jpg" data-caption="Omnitrix Komandası — AudioBot, RedStone, Restzona">
+              <img src="images/omnitrix_emblem.jpg" alt="Omnitrix" loading="lazy">
+              <div class="cascade-card-scrim-top"></div>
+              <div class="cascade-card-scrim-btm"></div>
+              <div class="cascade-card-top">
+                <span class="cascade-num-pill">04 / 13</span>
+                <span class="cascade-cat-label">TEAM LEAD</span>
+              </div>
+              <div class="cascade-card-bottom">
+                <div class="cascade-card-kicker">04 · KOMANDA</div>
+                <h3 class="cascade-card-title">Omnitrix</h3>
+                <p class="cascade-card-sub">AudioBot, RedStone və Restzona komandamız</p>
+              </div>
+            </article>
+
+            <article class="cascade-card cascade-card--contain media-lightbox-trigger" data-idx="4" data-short="RESTZONA" data-tag="RESTZONA · DEMO VİDEO" data-title="Restzona Layihəmiz" data-sub="Rəsmi demo videosunu izləmək üçün klikləyin" data-type="video" data-src="images/restzona_demo.mp4" data-caption="Restzona — Rəsmi Demo Videosu" style="background: #FAF8F3;">
+              <img src="images/restzona_wordmark.png" alt="Restzona" loading="lazy">
+              <div class="cascade-card-scrim-top"></div>
+              <div class="cascade-card-scrim-btm"></div>
+              <div class="cascade-card-top">
+                <span class="cascade-num-pill">05 / 13</span>
+                <span class="cascade-cat-label">DEMO VİDEO</span>
+              </div>
+              <div class="cascade-card-bottom">
+                <div class="cascade-card-kicker">05 · STARTAP</div>
+                <h3 class="cascade-card-title">Restzona</h3>
+                <p class="cascade-card-sub">Yeni layihəmizin rəsmi demo videosu</p>
+                <span class="cascade-video-pill">▶ Videonu izlə</span>
+              </div>
+            </article>
+
+            <article class="cascade-card media-lightbox-trigger" data-idx="5" data-short="EPOCHLY KIDS" data-tag="EPOCHLY KIDS · TƏHSİL" data-title="Epochly Kids" data-sub="6–9-cu siniflər üçün süni intellekti kartlarla öyrənmə platforması" data-type="image" data-src="images/epochly_kids_ui.jpg" data-caption="Epochly Kids — 6–9-cu siniflər üçün süni intellekt (Tülkü Epo)">
+              <img src="images/epochly_kids_ui.jpg" alt="Epochly Kids" loading="lazy" style="object-position: center top;">
+              <div class="cascade-card-scrim-top"></div>
+              <div class="cascade-card-scrim-btm"></div>
+              <div class="cascade-card-top">
+                <span class="cascade-num-pill">06 / 13</span>
+                <span class="cascade-cat-label">AI TƏHSİL</span>
+              </div>
+              <div class="cascade-card-bottom">
+                <div class="cascade-card-kicker">06 · TÜLKÜ EPO</div>
+                <h3 class="cascade-card-title">Epochly Kids</h3>
+                <p class="cascade-card-sub">6–9-cu siniflər üçün vizual süni intellekt</p>
+              </div>
+            </article>
+
+            <article class="cascade-card media-lightbox-trigger" data-idx="6" data-short="POWER BI" data-tag="POWER BI · DAX" data-title="Satış & Gəlir Dashboardı" data-sub="İnteraktiv Power BI Desktop hesabatının video demosu" data-type="video" data-src="images/powerbi_dashboard.mp4" data-caption="Power BI Desktop · İnteraktiv Satış və Gəlir Analitikası Dashboardı">
+              <img src="images/powerbi_thumb.jpg" alt="Power BI Dashboard" loading="lazy">
+              <div class="cascade-card-scrim-top"></div>
+              <div class="cascade-card-scrim-btm"></div>
+              <div class="cascade-card-top">
+                <span class="cascade-num-pill">07 / 13</span>
+                <span class="cascade-cat-label">VİDEO</span>
+              </div>
+              <div class="cascade-card-bottom">
+                <div class="cascade-card-kicker">07 · DATA ANALİTİKA</div>
+                <h3 class="cascade-card-title">Power BI Dashboard</h3>
+                <p class="cascade-card-sub">Kanallar və ölkələr üzrə satış analitikası</p>
+                <span class="cascade-video-pill">▶ Videonu izlə</span>
+              </div>
+            </article>
+
+            <article class="cascade-card media-lightbox-trigger" data-idx="7" data-short="APEX PYTHON" data-tag="APEX BUSINESS SCHOOL" data-title="Python Data Təqdimatı" data-sub="Pandas və NumPy ilə data analitika təqdimatı" data-type="video" data-src="images/data_presentation.mp4" data-caption="Apex Business School · Python ilə Data Analitika Təqdimatı">
+              <img src="images/data_pres_thumb.jpg" alt="Python Təqdimatı" loading="lazy">
+              <div class="cascade-card-scrim-top"></div>
+              <div class="cascade-card-scrim-btm"></div>
+              <div class="cascade-card-top">
+                <span class="cascade-num-pill">08 / 13</span>
+                <span class="cascade-cat-label">VİDEO</span>
+              </div>
+              <div class="cascade-card-bottom">
+                <div class="cascade-card-kicker">08 · TƏQDİMAT</div>
+                <h3 class="cascade-card-title">Python Data Analitika</h3>
+                <p class="cascade-card-sub">Apex Business School təqdimat müdafiəsi</p>
+                <span class="cascade-video-pill">▶ Videonu izlə</span>
+              </div>
+            </article>
+
+            <article class="cascade-card media-lightbox-trigger" data-idx="8" data-short="WRC ROBOT" data-tag="WRC 2024 · HARDWARE" data-title="WRC Döyüş Robotu" data-sub="Bots Combat döyüş robotunun daxili mexanizmi və motorları" data-type="image" data-src="images/wrc_robot_hardware.jpg" data-caption="WRC Bots Combat · Döyüş robotunun daxili hardware quruluşu">
+              <img src="images/wrc_robot_hardware.jpg" alt="WRC Robot" loading="lazy">
+              <div class="cascade-card-scrim-top"></div>
+              <div class="cascade-card-scrim-btm"></div>
+              <div class="cascade-card-top">
+                <span class="cascade-num-pill">09 / 13</span>
+                <span class="cascade-cat-label">ROBOTİKS</span>
+              </div>
+              <div class="cascade-card-bottom">
+                <div class="cascade-card-kicker">09 · 1/4 FİNAL</div>
+                <h3 class="cascade-card-title">Döyüş Robotu</h3>
+                <p class="cascade-card-sub">Daxili mexanika, motor və idarəetmə quruluşu</p>
+              </div>
+            </article>
+
+            <article class="cascade-card media-lightbox-trigger" data-idx="9" data-short="WRC ARENA" data-tag="WRC ARENA · 2024" data-title="Yarış Hazırlığı" data-sub="WRC Bots Combat arenasında robotun qurulması və kalibrasiyası" data-type="image" data-src="images/wrc_nermin.jpg" data-caption="WRC Arena · Yarış hazırlığı və kalibrasiya">
+              <img src="images/wrc_nermin.jpg" alt="WRC Arena" loading="lazy">
+              <div class="cascade-card-scrim-top"></div>
+              <div class="cascade-card-scrim-btm"></div>
+              <div class="cascade-card-top">
+                <span class="cascade-num-pill">10 / 13</span>
+                <span class="cascade-cat-label">ARENA</span>
+              </div>
+              <div class="cascade-card-bottom">
+                <div class="cascade-card-kicker">10 · WRC 2024</div>
+                <h3 class="cascade-card-title">Arena Kalibrasiyası</h3>
+                <p class="cascade-card-sub">Yarış öncəsi döyüş robotunun sazlanması</p>
+              </div>
+            </article>
+
+            <article class="cascade-card media-lightbox-trigger" data-idx="10" data-short="OPENCV" data-tag="ETİM · OPENCV" data-title="Görüntü Emalı" data-sub="Laplacian, Qaus və adaptiv filtrlərlə təsvir emalı" data-type="image" data-src="images/opencv_skeleton.jpg" data-caption="ETİM · OpenCV Laplacian və Qaus filtrləri ilə görüntü emalı">
+              <img src="images/opencv_skeleton.jpg" alt="ETİM OpenCV" loading="lazy" style="object-position: center top;">
+              <div class="cascade-card-scrim-top"></div>
+              <div class="cascade-card-scrim-btm"></div>
+              <div class="cascade-card-top">
+                <span class="cascade-num-pill">11 / 13</span>
+                <span class="cascade-cat-label">OPENCV</span>
+              </div>
+              <div class="cascade-card-bottom">
+                <div class="cascade-card-kicker">11 · COMPUTER VISION</div>
+                <h3 class="cascade-card-title">ETİM OpenCV</h3>
+                <p class="cascade-card-sub">Laplacian və Qaus filtrləri ilə təsvir emalı</p>
+              </div>
+            </article>
+
+            <article class="cascade-card media-lightbox-trigger" data-idx="11" data-short="EXCEL EXPERT" data-tag="MICROSOFT · MOS-211" data-title="Excel Expert (810/1000)" data-sub="Microsoft Corporation — Satya Nadella imzalı rəsmi sertifikat" data-type="image" data-src="images/cert_excel_expert.jpg" data-caption="Microsoft MOS-211 Excel Expert Sertifikatı — 810/1000 bal">
+              <img src="images/cert_excel_expert.jpg" alt="Microsoft Excel Expert" loading="lazy">
+              <div class="cascade-card-scrim-top"></div>
+              <div class="cascade-card-scrim-btm"></div>
+              <div class="cascade-card-top">
+                <span class="cascade-num-pill">12 / 13</span>
+                <span class="cascade-cat-label">SERTİFİKAT</span>
+              </div>
+              <div class="cascade-card-bottom">
+                <div class="cascade-card-kicker">12 · MOS-211</div>
+                <h3 class="cascade-card-title">Excel Expert</h3>
+                <p class="cascade-card-sub">810 / 1000 bal · Microsoft Corporation</p>
+              </div>
+            </article>
+
+            <article class="cascade-card media-lightbox-trigger" data-idx="12" data-short="WRC CERT" data-tag="TECHNOXIAN WRC & İRİA" data-title="WRC & Technest Sertifikatı" data-sub="Dünya Robot Çempionatı və Technest rəsmi sertifikatı" data-type="image" data-src="images/cert_wrc.jpg" data-caption="Technoxian WRC & Technest Qalibiyyət Sertifikatı">
+              <img src="images/cert_wrc.jpg" alt="WRC Sertifikatı" loading="lazy">
+              <div class="cascade-card-scrim-top"></div>
+              <div class="cascade-card-scrim-btm"></div>
+              <div class="cascade-card-top">
+                <span class="cascade-num-pill">13 / 13</span>
+                <span class="cascade-cat-label">SERTİFİKAT</span>
+              </div>
+              <div class="cascade-card-bottom">
+                <div class="cascade-card-kicker">13 · TECHNOXIAN</div>
+                <h3 class="cascade-card-title">WRC &amp; Technest</h3>
+                <p class="cascade-card-sub">Dünya Robot Çempionatı sertifikatı</p>
+              </div>
+            </article>
           </div>
-        </div>
 
-        <div class="media-card media-lightbox-trigger" data-type="image" data-src="images/azshield_logo.jpg" data-caption="AzShield Defence — Vətənə Qalxan, Düşmənə Divar!">
-          <img src="images/azshield_logo.jpg" alt="AzShield Defence" loading="lazy" style="object-fit: contain; background: #000; padding: 0.5rem;">
-          <div class="media-card-overlay">
-            <div class="media-card-sub">İş Yeri · AI Engineer</div>
-            <div class="media-card-title">AzShield Defence</div>
-          </div>
-        </div>
-
-        <div class="media-card media-lightbox-trigger" data-type="image" data-src="images/omnitrix_emblem.jpg" data-caption="Omnitrix Komandası — AudioBot, RedStone, Restzona">
-          <img src="images/omnitrix_emblem.jpg" alt="Omnitrix Emblem" loading="lazy">
-          <div class="media-card-overlay">
-            <div class="media-card-sub">Komanda Rəhbəri</div>
-            <div class="media-card-title">Omnitrix — Oyun &amp; Startap Komandası</div>
-          </div>
-        </div>
-
-        <div class="media-card media-lightbox-trigger" data-type="video" data-src="images/restzona_demo.mp4" data-caption="Restzona — Rəsmi Demo Videosu">
-          <img src="images/restzona_wordmark.png" alt="Restzona" loading="lazy" style="object-fit: contain; background: #FAF8F3; padding: 1.5rem;">
-          <span class="video-play-badge">▶ Demo Video</span>
-          <div class="media-card-overlay">
-            <div class="media-card-sub">Restzona · Video Demo</div>
-            <div class="media-card-title">Restzona Layihəmiz</div>
-          </div>
-        </div>
-
-        <div class="media-card media-lightbox-trigger" data-type="image" data-src="images/epochly_kids_ui.jpg" data-caption="Epochly Kids — 6–9-cu siniflər üçün süni intellekt (Tülkü Epo)">
-          <img src="images/epochly_kids_ui.jpg" alt="Epochly Kids" loading="lazy" style="object-position: center top;">
-          <div class="media-card-overlay">
-            <div class="media-card-sub">Epochly Kids · Təhsil</div>
-            <div class="media-card-title">6–9-cu Siniflər üçün Süni İntellekt</div>
-          </div>
-        </div>
-
-        <div class="media-card media-lightbox-trigger" data-type="video" data-src="images/powerbi_dashboard.mp4" data-caption="Power BI Desktop · İnteraktiv Satış və Gəlir Analitikası Dashboardı">
-          <img src="images/powerbi_thumb.jpg" alt="Power BI Dashboard" loading="lazy">
-          <span class="video-play-badge">▶ Video</span>
-          <div class="media-card-overlay">
-            <div class="media-card-sub">Power BI · DAX</div>
-            <div class="media-card-title">Satış və Gəlir Analitikası Dashboardı</div>
-          </div>
-        </div>
-
-        <div class="media-card media-lightbox-trigger" data-type="video" data-src="images/data_presentation.mp4" data-caption="Apex Business School · Python ilə Data Analitika Təqdimatı">
-          <img src="images/data_pres_thumb.jpg" alt="Python Data Analitika Təqdimatı" loading="lazy">
-          <span class="video-play-badge">▶ Video</span>
-          <div class="media-card-overlay">
-            <div class="media-card-sub">Apex Business School</div>
-            <div class="media-card-title">Python Data Analitika Təqdimatı</div>
-          </div>
-        </div>
-
-        <div class="media-card media-lightbox-trigger" data-type="image" data-src="images/wrc_robot_hardware.jpg" data-caption="WRC Bots Combat · Döyüş robotunun daxili hardware quruluşu">
-          <img src="images/wrc_robot_hardware.jpg" alt="WRC Robot" loading="lazy">
-          <div class="media-card-overlay">
-            <div class="media-card-sub">WRC 2024 · Hardware</div>
-            <div class="media-card-title">Döyüş Robotunun Daxili Mexanizmi</div>
-          </div>
-        </div>
-
-        <div class="media-card media-lightbox-trigger" data-type="image" data-src="images/wrc_nermin.jpg" data-caption="WRC Arena · Yarış hazırlığı və kalibrasiya">
-          <img src="images/wrc_nermin.jpg" alt="WRC Arena" loading="lazy">
-          <div class="media-card-overlay">
-            <div class="media-card-sub">WRC Arena · 2024</div>
-            <div class="media-card-title">Robotun Qurulması və Kalibrasiyası</div>
-          </div>
-        </div>
-
-        <div class="media-card media-lightbox-trigger" data-type="image" data-src="images/opencv_skeleton.jpg" data-caption="ETİM · OpenCV Laplacian və Qaus filtrləri ilə görüntü emalı">
-          <img src="images/opencv_skeleton.jpg" alt="ETİM OpenCV" loading="lazy" style="object-position: center top;">
-          <div class="media-card-overlay">
-            <div class="media-card-sub">ETİM · OpenCV</div>
-            <div class="media-card-title">Laplacian və Qaus Filtrləri</div>
-          </div>
-        </div>
-
-        <div class="media-card media-lightbox-trigger" data-type="image" data-src="images/opencv_code.jpg" data-caption="VS Code · OpenCV adaptiv filtrlər kodu">
-          <img src="images/opencv_code.jpg" alt="OpenCV Kod" loading="lazy">
-          <div class="media-card-overlay">
-            <div class="media-card-sub">Python · OpenCV</div>
-            <div class="media-card-title">Adaptiv Filtrlər Kodu</div>
-          </div>
-        </div>
-
-        <div class="media-card media-lightbox-trigger" data-type="image" data-src="images/cert_excel_expert.jpg" data-caption="Microsoft MOS-211 Excel Expert Sertifikatı — 810/1000 bal">
-          <img src="images/cert_excel_expert.jpg" alt="Microsoft Excel Expert" loading="lazy">
-          <div class="media-card-overlay">
-            <div class="media-card-sub">Microsoft · MOS-211</div>
-            <div class="media-card-title">Microsoft Excel Expert (810/1000)</div>
-          </div>
-        </div>
-
-        <div class="media-card media-lightbox-trigger" data-type="image" data-src="images/cert_wrc.jpg" data-caption="Technoxian WRC & Technest Qalibiyyət Sertifikatı">
-          <img src="images/cert_wrc.jpg" alt="WRC Sertifikatı" loading="lazy">
-          <div class="media-card-overlay">
-            <div class="media-card-sub">Technoxian WRC &amp; İRİA</div>
-            <div class="media-card-title">WRC və Technest Sertifikatı</div>
+          <!-- Far-Right Progress Rail -->
+          <div class="cascade-rail" aria-label="Sərgi irəliləyişi">
+            <div class="cascade-counter">
+              <span class="cascade-counter-curr" id="cascadeCurrNum">01</span>
+              <span class="cascade-counter-total">/13</span>
+            </div>
+            <div class="cascade-rail-track" id="cascadeRailTrack">
+              <div class="cascade-rail-line"></div>
+              <div class="cascade-rail-fill" id="cascadeRailFill"></div>
+              <div class="cascade-rail-orb" id="cascadeRailOrb"></div>
+            </div>
+            <div class="cascade-vertical-label" id="cascadeVerticalLabel">AZƏRSİLAH</div>
           </div>
         </div>
       </div>
@@ -862,6 +955,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=resflow6"></script>
+  <script src="script.js?v=cascade7"></script>
 </body>
 </html>
