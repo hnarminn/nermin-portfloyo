@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=mobile14">
+  <link rel="stylesheet" href="styles.css?v=final17">
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -60,9 +60,10 @@
       </video>
       <div class="hero-vignette"></div>
     </div>
+    <canvas class="hero-fx-canvas" id="heroFxCanvas" aria-hidden="true"></canvas>
 
     <div class="hero-center">
-      <h1 class="hero-wordmark">NƏRMİN<br>HƏMİDZADƏ</h1>
+      <h1 class="hero-wordmark" id="heroWordmark" title="Effekt üçün klikləyin">NƏRMİN<br>HƏMİDZADƏ</h1>
 
       <p class="hero-lead">
         Süni intellekt, data analitika və robototexnika sahəsində bir neçə layihə üzərində çalışaraq real texnoloji həllər qururam.
@@ -116,7 +117,6 @@
     <div class="container">
       <div class="section-header">
         <h2 class="sec-title">İş Yeri və Təcrübə</h2>
-        <p class="sec-desc">Cari iş yerim, AI mühəndisliyi təcrübələrim, komanda rəhbərliyim və yarış nəticələrim.</p>
       </div>
 
       <!-- 3 Featured Charcoal Panels with Real Logos -->
@@ -238,48 +238,136 @@
   </section>
 
   <!-- ========================================================================
-       3. PROFİL VƏ SƏRGİ — CLASSIC EXHIBITION STRIP + CLEAN PHOTO ARCHIVE
-       (ADEX 2026, Arena, Təqdimat, OpenCV, Sertifikatlar — Zero Project Duplicates)
+       3. PROFİL VƏ SƏRGİ — GETLAYERS MIRROR HALL (3D CONCAVE REFLECTIVE RING)
        ======================================================================== -->
-  <section class="stage-section" id="gallery">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="sec-title">Profil və Sərgi</h2>
-        <p class="sec-desc">ADEX 2026 sərgisindən fotolar, WRC arenası, təqdimatım, OpenCV tədqiqatları və rəsmi sertifikatlarım. Böyütmək üçün üzərinə klikləyin.</p>
-      </div>
+  <section class="mirror-hall-section" id="gallery">
+    <div class="mirror-hall-sky" aria-hidden="true"></div>
+    <div class="mirror-hall-horizon" aria-hidden="true"></div>
 
-      <!-- Classic Hover Exhibition Strip -->
-      <div class="exhibition-strip">
-        <div class="exhibition-slice media-lightbox-trigger" data-type="image" data-src="images/azersilah_team.jpg" data-caption="ADEX 2026 — Azərsilah Pavilyonu (Komanda fotosu)">
-          <img src="images/azersilah_team.jpg" alt="ADEX 2026 Azərsilah Pavilyonu" loading="lazy">
-          <div class="slice-caption"><div class="slice-tag">ADEX 2026</div><div class="slice-title">Azərsilah Pavilyonu · Komanda</div></div>
-        </div>
-        <div class="exhibition-slice media-lightbox-trigger" data-type="image" data-src="images/azersilah_exhibition.jpg" data-caption="ADEX 2026 — Müdafiə Sənayesi Sərgisi">
-          <img src="images/azersilah_exhibition.jpg" alt="ADEX 2026 Sərgisi" loading="lazy" style="object-position: center 22%;">
-          <div class="slice-caption"><div class="slice-tag">ADEX 2026</div><div class="slice-title">Müdafiə Sənayesi Sərgisi</div></div>
-        </div>
-        <div class="exhibition-slice media-lightbox-trigger" data-type="image" data-src="images/wrc_nermin.jpg" data-caption="WRC 2024 Arena — Yarış öncəsi kalibrasiya">
-          <img src="images/wrc_nermin.jpg" alt="WRC Arena" loading="lazy">
-          <div class="slice-caption"><div class="slice-tag">WRC 2024</div><div class="slice-title">Arena Kalibrasiyası</div></div>
-        </div>
-        <div class="exhibition-slice media-lightbox-trigger" data-type="video" data-src="images/data_presentation.mp4" data-caption="Apex Business School · Python ilə Data Analitika Təqdimatı">
-          <img src="images/data_pres_thumb.jpg" alt="Apex Python Təqdimatı" loading="lazy">
-          <div class="slice-caption"><div class="slice-tag">Apex Business School</div><div class="slice-title">Python Data Təqdimatı</div></div>
-        </div>
-        <div class="exhibition-slice media-lightbox-trigger" data-type="image" data-src="images/opencv_skeleton.jpg" data-caption="ETİM · OpenCV Laplacian və Qaus filtrləri">
-          <img src="images/opencv_skeleton.jpg" alt="ETİM OpenCV" loading="lazy" style="object-position: center top;">
-          <div class="slice-caption"><div class="slice-tag">ETİM · OpenCV</div><div class="slice-title">Görüntü Emalı</div></div>
-        </div>
-        <div class="exhibition-slice media-lightbox-trigger" data-type="image" data-src="images/cert_excel_expert.jpg" data-caption="Microsoft MOS-211 Excel Expert (810/1000)">
-          <img src="images/cert_excel_expert.jpg" alt="Microsoft Excel Expert" loading="lazy">
-          <div class="slice-caption"><div class="slice-tag">Microsoft</div><div class="slice-title">MOS-211 Excel Expert</div></div>
-        </div>
-        <div class="exhibition-slice media-lightbox-trigger" data-type="image" data-src="images/cert_wrc.jpg" data-caption="Technoxian WRC & Technest Sertifikatı">
-          <img src="images/cert_wrc.jpg" alt="WRC Sertifikatı" loading="lazy">
-          <div class="slice-caption"><div class="slice-tag">Technoxian</div><div class="slice-title">WRC &amp; Technest</div></div>
-        </div>
+    <div class="mirror-hall-header">
+      <div class="mirror-hall-eyebrow">ARXİV · SƏRGİ VƏ SERTİFİKATLAR</div>
+      <h2 class="mirror-hall-title">Profil və Sərgi</h2>
+    </div>
+
+    <div class="mirror-hall-viewport" id="mirrorHallViewport" aria-label="3D Güzgü Salonu Qalereyası">
+      <div class="mirror-hall-ring" id="mirrorHallRing">
+        <article class="mh-card media-lightbox-trigger" data-idx="0" data-label="ADEX 2026" data-title="Azərsilah Pavilyonu · Komanda" data-type="image" data-src="images/azersilah_team.jpg" data-caption="ADEX 2026 — Azərsilah Pavilyonu (Komanda fotosu)">
+          <div class="mh-label">ADEX 2026</div>
+          <div class="mh-frame">
+            <img src="images/azersilah_team.jpg" alt="ADEX 2026 Azərsilah Pavilyonu" draggable="false">
+          </div>
+          <div class="mh-reflect" aria-hidden="true">
+            <img src="images/azersilah_team.jpg" alt="" draggable="false">
+          </div>
+        </article>
+
+        <article class="mh-card media-lightbox-trigger" data-idx="1" data-label="ADEX SƏRGİ" data-title="Müdafiə Sənayesi Sərgisi" data-type="image" data-src="images/azersilah_exhibition.jpg" data-caption="ADEX 2026 — Müdafiə Sənayesi Sərgisi">
+          <div class="mh-label">ADEX SƏRGİ</div>
+          <div class="mh-frame">
+            <img src="images/azersilah_exhibition.jpg" alt="ADEX 2026 Sərgisi" draggable="false" style="object-position: center 22%;">
+          </div>
+          <div class="mh-reflect" aria-hidden="true">
+            <img src="images/azersilah_exhibition.jpg" alt="" draggable="false" style="object-position: center 22%;">
+          </div>
+        </article>
+
+        <article class="mh-card media-lightbox-trigger" data-idx="2" data-label="WRC 2024" data-title="WRC Arena Kalibrasiyası" data-type="image" data-src="images/wrc_nermin.jpg" data-caption="WRC 2024 Arena — Yarış öncəsi kalibrasiya">
+          <div class="mh-label">WRC 2024</div>
+          <div class="mh-frame">
+            <img src="images/wrc_nermin.jpg" alt="WRC Arena" draggable="false">
+          </div>
+          <div class="mh-reflect" aria-hidden="true">
+            <img src="images/wrc_nermin.jpg" alt="" draggable="false">
+          </div>
+        </article>
+
+        <article class="mh-card media-lightbox-trigger" data-idx="3" data-label="APEX PYTHON" data-title="Python Data Təqdimatı (Video)" data-type="video" data-src="images/data_presentation.mp4" data-caption="Apex Business School · Python ilə Data Analitika Təqdimatı">
+          <div class="mh-label">APEX PYTHON</div>
+          <div class="mh-frame">
+            <img src="images/data_pres_thumb.jpg" alt="Apex Python Təqdimatı" draggable="false">
+            <span class="mh-video-tag">▶ VİDEO</span>
+          </div>
+          <div class="mh-reflect" aria-hidden="true">
+            <img src="images/data_pres_thumb.jpg" alt="" draggable="false">
+          </div>
+        </article>
+
+        <article class="mh-card media-lightbox-trigger" data-idx="4" data-label="ETİM OPENCV" data-title="OpenCV Görüntü Emalı" data-type="image" data-src="images/opencv_skeleton.jpg" data-caption="ETİM · OpenCV Laplacian və Qaus filtrləri">
+          <div class="mh-label">ETİM OPENCV</div>
+          <div class="mh-frame">
+            <img src="images/opencv_skeleton.jpg" alt="ETİM OpenCV" draggable="false" style="object-position: center top;">
+          </div>
+          <div class="mh-reflect" aria-hidden="true">
+            <img src="images/opencv_skeleton.jpg" alt="" draggable="false" style="object-position: center top;">
+          </div>
+        </article>
+
+        <article class="mh-card media-lightbox-trigger" data-idx="5" data-label="APEX DİPLOM" data-title="Data Analyst Diplomu (Fərqlənmə)" data-type="image" data-src="images/cert_apex_diploma.jpg" data-caption="Apex Business School — Data Analyst Diplomu (Fərqlənmə ilə · DA21 · 2026)">
+          <div class="mh-label">APEX DİPLOM</div>
+          <div class="mh-frame">
+            <img src="images/cert_apex_diploma.jpg" alt="Apex Business School Data Analyst Diplomu" draggable="false" style="object-position: center 20%;">
+          </div>
+          <div class="mh-reflect" aria-hidden="true">
+            <img src="images/cert_apex_diploma.jpg" alt="" draggable="false" style="object-position: center 20%;">
+          </div>
+        </article>
+
+        <article class="mh-card media-lightbox-trigger" data-idx="6" data-label="EXCEL EXPERT" data-title="Microsoft MOS-211 (810/1000)" data-type="image" data-src="images/cert_excel_expert.jpg" data-caption="Microsoft MOS-211 Excel Expert (810/1000)">
+          <div class="mh-label">EXCEL EXPERT</div>
+          <div class="mh-frame">
+            <img src="images/cert_excel_expert.jpg" alt="Microsoft Excel Expert" draggable="false">
+          </div>
+          <div class="mh-reflect" aria-hidden="true">
+            <img src="images/cert_excel_expert.jpg" alt="" draggable="false">
+          </div>
+        </article>
+
+        <article class="mh-card media-lightbox-trigger" data-idx="7" data-label="LFS101 LİNUX" data-title="The Linux Foundation — LFS101" data-type="image" data-src="images/cert_linux_lfs101.jpg" data-caption="The Linux Foundation — Introduction to Linux (LFS101 · 2026)">
+          <div class="mh-label">LFS101 LİNUX</div>
+          <div class="mh-frame">
+            <img src="images/cert_linux_lfs101.jpg" alt="The Linux Foundation LFS101 Sertifikatı" draggable="false">
+          </div>
+          <div class="mh-reflect" aria-hidden="true">
+            <img src="images/cert_linux_lfs101.jpg" alt="" draggable="false">
+          </div>
+        </article>
+
+        <article class="mh-card media-lightbox-trigger" data-idx="8" data-label="URBANLAB 13" data-title="WUF & AEGEE-Bakı · UrbanLab 13" data-type="image" data-src="images/cert_urbanlab13.jpg" data-caption="World Urban Forum & AEGEE-Bakı — UrbanLab 13 Sertifikatı (2026)">
+          <div class="mh-label">URBANLAB 13</div>
+          <div class="mh-frame">
+            <img src="images/cert_urbanlab13.jpg" alt="UrbanLab 13 Sertifikatı" draggable="false">
+          </div>
+          <div class="mh-reflect" aria-hidden="true">
+            <img src="images/cert_urbanlab13.jpg" alt="" draggable="false">
+          </div>
+        </article>
+
+        <article class="mh-card media-lightbox-trigger" data-idx="9" data-label="WRC & TECHNEST" data-title="Technoxian WRC & Technest" data-type="image" data-src="images/cert_wrc.jpg" data-caption="Technoxian WRC & Technest Sertifikatı">
+          <div class="mh-label">WRC &amp; TECHNEST</div>
+          <div class="mh-frame">
+            <img src="images/cert_wrc.jpg" alt="WRC Sertifikatı" draggable="false">
+          </div>
+          <div class="mh-reflect" aria-hidden="true">
+            <img src="images/cert_wrc.jpg" alt="" draggable="false">
+          </div>
+        </article>
       </div>
-      <p class="swipe-hint gallery-swipe-hint">← Sürüşdürün · böyütmək üçün toxunun</p>
+      <div class="mirror-hall-vignette" aria-hidden="true"></div>
+    </div>
+
+    <div class="mirror-hall-hud">
+      <div class="mh-hud-counter">
+        <span class="mh-curr" id="mhCurr">01</span>
+        <span class="mh-sep">/</span>
+        <span class="mh-total">10</span>
+      </div>
+      <div class="mh-hud-title" id="mhTitle">AZƏRSİLAH PAVİLYONU · KOMANDA</div>
+      <div class="mh-hud-controls">
+        <button class="mh-arrow-btn" id="mhPrev" aria-label="Əvvəlki şəkil">←</button>
+        <div class="mh-dots" id="mhDots" aria-label="Şəkil seçimi"></div>
+        <button class="mh-arrow-btn" id="mhNext" aria-label="Növbəti şəkil">→</button>
+      </div>
+      <div class="mh-drag-hint">Sürüşdürün · böyütmək üçün klikləyin</div>
     </div>
   </section>
 
@@ -309,9 +397,6 @@
               <div class="cascade-active-tag" id="cascadeActiveTag">VİZUAL AI LABORATORİYASI</div>
               <div class="cascade-active-title" id="cascadeActiveTitle">Epochly.net — Build AI. Card by card.</div>
               <div class="cascade-active-caption" id="cascadeActiveCaption">115 interaktiv AI/ML kartı, 29 model, 34 dərs, avtomatik Python kodu (PyTorch, Keras, scikit-learn) və AZ/EN/RU dilləri.</div>
-              <div class="cascade-active-pills" id="cascadeActivePills">
-                <span>115 Kart</span><span>29 ML Modeli</span><span>Python Export</span>
-              </div>
             </div>
 
             <div class="cascade-controls">
@@ -363,7 +448,7 @@
             </article>
 
             <!-- 03: Restzona -->
-            <article class="cascade-card cascade-card--contain media-lightbox-trigger" data-idx="2" data-short="RESTZONA" data-tag="STARTAP · DEMO VİDEO" data-title="Restzona" data-sub="Komandamızla hazırladığımız yeni startap layihəmiz — Restzona. Rəsmi demo videosunu izləyin və ya LinkedIn paylaşımına keçin." data-pills="Restzona|Startap|Demo Video|LinkedIn" data-link="https://lnkd.in/p/d2EdED_k" data-link-label="LinkedIn ↗" data-action-label="▶ Demo izlə" data-type="video" data-src="images/restzona_demo.mp4" data-caption="Restzona — Rəsmi Demo Videosu" style="background: #FAF8F3;">
+            <article class="cascade-card cascade-card--contain media-lightbox-trigger" data-idx="2" data-short="RESTZONA" data-tag="HORECA · AI · SAAS STARTAP" data-title="Restzona" data-sub="2D/3D interaktiv zal planı, mövcud tavan kameraları ilə masa statusu, canlı dövriyyə analitikası və çoxfiliallı restoran idarəetməsi." data-pills="Restzona|HoReCa SaaS|2D/3D Zal Planı|Computer Vision" data-link="https://lnkd.in/p/d2EdED_k" data-link-label="LinkedIn ↗" data-action-label="▶ Demo izlə" data-type="video" data-src="images/restzona_demo.mp4" data-caption="Restzona — Rəsmi Demo Videosu" style="background: #FAF8F3;">
               <img src="images/restzona_wordmark.png" alt="Restzona" loading="lazy">
               <div class="cascade-card-scrim-top"></div>
               <div class="cascade-card-scrim-btm"></div>
@@ -372,9 +457,9 @@
                 <span class="cascade-cat-label">DEMO VİDEO</span>
               </div>
               <div class="cascade-card-bottom">
-                <div class="cascade-card-kicker">03 · YENİ LAYİHƏ</div>
+                <div class="cascade-card-kicker">03 · HORECA AI SAAS</div>
                 <h3 class="cascade-card-title">Restzona</h3>
-                <p class="cascade-card-sub">Rəsmi demo videosu və loqo təqdimatı</p>
+                <p class="cascade-card-sub">2D/3D zal planı və tavan kamerası analitikası</p>
                 <span class="cascade-video-pill">▶ Videonu izlə</span>
               </div>
             </article>
@@ -520,6 +605,54 @@
   </section>
 
   <!-- ========================================================================
+       4B. RESTZONA — SEÇİLMİŞ STARTAP TƏQDİMATI (LOQO + MƏLUMAT + DEMO VİDEO)
+       ======================================================================== -->
+  <section class="stage-section" id="restzona">
+    <div class="container">
+      <div class="restzona-showcase">
+        <div class="restzona-info">
+          <div class="restzona-brand-row">
+            <img src="images/restzona_icon.png" alt="Restzona ikonu" class="restzona-icon-img" loading="lazy">
+            <div class="restzona-wordmark-pill">
+              <img src="images/restzona_wordmark.png" alt="Restzona loqosu" loading="lazy">
+            </div>
+          </div>
+
+          <h2 class="restzona-title">Restzona</h2>
+          <p class="restzona-lead">
+            Pik saatlarda restoranların itirdiyi ən böyük resurs masa vaxtıdır: boşalmış masanın gec təmizlənməsi, sifariş gözləyən qonağın gec görülməsi və filiallar üzrə dağınıq nəzarət. <strong>İlqar Bayramov</strong> ilə birlikdə qurduğumuz <strong>Restzona</strong> bu prosesi ağıllı sistemlə avtomatlaşdırır.
+          </p>
+
+          <ul class="restzona-features">
+            <li>2D və 3D interaktiv zal planı</li>
+            <li>Mövcud tavan kameraları ilə masa statusu, qonaq çağırışı və ofisiant ayrımı</li>
+            <li>Canlı dövriyyə və təmizlənmə sürəti analitikası</li>
+            <li>Rezervasiya, heyət növbələri, komanda mesajlaşması və çoxfiliallı admin idarəetməsi</li>
+          </ul>
+
+          <div class="restzona-actions">
+            <button class="btn-primary media-lightbox-trigger" data-type="video" data-src="images/restzona_demo.mp4" data-caption="Restzona — Rəsmi Demo Videosu">▶ Tam Ekran Demo</button>
+            <a href="https://lnkd.in/p/d2EdED_k" target="_blank" rel="noopener noreferrer" class="btn-outline">LinkedIn Paylaşımı ↗</a>
+          </div>
+        </div>
+
+        <div class="restzona-video-card">
+          <video
+            class="restzona-video-player"
+            controls
+            playsinline
+            preload="metadata"
+            poster="images/restzona_thumb.jpg"
+          >
+            <source src="images/restzona_demo.mp4" type="video/mp4">
+          </video>
+          <div class="restzona-video-caption">Restzona · Rəsmi Təqdimat Videosu</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
        5. ƏLAQƏ
        ======================================================================== -->
   <section class="stage-section contact-stage" id="contact">
@@ -585,10 +718,48 @@
     </div>
   </section>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-copy">© 2027 <strong>Nərmin Həmidzadə</strong></div>
-      <div class="footer-quote">BAKI, AZƏRBAYCAN</div>
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-meta">
+      © 2027 <strong>Nərmin Həmidzadə</strong> · Bakı, Azərbaycan
+    </div>
+    <div class="footer-monument-wrap" id="footerMonumentWrap" aria-label="nərmin">
+      <svg class="footer-monument-svg" id="footerMonumentSvg" viewBox="0 0 1200 280" preserveAspectRatio="xMidYMax meet" role="img" aria-label="nərmin">
+        <defs>
+          <linearGradient id="nerminBaseFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#222328" />
+            <stop offset="52%" stop-color="#0e0f12" />
+            <stop offset="100%" stop-color="#050505" />
+          </linearGradient>
+          <linearGradient id="nerminBaseStroke" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.22)" />
+            <stop offset="60%" stop-color="rgba(255,255,255,0.07)" />
+            <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+          </linearGradient>
+          <radialGradient id="nerminRimGrad" gradientUnits="userSpaceOnUse" cx="600" cy="140" r="290">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+            <stop offset="28%" stop-color="#d8eeff" stop-opacity="0.88" />
+            <stop offset="58%" stop-color="#7cc4ff" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="nerminSheenGrad" gradientUnits="userSpaceOnUse" cx="600" cy="140" r="250">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.34)" />
+            <stop offset="38%" stop-color="rgba(180,220,255,0.12)" />
+            <stop offset="72%" stop-color="rgba(255,255,255,0.02)" />
+            <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+          </radialGradient>
+          <filter id="nerminGlassBloom" x="-15%" y="-15%" width="130%" height="130%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <text class="footer-monument-text" x="600" y="246" text-anchor="middle" fill="url(#nerminBaseFill)" stroke="url(#nerminBaseStroke)" stroke-width="1.5">nərmin</text>
+        <text class="footer-monument-text" x="600" y="246" text-anchor="middle" fill="url(#nerminSheenGrad)" stroke="url(#nerminRimGrad)" stroke-width="3.2" filter="url(#nerminGlassBloom)">nərmin</text>
+        <text class="footer-monument-text" x="600" y="246" text-anchor="middle" fill="none" stroke="url(#nerminRimGrad)" stroke-width="1.4">nərmin</text>
+      </svg>
+      <div class="footer-monument-fade" aria-hidden="true"></div>
     </div>
   </footer>
 
@@ -710,6 +881,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=mobile14"></script>
+  <script src="script.js?v=final17"></script></script>
 </body>
 </html>

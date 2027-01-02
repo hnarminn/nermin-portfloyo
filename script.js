@@ -5,11 +5,14 @@
 document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initSmartHeroVideo();
+  initHeroWordmarkFX();
   initAboutLightning();
+  initMirrorHall();
   initCardsCascade();
   initProjectFilters();
   initModalsAndLightbox();
   initContactForm();
+  initFooterMonumentFX();
 });
 
 function initNavigation() {
@@ -821,4 +824,435 @@ function initAboutLightning() {
     }, { rootMargin: '200px 0px', threshold: 0.01 });
     observer.observe(section);
   }
+}
+
+/* ==========================================================================
+   HERO WORDMARK CLICK / TAP "WOW" EFFECT
+   Distance-based 3D elastic letter wave + bioluminescent light shockwave & sparks
+   ========================================================================== */
+function initHeroWordmarkFX() {
+  const wordmark = document.getElementById('heroWordmark');
+  const hero = document.getElementById('home');
+  const canvas = document.getElementById('heroFxCanvas');
+  if (!wordmark || !hero || !canvas) return;
+
+  // Split text lines into individual interactive spans while preserving <br>
+  const lines = ['NƏRMİN', 'HƏMİDZADƏ'];
+  wordmark.innerHTML = lines
+    .map(line =>
+      Array.from(line)
+        .map(ch => `<span class="hero-char">${ch}</span>`)
+        .join('')
+    )
+    .join('<br>');
+
+  const chars = Array.from(wordmark.querySelectorAll('.hero-char'));
+  const ctx = canvas.getContext('2d');
+  const rings = [];
+  const particles = [];
+  let rafId = null;
+
+  const resizeFx = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, hero.clientWidth);
+    const h = Math.max(1, hero.clientHeight);
+    if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  };
+
+  const spawnBurst = (x, y) => {
+    rings.push({ x, y, r: 12, maxR: Math.max(hero.clientWidth, 420) * 0.42, alpha: 0.9, lw: 3.2, color: '0, 210, 148' });
+    rings.push({ x, y, r: 4, maxR: Math.max(hero.clientWidth, 420) * 0.3, alpha: 0.75, lw: 1.8, color: '240, 235, 227' });
+
+    const palette = ['240, 235, 227', '0, 210, 148', '96, 195, 255', '255, 255, 255'];
+    for (let i = 0; i < 38; i++) {
+      const angle = (Math.PI * 2 * i) / 38 + (Math.random() - 0.5) * 0.35;
+      const speed = 2.4 + Math.random() * 6.8;
+      particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 0.9,
+        size: 1.6 + Math.random() * 3.2,
+        life: 1,
+        decay: 0.015 + Math.random() * 0.018,
+        color: palette[i % palette.length]
+      });
+    }
+  };
+
+  const tickFx = () => {
+    if (!ctx) return;
+    resizeFx();
+    const w = hero.clientWidth;
+    const h = hero.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const r = rings[i];
+      r.r += (r.maxR - r.r) * 0.085 + 2.2;
+      r.alpha *= 0.92;
+      r.lw *= 0.97;
+      if (r.alpha < 0.015) {
+        rings.splice(i, 1);
+        continue;
+      }
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(${r.color}, ${r.alpha.toFixed(3)})`;
+      ctx.lineWidth = r.lw;
+      ctx.stroke();
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= 0.96;
+      p.vy = p.vy * 0.96 - 0.04; // gentle underwater upward drift
+      p.life -= p.decay;
+      if (p.life <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${p.color}, ${(p.life * 0.92).toFixed(3)})`;
+      ctx.shadowColor = `rgba(${p.color}, 0.7)`;
+      ctx.shadowBlur = 10;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
+    if (rings.length || particles.length) {
+      rafId = requestAnimationFrame(tickFx);
+    } else {
+      ctx.clearRect(0, 0, w, h);
+      rafId = null;
+    }
+  };
+
+  wordmark.addEventListener('click', e => {
+    const heroRect = hero.getBoundingClientRect();
+    const clickX = e.clientX || (heroRect.left + heroRect.width * 0.5);
+    const clickY = e.clientY || (heroRect.top + heroRect.height * 0.45);
+
+    // Distance-staggered 3D elastic ripple across every letter
+    chars.forEach(ch => {
+      const r = ch.getBoundingClientRect();
+      const cx = r.left + r.width * 0.5;
+      const cy = r.top + r.height * 0.5;
+      const dist = Math.hypot(cx - clickX, cy - clickY);
+      const delayMs = Math.min(340, Math.round(dist * 0.55));
+
+      ch.classList.remove('is-wave');
+      void ch.offsetWidth;
+      ch.style.animationDelay = `${delayMs}ms`;
+      ch.classList.add('is-wave');
+    });
+
+    resizeFx();
+    spawnBurst(clickX - heroRect.left, clickY - heroRect.top);
+    if (!rafId) rafId = requestAnimationFrame(tickFx);
+  });
+
+  window.addEventListener('resize', resizeFx, { passive: true });
+}
+
+/* ==========================================================================
+   MINIMALIST SCULPTED FOOTER "nermin" — CURSOR & TOUCH GLASS RIM-LIGHT
+   ========================================================================== */
+function initFooterMonumentFX() {
+  const footer = document.getElementById('siteFooter');
+  const wrap = document.getElementById('footerMonumentWrap');
+  const svg = document.getElementById('footerMonumentSvg');
+  const rimGrad = document.getElementById('nerminRimGrad');
+  const sheenGrad = document.getElementById('nerminSheenGrad');
+  if (!footer || !wrap || !svg || !rimGrad || !sheenGrad) return;
+
+  let targetX = 600;
+  let targetY = 140;
+  let currX = 600;
+  let currY = 140;
+  let hovering = false;
+  let isVisible = false;
+  let rafId = null;
+
+  const updatePointer = (clientX, clientY) => {
+    const rect = svg.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    targetX = Math.max(-100, Math.min(1300, ((clientX - rect.left) / rect.width) * 1200));
+    targetY = Math.max(-40, Math.min(320, ((clientY - rect.top) / rect.height) * 280));
+  };
+
+  const onMove = (x, y) => {
+    hovering = true;
+    updatePointer(x, y);
+    if (!rafId && isVisible) rafId = requestAnimationFrame(animate);
+  };
+
+  footer.addEventListener('pointerenter', e => onMove(e.clientX, e.clientY));
+  footer.addEventListener('pointermove', e => onMove(e.clientX, e.clientY));
+  footer.addEventListener('pointerleave', () => { hovering = false; });
+  footer.addEventListener('touchstart', e => {
+    if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  footer.addEventListener('touchmove', e => {
+    if (e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  footer.addEventListener('touchend', () => { hovering = false; }, { passive: true });
+
+  const animate = now => {
+    if (!isVisible) {
+      rafId = null;
+      return;
+    }
+    if (!hovering) {
+      const t = now * 0.00075;
+      targetX = 600 + Math.sin(t) * 460;
+      targetY = 135 + Math.cos(t * 1.35) * 65;
+    }
+    const ease = hovering ? 0.24 : 0.08;
+    currX += (targetX - currX) * ease;
+    currY += (targetY - currY) * ease;
+
+    const sx = currX.toFixed(1);
+    const sy = currY.toFixed(1);
+    rimGrad.setAttribute('cx', sx);
+    rimGrad.setAttribute('cy', sy);
+    sheenGrad.setAttribute('cx', sx);
+    sheenGrad.setAttribute('cy', sy);
+
+    rafId = requestAnimationFrame(animate);
+  };
+
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(entries => {
+      isVisible = entries[0].isIntersecting;
+      if (isVisible && !rafId) rafId = requestAnimationFrame(animate);
+    }, { rootMargin: '180px 0px', threshold: 0.01 });
+    obs.observe(footer);
+  } else {
+    isVisible = true;
+    rafId = requestAnimationFrame(animate);
+  }
+}
+
+/* ==========================================================================
+   GETLAYERS MIRROR HALL — INFINITE CONCAVE 3D CYLINDRICAL RING WITH INERTIA
+   Center card is deepest; outer cards sweep forward along the concave arc.
+   ========================================================================== */
+function initMirrorHall() {
+  const viewport = document.getElementById('mirrorHallViewport');
+  const cards = Array.from(document.querySelectorAll('.mh-card'));
+  const currEl = document.getElementById('mhCurr');
+  const titleEl = document.getElementById('mhTitle');
+  const dotsWrap = document.getElementById('mhDots');
+  const prevBtn = document.getElementById('mhPrev');
+  const nextBtn = document.getElementById('mhNext');
+
+  if (!viewport || !cards.length) return;
+
+  const N = cards.length;
+  const stepAngle = (Math.PI * 2) / N;
+
+  // Build pagination dots
+  const dots = [];
+  if (dotsWrap) {
+    cards.forEach((_, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'mh-dot';
+      btn.setAttribute('aria-label', `Şəkil ${idx + 1}`);
+      btn.addEventListener('click', () => spinToIndex(idx));
+      dotsWrap.appendChild(btn);
+      dots.push(btn);
+    });
+  }
+
+  let angle = 0; // current ring rotation in radians
+  let velocity = 0;
+  let targetAngle = null;
+  let isDragging = false;
+  let startX = 0;
+  let lastX = 0;
+  let dragDistance = 0;
+  let activeIndex = -1;
+  let rafId = null;
+
+  const wrapAngle = a => {
+    let r = ((a + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
+    return r;
+  };
+
+  const updateHud = idx => {
+    if (idx === activeIndex) return;
+    activeIndex = idx;
+    if (currEl) currEl.textContent = String(idx + 1).padStart(2, '0');
+    if (titleEl) {
+      titleEl.classList.add('is-fading');
+      const nextTitle = cards[idx].dataset.title || '';
+      setTimeout(() => {
+        titleEl.textContent = nextTitle;
+        titleEl.classList.remove('is-fading');
+      }, 90);
+    }
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  };
+
+  const renderRing = () => {
+    const vw = viewport.clientWidth || window.innerWidth;
+    const isMob = vw <= 768;
+    // Deep concave 3D oval amphitheater: center card sits deepest & smaller,
+    // outer cards sweep forward toward camera and angle sharply inward
+    const radiusX = isMob ? Math.max(320, vw * 0.88) : Math.min(680, vw * 0.48);
+    const radiusZ = isMob ? 370 : 690;
+    const baseDepth = isMob ? -340 : -560;
+
+    let closestIdx = 0;
+    let closestAbs = Infinity;
+
+    for (let i = 0; i < N; i++) {
+      const card = cards[i];
+      const theta = wrapAngle(i * stepAngle - angle);
+      const absT = Math.abs(theta);
+
+      if (absT < closestAbs) {
+        closestAbs = absT;
+        closestIdx = i;
+      }
+
+      // Show cards on the visible concave arc (~±105 degrees)
+      if (absT > 1.82) {
+        card.style.opacity = '0';
+        card.style.pointerEvents = 'none';
+        continue;
+      }
+
+      // Concave oval museum geometry: x spreads along arc, z pulls FORWARD dramatically
+      const x = Math.sin(theta) * radiusX;
+      const z = baseDepth + (1 - Math.cos(theta)) * radiusZ;
+      const rotY = -(theta * 180) / Math.PI * 1.02;
+      const opacity = absT > 1.32 ? Math.max(0, 1 - (absT - 1.32) / 0.5) : 1;
+      const zIndex = Math.round(50 + (1 - Math.cos(theta)) * 45);
+
+      card.style.transform = `translate3d(${x.toFixed(1)}px, 0px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg)`;
+      card.style.opacity = opacity.toFixed(3);
+      card.style.zIndex = String(zIndex);
+      card.style.pointerEvents = absT < 1.38 ? 'auto' : 'none';
+    }
+
+    updateHud(closestIdx);
+  };
+
+  const step = () => {
+    let keepGoing = false;
+
+    if (!isDragging) {
+      if (targetAngle !== null) {
+        const diff = targetAngle - angle;
+        angle += diff * 0.12;
+        if (Math.abs(diff) > 0.0008) {
+          keepGoing = true;
+        } else {
+          angle = targetAngle;
+          targetAngle = null;
+        }
+      } else if (Math.abs(velocity) > 0.0004) {
+        angle += velocity;
+        velocity *= 0.935;
+        keepGoing = true;
+        // Soft magnetic snap to nearest card as momentum settles
+        if (Math.abs(velocity) < 0.0035) {
+          const snapped = Math.round(angle / stepAngle) * stepAngle;
+          targetAngle = snapped;
+          velocity = 0;
+        }
+      }
+    } else {
+      keepGoing = true;
+    }
+
+    renderRing();
+
+    if (keepGoing) {
+      rafId = requestAnimationFrame(step);
+    } else {
+      rafId = null;
+    }
+  };
+
+  const kick = () => {
+    if (!rafId) rafId = requestAnimationFrame(step);
+  };
+
+  const spinBy = deltaSteps => {
+    const currentStep = Math.round((targetAngle !== null ? targetAngle : angle) / stepAngle);
+    targetAngle = (currentStep + deltaSteps) * stepAngle;
+    velocity = 0;
+    kick();
+  };
+
+  const spinToIndex = idx => {
+    const currentMod = ((angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    const desired = idx * stepAngle;
+    const diff = wrapAngle(desired - currentMod);
+    targetAngle = angle + diff;
+    velocity = 0;
+    kick();
+  };
+
+  // Pointer drag (desktop mouse + mobile touch)
+  viewport.addEventListener('pointerdown', e => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    isDragging = true;
+    targetAngle = null;
+    velocity = 0;
+    startX = e.clientX;
+    lastX = e.clientX;
+    dragDistance = 0;
+    viewport.classList.add('is-dragging');
+    kick();
+  });
+
+  window.addEventListener('pointermove', e => {
+    if (!isDragging) return;
+    const dx = e.clientX - lastX;
+    lastX = e.clientX;
+    dragDistance += Math.abs(dx);
+    const sensitivity = viewport.clientWidth <= 768 ? 0.0046 : 0.0028;
+    const deltaAngle = -dx * sensitivity;
+    angle += deltaAngle;
+    velocity = deltaAngle * 0.85;
+  }, { passive: true });
+
+  const endDrag = () => {
+    if (!isDragging) return;
+    isDragging = false;
+    viewport.classList.remove('is-dragging');
+    kick();
+  };
+
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  // Prevent accidental lightbox open right after dragging
+  cards.forEach(card => {
+    card.addEventListener('click', e => {
+      if (dragDistance > 10) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+      }
+    }, true);
+  });
+
+  if (prevBtn) prevBtn.addEventListener('click', () => spinBy(-1));
+  if (nextBtn) nextBtn.addEventListener('click', () => spinBy(1));
+
+  window.addEventListener('resize', renderRing, { passive: true });
+
+  // Initial draw
+  renderRing();
 }
